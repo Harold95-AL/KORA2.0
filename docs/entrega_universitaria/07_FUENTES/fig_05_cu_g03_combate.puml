@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Jugador" as A
+rectangle "KORA · Combate" {
+usecase "Atacar y encadenar golpes" as U0
+usecase "Ejecutar golpe fuerte" as U1
+usecase "Esquivar con dash" as U2
+usecase "Recibir daño" as U3
+usecase "Derrotar enemigos" as U4
+usecase "Afrontar un jefe" as U5
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+A -- U5
+@enduml

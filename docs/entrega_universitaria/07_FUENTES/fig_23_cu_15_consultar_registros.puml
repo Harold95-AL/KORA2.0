@@ -1,0 +1,15 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-15" {
+usecase "Consultar registros" as Base
+usecase "Abrir archivo de la sesión" as U0
+Base ..> U0 : <<include>>
+usecase "Mostrar registros obtenidos" as U1
+Base ..> U1 : <<include>>
+}
+A -- Base
+note bottom of Base : Archivo accesible desde la interfaz
+@enduml

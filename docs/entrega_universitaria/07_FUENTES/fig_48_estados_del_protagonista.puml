@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+state "idle" as N0
+state "walk" as N1
+state "run" as N2
+state "jump" as N3
+state "fall" as N4
+state "dash" as N5
+state "combo_1" as N6
+state "combo_2" as N7
+state "combo_3" as N8
+state "hurt" as N9
+state "death" as N10
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+N6 --> N7
+N7 --> N8
+N8 --> N9
+N9 --> N10
+@enduml

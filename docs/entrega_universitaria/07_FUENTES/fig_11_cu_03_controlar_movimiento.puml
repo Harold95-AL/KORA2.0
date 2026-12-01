@@ -1,0 +1,15 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-03" {
+usecase "Controlar movimiento" as Base
+usecase "Leer eje horizontal" as U0
+Base ..> U0 : <<include>>
+usecase "Resolver movimiento con colisiones" as U1
+Base ..> U1 : <<include>>
+}
+A -- Base
+note bottom of Base : Campaña en marcha y control habilitado
+@enduml

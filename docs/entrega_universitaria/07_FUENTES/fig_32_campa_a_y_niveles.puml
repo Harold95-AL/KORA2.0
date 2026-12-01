@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+class "GameManager" as N0
+class "Section" as N1
+class "LevelExit" as N2
+class "EnergyDoor" as N3
+class "sections.json" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

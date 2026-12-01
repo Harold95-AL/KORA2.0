@@ -1,0 +1,12 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+class "NarrativeManager" as N0
+class "GameUI" as N1
+class "StoryTrigger" as N2
+class "narrative.json" as N3
+N0 --> N1
+N1 --> N2
+N2 --> N3
+@enduml

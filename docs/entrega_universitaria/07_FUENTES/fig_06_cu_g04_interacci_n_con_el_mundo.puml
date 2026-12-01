@@ -1,0 +1,18 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Jugador" as A
+rectangle "KORA · Interacción con el mundo" {
+usecase "Inspeccionar terminal" as U0
+usecase "Operar mecanismos" as U1
+usecase "Consultar un registro" as U2
+usecase "Activar checkpoint" as U3
+usecase "Resolver objetivos" as U4
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+@enduml

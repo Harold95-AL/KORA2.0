@@ -1,0 +1,12 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+class "KoraPlayer" as N0
+class "InteractiveTerminal" as N1
+class "Checkpoint" as N2
+class "GameManager" as N3
+N0 --> N1
+N1 --> N2
+N2 --> N3
+@enduml

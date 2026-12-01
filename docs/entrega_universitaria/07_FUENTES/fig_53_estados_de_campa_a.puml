@@ -1,0 +1,12 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+state "menú" as N0
+state "prólogo" as N1
+state "sección" as N2
+state "epílogo" as N3
+N0 --> N1
+N1 --> N2
+N2 --> N3
+@enduml

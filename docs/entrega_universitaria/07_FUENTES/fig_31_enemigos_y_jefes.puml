@@ -1,0 +1,12 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+class "BaseEnemy" as N0
+class "Projectile" as N1
+class "Boss" as N2
+class "MovingPlatform" as N3
+N0 --> N1
+N1 --> N2
+N2 --> N3
+@enduml

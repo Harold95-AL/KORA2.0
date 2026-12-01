@@ -1,0 +1,18 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Jugador" as A
+rectangle "KORA · Movimiento y exploración" {
+usecase "Desplazarse" as U0
+usecase "Saltar" as U1
+usecase "Ejecutar dash" as U2
+usecase "Atravesar plataformas" as U3
+usecase "Explorar el nivel" as U4
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+@enduml

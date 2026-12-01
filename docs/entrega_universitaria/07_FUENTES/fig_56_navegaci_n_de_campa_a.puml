@@ -1,0 +1,18 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "Menú" as N0
+rectangle "Prólogo" as N1
+rectangle "1.1 a 1.3" as N2
+rectangle "2.1 a 2.3" as N3
+rectangle "3.1 a 3.3" as N4
+rectangle "4.1 a 4.3" as N5
+rectangle "Epílogo" as N6
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+N5 --> N6
+@enduml

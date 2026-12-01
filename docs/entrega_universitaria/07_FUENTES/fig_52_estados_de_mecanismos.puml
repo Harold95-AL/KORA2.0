@@ -1,0 +1,10 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+state "bloqueado" as N0
+state "disponible" as N1
+state "activado" as N2
+N0 --> N1
+N1 --> N2
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Jugador" as A
+rectangle "KORA · campaña jugable" {
+usecase "Gestionar la sesión" as U0
+usecase "Moverse y explorar" as U1
+usecase "Combatir" as U2
+usecase "Interactuar con el mundo" as U3
+usecase "Completar objetivos" as U4
+usecase "Consultar narrativa y registros" as U5
+usecase "Usar el HUD y las superposiciones" as U6
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+A -- U5
+A -- U6
+@enduml

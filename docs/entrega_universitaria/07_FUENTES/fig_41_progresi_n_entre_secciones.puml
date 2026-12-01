@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "Objetivos" as N0
+rectangle "¿Requisitos completos?" as N1
+rectangle "Salida" as N2
+rectangle "Registrar completado" as N3
+rectangle "Siguiente escena" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

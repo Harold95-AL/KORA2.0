@@ -1,0 +1,17 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-09" {
+usecase "Combatir contra enemigo" as Base
+usecase "Evaluar alcance del golpe" as U0
+Base ..> U0 : <<include>>
+usecase "Resolver daño al contacto" as U1
+Base ..> U1 : <<include>>
+usecase "Eliminar enemigo" as U2
+U2 ..> Base : <<extend>>
+}
+A -- Base
+note bottom of Base : La salud del enemigo llega a cero
+@enduml

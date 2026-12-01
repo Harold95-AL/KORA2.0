@@ -1,0 +1,18 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Jugador" as A
+rectangle "KORA · Narrativa y progreso" {
+usecase "Ver el prólogo" as U0
+usecase "Avanzar un diálogo" as U1
+usecase "Completar una sección" as U2
+usecase "Consultar el archivo" as U3
+usecase "Ver el epílogo" as U4
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+@enduml

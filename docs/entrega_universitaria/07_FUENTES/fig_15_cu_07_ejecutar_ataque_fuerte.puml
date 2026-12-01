@@ -1,0 +1,17 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-07" {
+usecase "Ejecutar ataque fuerte" as Base
+usecase "Evaluar comando fuerte" as U0
+Base ..> U0 : <<include>>
+usecase "Resolver ventana de impacto" as U1
+Base ..> U1 : <<include>>
+usecase "Romper guardia frontal" as U2
+U2 ..> Base : <<extend>>
+}
+A -- Base
+note bottom of Base : Bruto en guardia y daño suficiente
+@enduml

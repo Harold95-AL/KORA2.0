@@ -1,0 +1,18 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Desarrollador" as A
+rectangle "Entorno de desarrollo KORA" {
+usecase "Editar escenas y recursos en Godot" as U0
+usecase "Revisar proyecto e importaciones" as U1
+usecase "Ejecutar pruebas con SceneTree" as U2
+usecase "Abrir laboratorio y selector" as U3
+usecase "Inspeccionar colisiones en el laboratorio" as U4
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+@enduml

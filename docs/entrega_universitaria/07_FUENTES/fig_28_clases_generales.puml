@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+class GameManager
+class Section
+class KoraPlayer
+class LabMotion
+class BaseEnemy
+class Boss
+class InteractiveTerminal
+class Checkpoint
+class NarrativeManager
+class GameUI
+GameManager ..> Section : carga escena
+Section *-- KoraPlayer : contiene
+Section *-- BaseEnemy : contiene
+Section *-- Boss : contiene
+Section *-- InteractiveTerminal : contiene
+Section *-- Checkpoint : contiene
+KoraPlayer *-- LabMotion : usa
+KoraPlayer ..> GameManager : daño / respawn
+InteractiveTerminal ..> NarrativeManager : solicita diálogo
+NarrativeManager ..> GameUI : muestra texto
+Checkpoint ..> GameManager : registra punto
+@enduml

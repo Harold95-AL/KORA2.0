@@ -1,0 +1,764 @@
+{
+  "site": "https://kora10.atlassian.net",
+  "query": "project = KORA ORDER BY key ASC",
+  "date": "2026-11-30",
+  "project": {
+    "id": "10002",
+    "key": "KORA",
+    "name": "KORA — Game Development",
+    "projectTypeKey": "software",
+    "style": "next-gen"
+  },
+  "board": {
+    "id": 3,
+    "name": "KORA board",
+    "type": "simple",
+    "isPrivate": false,
+    "location": {
+      "displayName": "KORA — Game Development (KORA)",
+      "name": "KORA — Game Development (KORA)",
+      "projectId": 10002,
+      "projectKey": "KORA",
+      "projectName": "KORA — Game Development",
+      "projectTypeKey": "software"
+    }
+  },
+  "sprints": [
+    {
+      "id": 3,
+      "state": "closed",
+      "name": "KORA Sprint 1",
+      "startDate": "2026-11-10T14:00:00.000Z",
+      "endDate": "2026-11-14T23:00:00.000Z",
+      "completeDate": "2026-11-30T15:57:29.929Z",
+      "originBoardId": 3,
+      "goal": "Base técnica, movimiento, cámara y tutorial funcional"
+    },
+    {
+      "id": 5,
+      "state": "closed",
+      "name": "Sprint 3 — Enemigos e IA",
+      "startDate": "2026-11-30T15:48:53.300Z",
+      "endDate": "2026-12-14T15:48:51.000Z",
+      "completeDate": "2026-11-30T15:57:25.717Z",
+      "originBoardId": 3,
+      "goal": "Enemigos completos con patrullaje, detección, combate y recompensas"
+    },
+    {
+      "id": 6,
+      "state": "active",
+      "name": "Sprint 4 — Exploración y mundo vivo",
+      "startDate": "2026-11-30T15:57:38.588Z",
+      "endDate": "2026-12-14T15:57:35.000Z",
+      "originBoardId": 3,
+      "goal": "Niveles reutilizables, checkpoints, cristales, fondos y efectos"
+    },
+    {
+      "id": 4,
+      "state": "future",
+      "name": "Sprint 2 — Combate y HUD",
+      "originBoardId": 3,
+      "goal": "Disparo, proyectiles, daño y retroalimentación al jugador"
+    },
+    {
+      "id": 7,
+      "state": "future",
+      "name": "Sprint 5 — Narrativa y progreso",
+      "originBoardId": 3,
+      "goal": "Historia, interfaz, progreso persistente, sonido y cierre de niveles"
+    },
+    {
+      "id": 8,
+      "state": "future",
+      "name": "Sprint 6 — Calidad y lanzamiento",
+      "originBoardId": 3,
+      "goal": "Pruebas, corrección, optimización, documentación y publicación web"
+    }
+  ],
+  "issues": [
+    {
+      "key": "KORA-1",
+      "title": "EP1 Arquitectura y motor",
+      "type": "Epic",
+      "description": "**Objetivo:** Configurar Phaser 4, Vite, TypeScript, estructura modular de escenas, gestión de recursos y compilación reproducible.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "High",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-10",
+      "due": "2026-11-14",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-2",
+      "title": "EP 2 Personaje y movimiento",
+      "type": "Epic",
+      "description": "**Objetivo:** Control responsivo del protagonista, colisiones, saltos, animaciones de movimiento, cámara y puntos de reaparición.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "High",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-10",
+      "due": "2026-11-29",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-3",
+      "title": "EP 3 Combate y habilidades",
+      "type": "Epic",
+      "description": "**Objetivo:** Disparo original de energía, proyectiles, detección de impactos, daño, retroalimentación visual y mejoras moderadas.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "High",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-15",
+      "due": "2026-11-29",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-4",
+      "title": "EP 4 Enemigos e inteligencia artificial",
+      "type": "Epic",
+      "description": "**Objetivo:** Enemigos con patrullaje, detección, ataque, estados, daño y equilibrio de dificultad.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-20",
+      "due": "2026-11-24",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-5",
+      "title": "EP 5 Diseño de niveles y exploración",
+      "type": "Epic",
+      "description": "**Objetivo:** Niveles independientes con rutas, obstáculos, plataformas, cristales, eventos y llegada al núcleo.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Listo",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-13",
+      "due": "2026-12-04",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-6",
+      "title": "EP 6 Arte, escenarios y animaciones",
+      "type": "Epic",
+      "description": "**Objetivo:** Identidad pixel art de cristal y energía, fondos multicapa, ambientación animada, sprites y efectos.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Listo",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-12",
+      "due": "2026-12-10",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-7",
+      "title": "EP 7 Historia y narrativa",
+      "type": "Epic",
+      "description": "**Objetivo:** Accidente de nave, misterio del planeta, diálogos, descubrimiento del núcleo y desenlace.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-30",
+      "due": "2026-12-04",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-8",
+      "title": "EP 8Interfaz, progreso y guardado",
+      "type": "Epic",
+      "description": "**Objetivo:** Menú, pausa, HUD, cronómetro, vidas, selección de niveles, opciones y persistencia local.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-11-18",
+      "due": "2026-12-04",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-9",
+      "title": "EP 9Audio y experiencia sensorial",
+      "type": "Epic",
+      "description": "**Objetivo:** Música original o licenciada, sonidos de acciones, mezcla, estados de audio y accesibilidad básica.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-12-02",
+      "due": "2026-12-04",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-10",
+      "title": "EP 10 Pruebas, rendimiento y publicación",
+      "type": "Epic",
+      "description": "**Objetivo:** Pruebas funcionales, compatibilidad web, rendimiento en equipos modestos, documentación y despliegue.\n\n**Criterio de cierre:** Funcionalidades hijas verificadas e integradas en una build jugable.\n**Planificación:** desarrollo incremental mediante sprints.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": null,
+      "start": "2026-12-05",
+      "due": "2026-12-10",
+      "points": null,
+      "sprints": []
+    },
+    {
+      "key": "KORA-11",
+      "title": "Preparar entorno Phaser 4, Vite y TypeScript",
+      "type": "Historia",
+      "description": "Como desarrollador, necesito iniciar el motor para ejecutar el videojuego en navegador.\n\n**Aceptación:** npm install, npm run dev y npm run build finalizan sin error y se ve una escena inicial funcional.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-1",
+      "start": "2026-11-10",
+      "due": "2026-11-12",
+      "points": 3,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-12",
+      "title": "Diseñar escenas Boot, Menu, Game y Results",
+      "type": "Historia",
+      "description": "**Necesidad:** Diseñar escenas Boot, Menu, Game y Results.\n\n**Criterios de aceptación:**\n\n* Las escenas hacen transiciones reproducibles y liberan recursos al salir.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-1",
+      "start": "2026-11-10",
+      "due": "2026-11-11",
+      "points": 5,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-13",
+      "title": "Implementar carga y gestión de assets",
+      "type": "Historia",
+      "description": "**Necesidad:** Implementar carga y gestión de assets.\n\n**Criterios de aceptación:**\n\n* El precargador indica progreso y no duplica texturas ni sonidos.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-1",
+      "start": "2026-11-11",
+      "due": "2026-11-13",
+      "points": 3,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-14",
+      "title": "Implementar movimiento horizontal y salto",
+      "type": "Historia",
+      "description": "**Necesidad:** Implementar movimiento horizontal y salto.\n\n**Criterios de aceptación:**\n\n* El jugador se mueve, salta y aterriza sin atravesar plataformas.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-2",
+      "start": "2026-11-11",
+      "due": "2026-11-13",
+      "points": 5,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-15",
+      "title": "Configurar colisiones, gravedad y plataformas",
+      "type": "Historia",
+      "description": "**Necesidad:** Configurar colisiones, gravedad y plataformas.\n\n**Criterios de aceptación:**\n\n* Colisiones estables contra suelo, bordes y plataformas.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-2",
+      "start": "2026-11-12",
+      "due": "2026-11-13",
+      "points": 5,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-16",
+      "title": "Configurar cámara de seguimiento y límites",
+      "type": "Historia",
+      "description": "**Necesidad:** Configurar cámara de seguimiento y límites.\n\n**Criterios de aceptación:**\n\n* La cámara sigue al protagonista sin mostrar zonas fuera del mapa.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-2",
+      "start": "2026-11-13",
+      "due": "2026-11-14",
+      "points": 3,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-17",
+      "title": "Agregar checkpoints y reaparición",
+      "type": "Historia",
+      "description": "**Necesidad:** Agregar checkpoints y reaparición.\n\n**Criterios de aceptación:**\n\n* Al morir reaparece en el último punto activado.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 4.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-2",
+      "start": "2026-11-25",
+      "due": "2026-11-26",
+      "points": 5,
+      "sprints": [
+        6
+      ]
+    },
+    {
+      "key": "KORA-18",
+      "title": "Crear sistema de disparo de energía",
+      "type": "Historia",
+      "description": "**Necesidad:** Crear sistema de disparo de energía.\n\n**Criterios de aceptación:**\n\n* Disparo accionable con enfriamiento y dirección coherente.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 2.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-3",
+      "start": "2026-11-15",
+      "due": "2026-11-17",
+      "points": 5,
+      "sprints": [
+        4
+      ]
+    },
+    {
+      "key": "KORA-19",
+      "title": "Crear proyectil e impacto visual",
+      "type": "Historia",
+      "description": "**Necesidad:** Crear proyectil e impacto visual.\n\n**Criterios de aceptación:**\n\n* El proyectil desaparece al impactar e inicia animación.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 2.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-3",
+      "start": "2026-11-16",
+      "due": "2026-11-18",
+      "points": 3,
+      "sprints": [
+        4
+      ]
+    },
+    {
+      "key": "KORA-20",
+      "title": "Implementar daño, invulnerabilidad y vida",
+      "type": "Historia",
+      "description": "**Necesidad:** Implementar daño, invulnerabilidad y vida.\n\n**Criterios de aceptación:**\n\n* Jugador y enemigos reciben daño correcto con feedback.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 2.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-3",
+      "start": "2026-11-17",
+      "due": "2026-11-19",
+      "points": 5,
+      "sprints": [
+        4
+      ]
+    },
+    {
+      "key": "KORA-21",
+      "title": "Diseñar mejora simple de habilidad",
+      "type": "Historia",
+      "description": "**Necesidad:** Diseñar mejora simple de habilidad.\n\n**Criterios de aceptación:**\n\n* Una mejora desbloqueada afecta al combate.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 4.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-3",
+      "start": "2026-11-27",
+      "due": "2026-11-29",
+      "points": 3,
+      "sprints": [
+        6
+      ]
+    },
+    {
+      "key": "KORA-22",
+      "title": "Crear enemigo patrullero",
+      "type": "Historia",
+      "description": "**Necesidad:** Crear enemigo patrullero.\n\n**Criterios de aceptación:**\n\n* El enemigo patrulla y gira sin salir de su zona.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 3.",
+      "status": "Listo",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-4",
+      "start": "2026-11-20",
+      "due": "2026-11-22",
+      "points": 5,
+      "sprints": [
+        5
+      ]
+    },
+    {
+      "key": "KORA-23",
+      "title": "Implementar estados de IA y detección",
+      "type": "Historia",
+      "description": "**Necesidad:** Implementar estados de IA y detección.\n\n**Criterios de aceptación:**\n\n* El enemigo alterna reposo, patrulla, persecución y ataque.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 3.",
+      "status": "Listo",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-4",
+      "start": "2026-11-21",
+      "due": "2026-11-23",
+      "points": 5,
+      "sprints": [
+        5
+      ]
+    },
+    {
+      "key": "KORA-24",
+      "title": "Implementar eliminación y recompensas",
+      "type": "Historia",
+      "description": "**Necesidad:** Implementar eliminación y recompensas.\n\n**Criterios de aceptación:**\n\n* La derrota produce animación y recompensa una sola vez.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 3.",
+      "status": "Listo",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-4",
+      "start": "2026-11-23",
+      "due": "2026-11-24",
+      "points": 3,
+      "sprints": [
+        5
+      ]
+    },
+    {
+      "key": "KORA-25",
+      "title": "Construir nivel tutorial jugable",
+      "type": "Historia",
+      "description": "**Necesidad:** Construir nivel tutorial jugable.\n\n**Criterios de aceptación:**\n\n* El nivel incluye inicio, retos de salto y meta alcanzable.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-5",
+      "start": "2026-11-13",
+      "due": "2026-11-14",
+      "points": 8,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-26",
+      "title": "Implementar sistema de niveles independientes",
+      "type": "Historia",
+      "description": "**Necesidad:** Implementar sistema de niveles independientes.\n\n**Criterios de aceptación:**\n\n* Se pueden cargar niveles separados sin fugas de estado.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 4.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-5",
+      "start": "2026-11-25",
+      "due": "2026-11-27",
+      "points": 5,
+      "sprints": [
+        6
+      ]
+    },
+    {
+      "key": "KORA-27",
+      "title": "Integrar obstáculos y cristales interactivos",
+      "type": "Historia",
+      "description": "**Necesidad:** Integrar obstáculos y cristales interactivos.\n\n**Criterios de aceptación:**\n\n* Objetos muestran reacción y recolección funcional.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 4.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-5",
+      "start": "2026-11-26",
+      "due": "2026-11-28",
+      "points": 5,
+      "sprints": [
+        6
+      ]
+    },
+    {
+      "key": "KORA-28",
+      "title": "Diseñar progresión hacia el núcleo",
+      "type": "Historia",
+      "description": "**Necesidad:** Diseñar progresión hacia el núcleo.\n\n**Criterios de aceptación:**\n\n* Los niveles conectan con el objetivo de liberar el planeta.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 5.",
+      "status": "En curso",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-5",
+      "start": "2026-11-30",
+      "due": "2026-12-02",
+      "points": 5,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-29",
+      "title": "Integrar sprites y animaciones del protagonista",
+      "type": "Historia",
+      "description": "**Necesidad:** Integrar sprites y animaciones del protagonista.\n\n**Criterios de aceptación:**\n\n* Reposo, carrera, salto y aterrizaje mantienen identidad.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 1.",
+      "status": "Listo",
+      "priority": "High",
+      "assignee": null,
+      "parent": "KORA-6",
+      "start": "2026-11-12",
+      "due": "2026-11-14",
+      "points": 5,
+      "sprints": [
+        3
+      ]
+    },
+    {
+      "key": "KORA-30",
+      "title": "Diseñar fondos multicapa y parallax",
+      "type": "Historia",
+      "description": "**Necesidad:** Diseñar fondos multicapa y parallax.\n\n**Criterios de aceptación:**\n\n* Capas de profundidad legibles en distintas resoluciones.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 4.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-6",
+      "start": "2026-11-25",
+      "due": "2026-11-29",
+      "points": 5,
+      "sprints": [
+        6
+      ]
+    },
+    {
+      "key": "KORA-31",
+      "title": "Añadir ambientación viva y efectos de cristales",
+      "type": "Historia",
+      "description": "**Necesidad:** Añadir ambientación viva y efectos de cristales.\n\n**Criterios de aceptación:**\n\n* Partículas y brillos no perjudican el rendimiento.\n* Verificado dentro del juego y sin errores críticos en consola.\n\n**Sprint planificado:** 4.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-6",
+      "start": "2026-11-27",
+      "due": "2026-11-29",
+      "points": 5,
+      "sprints": [
+        6
+      ]
+    },
+    {
+      "key": "KORA-32",
+      "title": "Pulir efectos visuales de combate y transiciones",
+      "type": "Historia",
+      "description": "**Objetivo:** Pulir efectos visuales de combate y transiciones.\n\n**Aceptación:** Impactos, destellos y transiciones consistentes. Verificación manual y sin errores críticos de consola.",
+      "status": "En curso",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-6",
+      "start": "2026-11-18",
+      "due": "2026-11-19",
+      "points": 3,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-33",
+      "title": "Escribir apertura: accidente de nave",
+      "type": "Historia",
+      "description": "**Objetivo:** Escribir apertura: accidente de nave.\n\n**Aceptación:** Introducción explica el accidente y permite jugar sin bloqueo. Verificación manual y sin errores críticos de consola.",
+      "status": "En curso",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-7",
+      "start": "2026-11-30",
+      "due": "2026-12-01",
+      "points": 3,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-34",
+      "title": "Implementar diálogos y eventos narrativos",
+      "type": "Historia",
+      "description": "**Objetivo:** Implementar diálogos y eventos narrativos.\n\n**Aceptación:** Diálogos avanzan, se omiten y se adaptan a pantalla. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-7",
+      "start": "2026-12-01",
+      "due": "2026-12-03",
+      "points": 5,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-35",
+      "title": "Crear cierre narrativo del núcleo",
+      "type": "Historia",
+      "description": "**Objetivo:** Crear cierre narrativo del núcleo.\n\n**Aceptación:** Completar el último nivel activa desenlace. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-7",
+      "start": "2026-12-03",
+      "due": "2026-12-04",
+      "points": 5,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-36",
+      "title": "Implementar HUD de vidas y cronómetro",
+      "type": "Historia",
+      "description": "**Objetivo:** Implementar HUD de vidas y cronómetro.\n\n**Aceptación:** Indicadores se actualizan correctamente. Verificación manual y sin errores críticos de consola.",
+      "status": "Listo",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-8",
+      "start": "2026-11-18",
+      "due": "2026-11-19",
+      "points": 3,
+      "sprints": [
+        4
+      ]
+    },
+    {
+      "key": "KORA-37",
+      "title": "Implementar menú y pantalla de pausa",
+      "type": "Historia",
+      "description": "**Objetivo:** Implementar menú y pantalla de pausa.\n\n**Aceptación:** Se puede iniciar, pausar, reanudar y reiniciar. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-8",
+      "start": "2026-11-30",
+      "due": "2026-12-01",
+      "points": 3,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-38",
+      "title": "Guardar progreso en almacenamiento local",
+      "type": "Historia",
+      "description": "**Objetivo:** Guardar progreso en almacenamiento local.\n\n**Aceptación:** Progreso persiste y tolera datos corruptos. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-8",
+      "start": "2026-12-01",
+      "due": "2026-12-03",
+      "points": 5,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-39",
+      "title": "Crear selector de niveles desbloqueados",
+      "type": "Historia",
+      "description": "**Objetivo:** Crear selector de niveles desbloqueados.\n\n**Aceptación:** Solo se accede a niveles disponibles. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-8",
+      "start": "2026-12-02",
+      "due": "2026-12-04",
+      "points": 3,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-40",
+      "title": "Integrar efectos sonoros de salto, disparo e impacto",
+      "type": "Historia",
+      "description": "**Objetivo:** Integrar efectos sonoros de salto, disparo e impacto.\n\n**Aceptación:** Sonidos sincronizados y sin saturación. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-9",
+      "start": "2026-12-02",
+      "due": "2026-12-04",
+      "points": 3,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-41",
+      "title": "Crear música ambiental y controles de volumen",
+      "type": "Historia",
+      "description": "**Objetivo:** Crear música ambiental y controles de volumen.\n\n**Aceptación:** La música cambia por escena y permite silenciar. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-9",
+      "start": "2026-12-02",
+      "due": "2026-12-04",
+      "points": 3,
+      "sprints": [
+        7
+      ]
+    },
+    {
+      "key": "KORA-42",
+      "title": "Definir pruebas de controles, colisiones y progreso",
+      "type": "Historia",
+      "description": "**Objetivo:** Definir pruebas de controles, colisiones y progreso.\n\n**Aceptación:** Checklist reproducible cubre mecánicas centrales. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-10",
+      "start": "2026-12-05",
+      "due": "2026-12-07",
+      "points": 5,
+      "sprints": [
+        8
+      ]
+    },
+    {
+      "key": "KORA-43",
+      "title": "Optimizar rendimiento en navegadores modestos",
+      "type": "Historia",
+      "description": "**Objetivo:** Optimizar rendimiento en navegadores modestos.\n\n**Aceptación:** Una prueba documentada verifica fluidez y memoria. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-10",
+      "start": "2026-12-07",
+      "due": "2026-12-09",
+      "points": 5,
+      "sprints": [
+        8
+      ]
+    },
+    {
+      "key": "KORA-44",
+      "title": "Preparar despliegue web y guía de instalación",
+      "type": "Historia",
+      "description": "**Objetivo:** Preparar despliegue web y guía de instalación.\n\n**Aceptación:** Build publicada funciona y cuenta con instrucciones. Verificación manual y sin errores críticos de consola.",
+      "status": "Por hacer",
+      "priority": "Medium",
+      "assignee": null,
+      "parent": "KORA-10",
+      "start": "2026-12-08",
+      "due": "2026-12-10",
+      "points": 3,
+      "sprints": [
+        8
+      ]
+    }
+  ]
+}

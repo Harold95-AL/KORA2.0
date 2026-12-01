@@ -1,0 +1,17 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-08" {
+usecase "Recibir daño" as Base
+usecase "Evaluar inmunidad" as U0
+Base ..> U0 : <<include>>
+usecase "Descontar salud aceptada" as U1
+Base ..> U1 : <<include>>
+usecase "Iniciar muerte" as U2
+U2 ..> Base : <<extend>>
+}
+A -- Base
+note bottom of Base : Salud agotada después del impacto
+@enduml

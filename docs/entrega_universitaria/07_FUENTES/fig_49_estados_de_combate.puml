@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+state "combo_1" as N0
+state "combo_2" as N1
+state "combo_3" as N2
+state "combo_1_end" as N3
+state "idle" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

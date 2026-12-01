@@ -1,0 +1,17 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-01" {
+usecase "Iniciar aventura" as Base
+usecase "Restablecer la sesión" as U0
+Base ..> U0 : <<include>>
+usecase "Mostrar prólogo" as U1
+Base ..> U1 : <<include>>
+usecase "Finalizar prólogo al omitir" as U2
+U2 ..> Base : <<extend>>
+}
+A -- Base
+note bottom of Base : Se pulsa omitir durante el prólogo
+@enduml

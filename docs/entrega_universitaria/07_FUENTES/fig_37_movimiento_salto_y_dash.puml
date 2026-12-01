@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "Leer entrada" as N0
+rectangle "Aplicar física" as N1
+rectangle "¿Hay apoyo?" as N2
+rectangle "Saltar o dash" as N3
+rectangle "Resolver colisión" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

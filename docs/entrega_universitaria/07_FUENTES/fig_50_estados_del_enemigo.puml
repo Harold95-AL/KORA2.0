@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+state "patrol" as N0
+state "warning" as N1
+state "attack" as N2
+state "rest" as N3
+state "death" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor "Jugador" as A
+rectangle "KORA · Gestión de partida" {
+usecase "Iniciar aventura" as U0
+usecase "Continuar la sesión en memoria" as U1
+usecase "Seleccionar sección" as U2
+usecase "Pausar y reanudar" as U3
+usecase "Reiniciar la sección" as U4
+usecase "Volver al menú" as U5
+}
+A -- U0
+A -- U1
+A -- U2
+A -- U3
+A -- U4
+A -- U5
+@enduml

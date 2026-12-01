@@ -1,0 +1,16 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "GameManager" as N0
+rectangle "Section" as N1
+rectangle "KoraPlayer" as N2
+rectangle "GameUI" as N3
+rectangle "NarrativeManager" as N4
+rectangle "sections.json" as N5
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+@enduml

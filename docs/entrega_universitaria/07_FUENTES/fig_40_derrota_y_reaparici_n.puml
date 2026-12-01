@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "Recibir daño" as N0
+rectangle "¿Vida cero?" as N1
+rectangle "Animación de muerte" as N2
+rectangle "Recargar" as N3
+rectangle "Checkpoint" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

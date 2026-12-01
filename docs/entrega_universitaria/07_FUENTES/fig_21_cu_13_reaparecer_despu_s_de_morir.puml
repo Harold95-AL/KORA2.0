@@ -1,0 +1,15 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+actor Jugador as A
+rectangle "KORA · CU-13" {
+usecase "Reaparecer después de morir" as Base
+usecase "Restaurar salud" as U0
+Base ..> U0 : <<include>>
+usecase "Recargar sección" as U1
+Base ..> U1 : <<include>>
+}
+A -- Base
+note bottom of Base : Ha terminado la retención del fotograma final
+@enduml

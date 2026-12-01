@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+participant "Jugador" as N0
+participant "KoraPlayer" as N1
+participant "LabMotion" as N2
+participant "BaseEnemy" as N3
+participant "GameManager" as N4
+N0 -> N1 : solicita / informa
+N1 -> N2 : solicita / informa
+N2 -> N3 : solicita / informa
+N3 -> N4 : solicita / informa
+@enduml

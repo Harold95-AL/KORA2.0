@@ -1,0 +1,1177 @@
+[
+  {
+    "numero": 1,
+    "seccion": "6.1",
+    "titulo": "Organización del sistema",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_01_organizaci_n_del_sistema.png",
+    "svg": "03_UML_ARQUITECTURA/fig_01_organizaci_n_del_sistema.svg",
+    "fuente": "07_FUENTES/fig_01_organizaci_n_del_sistema.puml",
+    "descripcion": "Delimita las responsabilidades que atraviesa una partida local.",
+    "elementos": "Menú y cinemáticas, GameManager, Escena de sección, Jugador y entidades, NarrativeManager, GameUI",
+    "funcionamiento": "Los botones solicitan transiciones al autoload. El nivel contiene los cuerpos físicos y mecanismos que despiertan episodios narrativos; GameUI presenta el texto resultante.",
+    "rf": [
+      "RF-01",
+      "RF-02",
+      "RF-13",
+      "RF-15"
+    ],
+    "evidencia": [
+      "scripts/ui/main_menu.gd",
+      "autoload/game_manager.gd",
+      "scripts/world/section.gd",
+      "autoload/narrative_manager.gd",
+      "autoload/game_ui.gd"
+    ]
+  },
+  {
+    "numero": 2,
+    "seccion": "6.2",
+    "titulo": "Casos de uso generales",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_02_casos_de_uso_generales.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_02_casos_de_uso_generales.svg",
+    "fuente": "07_FUENTES/fig_02_casos_de_uso_generales.puml",
+    "descripcion": "Inventario de objetivos observables desde el rol de jugador.",
+    "elementos": "Jugador y Gestionar la sesión, Moverse y explorar, Combatir, Interactuar con el mundo, Completar objetivos, Consultar narrativa y registros, Usar el HUD y las superposiciones",
+    "funcionamiento": "Cada asociación expresa participación en un objetivo independiente. Las inclusiones y extensiones concretas se desarrollan en los modelos particulares.",
+    "rf": [
+      "RF-01",
+      "RF-04",
+      "RF-06",
+      "RF-13",
+      "RF-14",
+      "RF-15",
+      "RF-16",
+      "RF-17"
+    ],
+    "evidencia": [
+      "autoload/game_manager.gd",
+      "scripts/player/player.gd",
+      "scripts/entities/interactive.gd",
+      "autoload/narrative_manager.gd",
+      "autoload/game_ui.gd"
+    ]
+  },
+  {
+    "numero": 3,
+    "seccion": "6.3",
+    "titulo": "CU-G01 · Gestión de partida",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_03_cu_g01_gesti_n_de_partida.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_03_cu_g01_gesti_n_de_partida.svg",
+    "fuente": "07_FUENTES/fig_03_cu_g01_gesti_n_de_partida.puml",
+    "descripcion": "Agrupa las responsabilidades de gestión de partida según el punto de vista externo.",
+    "elementos": "Jugador y Iniciar aventura, Continuar la sesión en memoria, Seleccionar sección, Pausar y reanudar, Reiniciar la sección, Volver al menú",
+    "funcionamiento": "Continuar se habilita cuando ya existe un índice de sección; Nueva partida borra el progreso de esta ejecución.",
+    "rf": [
+      "RF-01",
+      "RF-02",
+      "RF-03",
+      "RF-18"
+    ],
+    "evidencia": [
+      "autoload/game_manager.gd",
+      "scripts/ui/main_menu.gd",
+      "autoload/game_ui.gd"
+    ]
+  },
+  {
+    "numero": 4,
+    "seccion": "6.3",
+    "titulo": "CU-G02 · Movimiento y exploración",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_04_cu_g02_movimiento_y_exploraci_n.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_04_cu_g02_movimiento_y_exploraci_n.svg",
+    "fuente": "07_FUENTES/fig_04_cu_g02_movimiento_y_exploraci_n.puml",
+    "descripcion": "Agrupa las responsabilidades de movimiento y exploración según el punto de vista externo.",
+    "elementos": "Jugador y Desplazarse, Saltar, Ejecutar dash, Atravesar plataformas, Explorar el nivel",
+    "funcionamiento": "El terreno y el estado aéreo condicionan las opciones disponibles. El protagonista usa la física de Godot en campaña.",
+    "rf": [
+      "RF-04",
+      "RF-05",
+      "RF-12"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 5,
+    "seccion": "6.3",
+    "titulo": "CU-G03 · Combate",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_05_cu_g03_combate.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_05_cu_g03_combate.svg",
+    "fuente": "07_FUENTES/fig_05_cu_g03_combate.puml",
+    "descripcion": "Agrupa las responsabilidades de combate según el punto de vista externo.",
+    "elementos": "Jugador y Atacar y encadenar golpes, Ejecutar golpe fuerte, Esquivar con dash, Recibir daño, Derrotar enemigos, Afrontar un jefe",
+    "funcionamiento": "Los golpes ordinarios encadenan fases y el golpe fuerte puede romper guardia. Los jefes cuentan con una ventana vulnerable propia.",
+    "rf": [
+      "RF-05",
+      "RF-06",
+      "RF-07",
+      "RF-08",
+      "RF-09",
+      "RF-10"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd",
+      "scripts/entities/enemy.gd",
+      "scripts/entities/boss.gd"
+    ]
+  },
+  {
+    "numero": 6,
+    "seccion": "6.3",
+    "titulo": "CU-G04 · Interacción con el mundo",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_06_cu_g04_interacci_n_con_el_mundo.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_06_cu_g04_interacci_n_con_el_mundo.svg",
+    "fuente": "07_FUENTES/fig_06_cu_g04_interacci_n_con_el_mundo.puml",
+    "descripcion": "Agrupa las responsabilidades de interacción con el mundo según el punto de vista externo.",
+    "elementos": "Jugador y Inspeccionar terminal, Operar mecanismos, Consultar un registro, Activar checkpoint, Resolver objetivos",
+    "funcionamiento": "La proximidad habilita las terminales; los checkpoints se activan automáticamente cuando el cuerpo del jugador entra en su área.",
+    "rf": [
+      "RF-11",
+      "RF-13",
+      "RF-14",
+      "RF-16"
+    ],
+    "evidencia": [
+      "scripts/entities/interactive.gd",
+      "scripts/entities/checkpoint.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 7,
+    "seccion": "6.3",
+    "titulo": "CU-G05 · Narrativa y progreso",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_07_cu_g05_narrativa_y_progreso.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_07_cu_g05_narrativa_y_progreso.svg",
+    "fuente": "07_FUENTES/fig_07_cu_g05_narrativa_y_progreso.puml",
+    "descripcion": "Agrupa las responsabilidades de narrativa y progreso según el punto de vista externo.",
+    "elementos": "Jugador y Ver el prólogo, Avanzar un diálogo, Completar una sección, Consultar el archivo, Ver el epílogo",
+    "funcionamiento": "Los eventos únicos se controlan por flags; las lecturas opcionales por records. Completar la última sección abre el epílogo.",
+    "rf": [
+      "RF-02",
+      "RF-14",
+      "RF-15",
+      "RF-16"
+    ],
+    "evidencia": [
+      "scripts/ui/cinematic.gd",
+      "autoload/narrative_manager.gd",
+      "autoload/game_ui.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 8,
+    "seccion": "6.3",
+    "titulo": "CU-G06 · Herramientas de desarrollo",
+    "cu": "",
+    "png": "02_UML_CASOS_DE_USO/fig_08_cu_g06_herramientas_de_desarrollo.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_08_cu_g06_herramientas_de_desarrollo.svg",
+    "fuente": "07_FUENTES/fig_08_cu_g06_herramientas_de_desarrollo.puml",
+    "descripcion": "Agrupa las responsabilidades de herramientas de desarrollo según el punto de vista externo.",
+    "elementos": "Desarrollador y Editar escenas y recursos en Godot, Revisar proyecto e importaciones, Ejecutar pruebas con SceneTree, Abrir laboratorio y selector, Inspeccionar colisiones en el laboratorio",
+    "funcionamiento": "El límite incluye editor y herramientas de verificación. El selector también es accesible desde el producto; editar escenas pertenece al entorno de autoría.",
+    "rf": [
+      "RF-03",
+      "RF-21"
+    ],
+    "evidencia": [
+      "project.godot",
+      "scripts/lab/reference_lab.gd",
+      "tests/campaign_test.gd"
+    ]
+  },
+  {
+    "numero": 9,
+    "seccion": "6.4",
+    "titulo": "CU-01 · Iniciar aventura",
+    "cu": "CU-01",
+    "png": "02_UML_CASOS_DE_USO/fig_09_cu_01_iniciar_aventura.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_09_cu_01_iniciar_aventura.svg",
+    "fuente": "07_FUENTES/fig_09_cu_01_iniciar_aventura.puml",
+    "descripcion": "Especifica el objetivo «iniciar aventura» desde el punto de vista del jugador.",
+    "elementos": "Iniciar aventura, Restablecer la sesión, Mostrar prólogo, Finalizar prólogo al omitir",
+    "funcionamiento": "Una nueva partida vacía checkpoints, mecanismos, registros y secciones completadas antes del prólogo. Condición representada: Se pulsa omitir durante el prólogo.",
+    "rf": [
+      "RF-01",
+      "RF-02"
+    ],
+    "evidencia": [
+      "scripts/ui/main_menu.gd",
+      "autoload/game_manager.gd",
+      "scripts/ui/cinematic.gd"
+    ]
+  },
+  {
+    "numero": 10,
+    "seccion": "6.4",
+    "titulo": "CU-02 · Gestionar sesión",
+    "cu": "CU-02",
+    "png": "02_UML_CASOS_DE_USO/fig_10_cu_02_gestionar_sesi_n.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_10_cu_02_gestionar_sesi_n.svg",
+    "fuente": "07_FUENTES/fig_10_cu_02_gestionar_sesi_n.puml",
+    "descripcion": "Especifica el objetivo «gestionar sesión» desde el punto de vista del jugador.",
+    "elementos": "Gestionar sesión, Recuperar sección actual, Cargar escena de sección",
+    "funcionamiento": "Continuar vuelve al índice registrado. Las claves y los checkpoints tienen alcance de sesión. Condición representada: Continuar habilitado con section_index ≥ 0.",
+    "rf": [
+      "RF-01",
+      "RF-03"
+    ],
+    "evidencia": [
+      "scripts/ui/main_menu.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 11,
+    "seccion": "6.4",
+    "titulo": "CU-03 · Controlar movimiento",
+    "cu": "CU-03",
+    "png": "02_UML_CASOS_DE_USO/fig_11_cu_03_controlar_movimiento.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_11_cu_03_controlar_movimiento.svg",
+    "fuente": "07_FUENTES/fig_11_cu_03_controlar_movimiento.puml",
+    "descripcion": "Especifica el objetivo «controlar movimiento» desde el punto de vista del jugador.",
+    "elementos": "Controlar movimiento, Leer eje horizontal, Resolver movimiento con colisiones",
+    "funcionamiento": "Se transforma el eje teclado/mando en velocidad y se resuelve el cuerpo antes de sincronizar cámara y sprite. Condición representada: Campaña en marcha y control habilitado.",
+    "rf": [
+      "RF-04",
+      "RF-19"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 12,
+    "seccion": "6.4",
+    "titulo": "CU-04 · Ejecutar salto",
+    "cu": "CU-04",
+    "png": "02_UML_CASOS_DE_USO/fig_12_cu_04_ejecutar_salto.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_12_cu_04_ejecutar_salto.svg",
+    "fuente": "07_FUENTES/fig_12_cu_04_ejecutar_salto.puml",
+    "descripcion": "Especifica el objetivo «ejecutar salto» desde el punto de vista del jugador.",
+    "elementos": "Ejecutar salto, Validar apoyo o tolerancia, Aplicar impulso vertical, Acortar ascenso",
+    "funcionamiento": "La entrada se almacena en jump_buffer. El impulso consume la reserva al coincidir con suelo o tiempo de gracia. Condición representada: Se suelta salto durante el ascenso.",
+    "rf": [
+      "RF-04"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 13,
+    "seccion": "6.4",
+    "titulo": "CU-05 · Ejecutar dash",
+    "cu": "CU-05",
+    "png": "02_UML_CASOS_DE_USO/fig_13_cu_05_ejecutar_dash.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_13_cu_05_ejecutar_dash.svg",
+    "fuente": "07_FUENTES/fig_13_cu_05_ejecutar_dash.puml",
+    "descripcion": "Especifica el objetivo «ejecutar dash» desde el punto de vista del jugador.",
+    "elementos": "Ejecutar dash, Validar disponibilidad, Aplicar impulso orientado, Consumir dash aéreo",
+    "funcionamiento": "El motor de movimiento fija velocidad y recarga. El controlador registra el uso aéreo hasta recuperar apoyo. Condición representada: En campaña y sin apoyo al comenzar.",
+    "rf": [
+      "RF-05"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 14,
+    "seccion": "6.4",
+    "titulo": "CU-06 · Ejecutar combo",
+    "cu": "CU-06",
+    "png": "02_UML_CASOS_DE_USO/fig_14_cu_06_ejecutar_combo.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_14_cu_06_ejecutar_combo.svg",
+    "fuente": "07_FUENTES/fig_14_cu_06_ejecutar_combo.puml",
+    "descripcion": "Especifica el objetivo «ejecutar combo» desde el punto de vista del jugador.",
+    "elementos": "Ejecutar combo, Iniciar primer golpe, Evaluar ventana de contacto, Encadenar siguiente golpe",
+    "funcionamiento": "La entrada amortiguada selecciona combo_2 y después combo_3. La marca combo_hit_done limita contactos por golpe. Condición representada: Nueva orden dentro de la cadena.",
+    "rf": [
+      "RF-06"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 15,
+    "seccion": "6.4",
+    "titulo": "CU-07 · Ejecutar ataque fuerte",
+    "cu": "CU-07",
+    "png": "02_UML_CASOS_DE_USO/fig_15_cu_07_ejecutar_ataque_fuerte.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_15_cu_07_ejecutar_ataque_fuerte.svg",
+    "fuente": "07_FUENTES/fig_15_cu_07_ejecutar_ataque_fuerte.puml",
+    "descripcion": "Especifica el objetivo «ejecutar ataque fuerte» desde el punto de vista del jugador.",
+    "elementos": "Ejecutar ataque fuerte, Evaluar comando fuerte, Resolver ventana de impacto, Romper guardia frontal",
+    "funcionamiento": "La orden fuerte usa el remate o lo prepara según el estado; la guardia del bruto afecta el daño frontal. Condición representada: Bruto en guardia y daño suficiente.",
+    "rf": [
+      "RF-07"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd",
+      "scripts/entities/enemy.gd"
+    ]
+  },
+  {
+    "numero": 16,
+    "seccion": "6.4",
+    "titulo": "CU-08 · Recibir daño",
+    "cu": "CU-08",
+    "png": "02_UML_CASOS_DE_USO/fig_16_cu_08_recibir_da_o.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_16_cu_08_recibir_da_o.svg",
+    "fuente": "07_FUENTES/fig_16_cu_08_recibir_da_o.puml",
+    "descripcion": "Especifica el objetivo «recibir daño» desde el punto de vista del jugador.",
+    "elementos": "Recibir daño, Evaluar inmunidad, Descontar salud aceptada, Iniciar muerte",
+    "funcionamiento": "Un golpe aceptado deriva en hurt o death según la salud restante. El jugador muerto descarta nuevos impactos. Condición representada: Salud agotada después del impacto.",
+    "rf": [
+      "RF-10",
+      "RF-12"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 17,
+    "seccion": "6.4",
+    "titulo": "CU-09 · Combatir contra enemigo",
+    "cu": "CU-09",
+    "png": "02_UML_CASOS_DE_USO/fig_17_cu_09_combatir_contra_enemigo.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_17_cu_09_combatir_contra_enemigo.svg",
+    "fuente": "07_FUENTES/fig_17_cu_09_combatir_contra_enemigo.puml",
+    "descripcion": "Especifica el objetivo «combatir contra enemigo» desde el punto de vista del jugador.",
+    "elementos": "Combatir contra enemigo, Evaluar alcance del golpe, Resolver daño al contacto, Eliminar enemigo",
+    "funcionamiento": "El enemigo alterna patrulla, aviso, ataque y recuperación. Solo la intersección de las regiones permite aplicar el golpe del jugador. Condición representada: La salud del enemigo llega a cero.",
+    "rf": [
+      "RF-06",
+      "RF-07",
+      "RF-08"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/entities/enemy.gd"
+    ]
+  },
+  {
+    "numero": 18,
+    "seccion": "6.4",
+    "titulo": "CU-10 · Combatir contra jefe",
+    "cu": "CU-10",
+    "png": "02_UML_CASOS_DE_USO/fig_18_cu_10_combatir_contra_jefe.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_18_cu_10_combatir_contra_jefe.svg",
+    "fuente": "07_FUENTES/fig_18_cu_10_combatir_contra_jefe.puml",
+    "descripcion": "Especifica el objetivo «combatir contra jefe» desde el punto de vista del jugador.",
+    "elementos": "Combatir contra jefe, Afrontar ciclos de ataque, Aprovechar recuperación, Activar segunda fase",
+    "funcionamiento": "ORÚ y Saren aceptan golpes del jugador durante rest; la segunda fase encadena ataques y Saren altera plataformas. Condición representada: Salud restante ≤ mitad de la máxima.",
+    "rf": [
+      "RF-09"
+    ],
+    "evidencia": [
+      "scripts/entities/boss.gd",
+      "scripts/player/player.gd"
+    ]
+  },
+  {
+    "numero": 19,
+    "seccion": "6.4",
+    "titulo": "CU-11 · Interactuar con mecanismo",
+    "cu": "CU-11",
+    "png": "02_UML_CASOS_DE_USO/fig_19_cu_11_interactuar_con_mecanismo.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_19_cu_11_interactuar_con_mecanismo.svg",
+    "fuente": "07_FUENTES/fig_19_cu_11_interactuar_con_mecanismo.puml",
+    "descripcion": "Especifica el objetivo «interactuar con mecanismo» desde el punto de vista del jugador.",
+    "elementos": "Interactuar con mecanismo, Localizar interactivo cercano, Evaluar requisitos, Mostrar pista de bloqueo",
+    "funcionamiento": "El receptor decide si lee un registro, sintoniza un resonador o marca una clave. La pista explica un uso prematuro. Condición representada: Falta una clave previa.",
+    "rf": [
+      "RF-13",
+      "RF-15"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/entities/interactive.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 20,
+    "seccion": "6.4",
+    "titulo": "CU-12 · Activar checkpoint",
+    "cu": "CU-12",
+    "png": "02_UML_CASOS_DE_USO/fig_20_cu_12_activar_checkpoint.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_20_cu_12_activar_checkpoint.svg",
+    "fuente": "07_FUENTES/fig_20_cu_12_activar_checkpoint.puml",
+    "descripcion": "Especifica el objetivo «activar checkpoint» desde el punto de vista del jugador.",
+    "elementos": "Activar checkpoint, Registrar posición, Restaurar salud",
+    "funcionamiento": "La baliza desmarca las anteriores y guarda una posición asociada al índice actual. La animación indica activación. Condición representada: Entra KoraPlayer en una baliza inactiva.",
+    "rf": [
+      "RF-11"
+    ],
+    "evidencia": [
+      "scripts/entities/checkpoint.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 21,
+    "seccion": "6.4",
+    "titulo": "CU-13 · Reaparecer después de morir",
+    "cu": "CU-13",
+    "png": "02_UML_CASOS_DE_USO/fig_21_cu_13_reaparecer_despu_s_de_morir.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_21_cu_13_reaparecer_despu_s_de_morir.svg",
+    "fuente": "07_FUENTES/fig_21_cu_13_reaparecer_despu_s_de_morir.puml",
+    "descripcion": "Especifica el objetivo «reaparecer después de morir» desde el punto de vista del jugador.",
+    "elementos": "Reaparecer después de morir, Restaurar salud, Recargar sección",
+    "funcionamiento": "Al recargar se reconstruyen entidades temporales y se sitúa al jugador en el checkpoint o en el inicio. Condición representada: Ha terminado la retención del fotograma final.",
+    "rf": [
+      "RF-10",
+      "RF-11"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "autoload/game_manager.gd",
+      "scripts/world/section.gd"
+    ]
+  },
+  {
+    "numero": 22,
+    "seccion": "6.4",
+    "titulo": "CU-14 · Completar objetivos",
+    "cu": "CU-14",
+    "png": "02_UML_CASOS_DE_USO/fig_22_cu_14_completar_objetivos.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_22_cu_14_completar_objetivos.svg",
+    "fuente": "07_FUENTES/fig_22_cu_14_completar_objetivos.puml",
+    "descripcion": "Especifica el objetivo «completar objetivos» desde el punto de vista del jugador.",
+    "elementos": "Completar objetivos, Cumplir condición del mecanismo, Registrar clave de sección",
+    "funcionamiento": "Las tareas de sections.json nombran claves visibles en HUD. La salida comprueba las claves requeridas de su escena. Condición representada: Aplicable a objetivos basados en claves.",
+    "rf": [
+      "RF-13",
+      "RF-14"
+    ],
+    "evidencia": [
+      "scripts/entities/interactive.gd",
+      "autoload/game_manager.gd",
+      "data/sections.json"
+    ]
+  },
+  {
+    "numero": 23,
+    "seccion": "6.4",
+    "titulo": "CU-15 · Consultar registros",
+    "cu": "CU-15",
+    "png": "02_UML_CASOS_DE_USO/fig_23_cu_15_consultar_registros.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_23_cu_15_consultar_registros.svg",
+    "fuente": "07_FUENTES/fig_23_cu_15_consultar_registros.puml",
+    "descripcion": "Especifica el objetivo «consultar registros» desde el punto de vista del jugador.",
+    "elementos": "Consultar registros, Abrir archivo de la sesión, Mostrar registros obtenidos",
+    "funcionamiento": "El archivo enumera los registros guardados en memoria; leerlos es opcional para desbloquear la salida. Condición representada: Archivo accesible desde la interfaz.",
+    "rf": [
+      "RF-16"
+    ],
+    "evidencia": [
+      "autoload/narrative_manager.gd",
+      "autoload/game_ui.gd"
+    ]
+  },
+  {
+    "numero": 24,
+    "seccion": "6.4",
+    "titulo": "CU-16 · Avanzar diálogos",
+    "cu": "CU-16",
+    "png": "02_UML_CASOS_DE_USO/fig_24_cu_16_avanzar_di_logos.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_24_cu_16_avanzar_di_logos.svg",
+    "fuente": "07_FUENTES/fig_24_cu_16_avanzar_di_logos.puml",
+    "descripcion": "Especifica el objetivo «avanzar diálogos» desde el punto de vista del jugador.",
+    "elementos": "Avanzar diálogos, Consumir entrada de avance, Actualizar línea visible, Cerrar conversación",
+    "funcionamiento": "GameUI administra líneas, cola y pausa. Al terminar un bloque prosigue con el siguiente o cierra el cuadro. Condición representada: Se alcanza el final de las líneas.",
+    "rf": [
+      "RF-15"
+    ],
+    "evidencia": [
+      "autoload/game_ui.gd",
+      "autoload/narrative_manager.gd"
+    ]
+  },
+  {
+    "numero": 25,
+    "seccion": "6.4",
+    "titulo": "CU-17 · Completar sección",
+    "cu": "CU-17",
+    "png": "02_UML_CASOS_DE_USO/fig_25_cu_17_completar_secci_n.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_25_cu_17_completar_secci_n.svg",
+    "fuente": "07_FUENTES/fig_25_cu_17_completar_secci_n.puml",
+    "descripcion": "Especifica el objetivo «completar sección» desde el punto de vista del jugador.",
+    "elementos": "Completar sección, Comprobar requisitos de salida, Registrar sección completada, Abrir epílogo",
+    "funcionamiento": "El avance ocurre al usar la salida habilitada; advance registra la sección y deriva a la siguiente escena. Condición representada: Último índice de sections.json.",
+    "rf": [
+      "RF-14",
+      "RF-02"
+    ],
+    "evidencia": [
+      "scripts/entities/exit.gd",
+      "autoload/game_manager.gd",
+      "data/sections.json"
+    ]
+  },
+  {
+    "numero": 26,
+    "seccion": "6.4",
+    "titulo": "CU-18 · Gestionar pausa",
+    "cu": "CU-18",
+    "png": "02_UML_CASOS_DE_USO/fig_26_cu_18_gestionar_pausa.png",
+    "svg": "02_UML_CASOS_DE_USO/fig_26_cu_18_gestionar_pausa.svg",
+    "fuente": "07_FUENTES/fig_26_cu_18_gestionar_pausa.puml",
+    "descripcion": "Especifica el objetivo «gestionar pausa» desde el punto de vista del jugador.",
+    "elementos": "Gestionar pausa, Abrir panel de pausa, Sincronizar SceneTree.paused, Regresar al menú",
+    "funcionamiento": "La pausa mantiene la escena. Reanudar cierra la superposición; reiniciar y volver al menú tienen rutas separadas. Condición representada: El jugador elige salir desde la pausa.",
+    "rf": [
+      "RF-18",
+      "RF-17"
+    ],
+    "evidencia": [
+      "autoload/game_ui.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 27,
+    "seccion": "6.1",
+    "titulo": "Organización del sistema",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_27_organizaci_n_del_sistema.png",
+    "svg": "03_UML_ARQUITECTURA/fig_27_organizaci_n_del_sistema.svg",
+    "fuente": "07_FUENTES/fig_27_organizaci_n_del_sistema.puml",
+    "descripcion": "Modelo de arquitectura basado en componentes y transiciones observables del proyecto.",
+    "elementos": "GameManager, Section, KoraPlayer, GameUI, NarrativeManager, sections.json",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-04",
+      "RF-14",
+      "RF-15"
+    ],
+    "evidencia": [
+      "autoload/game_manager.gd",
+      "scripts/world/section.gd",
+      "scripts/player/player.gd"
+    ]
+  },
+  {
+    "numero": 28,
+    "seccion": "6.5",
+    "titulo": "Clases generales",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_28_clases_generales.png",
+    "svg": "03_UML_ARQUITECTURA/fig_28_clases_generales.svg",
+    "fuente": "07_FUENTES/fig_28_clases_generales.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "SceneTree, GameManager, Section, KoraPlayer, LabMotion, BaseEnemy, Boss, InteractiveTerminal, Checkpoint, NarrativeManager, GameUI",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-04",
+      "RF-06",
+      "RF-08",
+      "RF-09",
+      "RF-11",
+      "RF-13",
+      "RF-15"
+    ],
+    "evidencia": [
+      "project.godot",
+      "scripts/player/player.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 29,
+    "seccion": "6.5",
+    "titulo": "Jugador y movimiento",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_29_jugador_y_movimiento.png",
+    "svg": "03_UML_ARQUITECTURA/fig_29_jugador_y_movimiento.svg",
+    "fuente": "07_FUENTES/fig_29_jugador_y_movimiento.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "KoraPlayer, LabMotion, Camera2D, AnimatedSprite2D",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-04",
+      "RF-05",
+      "RF-19"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 30,
+    "seccion": "6.5",
+    "titulo": "Combate y habilidades",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_30_combate_y_habilidades.png",
+    "svg": "03_UML_ARQUITECTURA/fig_30_combate_y_habilidades.svg",
+    "fuente": "07_FUENTES/fig_30_combate_y_habilidades.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "KoraPlayer, LabMotion, BaseEnemy, Boss",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-06",
+      "RF-07",
+      "RF-08",
+      "RF-09",
+      "RF-10"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/entities/enemy.gd",
+      "scripts/entities/boss.gd"
+    ]
+  },
+  {
+    "numero": 31,
+    "seccion": "6.5",
+    "titulo": "Enemigos y jefes",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_31_enemigos_y_jefes.png",
+    "svg": "03_UML_ARQUITECTURA/fig_31_enemigos_y_jefes.svg",
+    "fuente": "07_FUENTES/fig_31_enemigos_y_jefes.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "BaseEnemy, Projectile, Boss, MovingPlatform",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-08",
+      "RF-09",
+      "RF-12"
+    ],
+    "evidencia": [
+      "scripts/entities/enemy.gd",
+      "scripts/entities/projectile.gd",
+      "scripts/entities/boss.gd"
+    ]
+  },
+  {
+    "numero": 32,
+    "seccion": "6.5",
+    "titulo": "Campaña y niveles",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_32_campa_a_y_niveles.png",
+    "svg": "03_UML_ARQUITECTURA/fig_32_campa_a_y_niveles.svg",
+    "fuente": "07_FUENTES/fig_32_campa_a_y_niveles.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "GameManager, Section, LevelExit, EnergyDoor, sections.json",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-03",
+      "RF-14"
+    ],
+    "evidencia": [
+      "autoload/game_manager.gd",
+      "scripts/world/section.gd",
+      "scripts/entities/exit.gd"
+    ]
+  },
+  {
+    "numero": 33,
+    "seccion": "6.5",
+    "titulo": "Interacciones y checkpoints",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_33_interacciones_y_checkpoints.png",
+    "svg": "03_UML_ARQUITECTURA/fig_33_interacciones_y_checkpoints.svg",
+    "fuente": "07_FUENTES/fig_33_interacciones_y_checkpoints.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "KoraPlayer, InteractiveTerminal, Checkpoint, GameManager",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-11",
+      "RF-13"
+    ],
+    "evidencia": [
+      "scripts/entities/interactive.gd",
+      "scripts/entities/checkpoint.gd"
+    ]
+  },
+  {
+    "numero": 34,
+    "seccion": "6.5",
+    "titulo": "Narrativa y registros",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_34_narrativa_y_registros.png",
+    "svg": "03_UML_ARQUITECTURA/fig_34_narrativa_y_registros.svg",
+    "fuente": "07_FUENTES/fig_34_narrativa_y_registros.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "NarrativeManager, GameUI, StoryTrigger, narrative.json",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-15",
+      "RF-16"
+    ],
+    "evidencia": [
+      "autoload/narrative_manager.gd",
+      "autoload/game_ui.gd"
+    ]
+  },
+  {
+    "numero": 35,
+    "seccion": "6.5",
+    "titulo": "Interfaz y progreso",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_35_interfaz_y_progreso.png",
+    "svg": "03_UML_ARQUITECTURA/fig_35_interfaz_y_progreso.svg",
+    "fuente": "07_FUENTES/fig_35_interfaz_y_progreso.puml",
+    "descripcion": "Modelo de clases basado en componentes y transiciones observables del proyecto.",
+    "elementos": "GameUI, GameManager, DisplaySettings, MainMenu",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-17",
+      "RF-18",
+      "RF-19"
+    ],
+    "evidencia": [
+      "autoload/game_ui.gd",
+      "autoload/game_manager.gd",
+      "autoload/display_settings.gd"
+    ]
+  },
+  {
+    "numero": 36,
+    "seccion": "6.6",
+    "titulo": "Flujo general de partida",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_36_flujo_general_de_partida.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_36_flujo_general_de_partida.svg",
+    "fuente": "07_FUENTES/fig_36_flujo_general_de_partida.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Menú, Nueva partida, Prólogo, Sección, Salida, Epílogo",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-02",
+      "RF-14"
+    ],
+    "evidencia": [
+      "autoload/game_manager.gd",
+      "data/sections.json"
+    ]
+  },
+  {
+    "numero": 37,
+    "seccion": "6.6",
+    "titulo": "Movimiento salto y dash",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_37_movimiento_salto_y_dash.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_37_movimiento_salto_y_dash.svg",
+    "fuente": "07_FUENTES/fig_37_movimiento_salto_y_dash.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Leer entrada, Aplicar física, ¿Hay apoyo?, Saltar o dash, Resolver colisión",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-04",
+      "RF-05"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 38,
+    "seccion": "6.6",
+    "titulo": "Ciclo de combate",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_38_ciclo_de_combate.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_38_ciclo_de_combate.svg",
+    "fuente": "07_FUENTES/fig_38_ciclo_de_combate.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Detectar objetivo, Advertir, Atacar, Verificar impacto, Recuperar",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-06",
+      "RF-08",
+      "RF-09"
+    ],
+    "evidencia": [
+      "scripts/entities/enemy.gd",
+      "scripts/player/player.gd"
+    ]
+  },
+  {
+    "numero": 39,
+    "seccion": "6.6",
+    "titulo": "Activación de mecanismos",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_39_activaci_n_de_mecanismos.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_39_activaci_n_de_mecanismos.svg",
+    "fuente": "07_FUENTES/fig_39_activaci_n_de_mecanismos.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Aproximarse, Consultar claves, ¿Cumple?, Activar, Actualizar objetivo",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-13",
+      "RF-14"
+    ],
+    "evidencia": [
+      "scripts/entities/interactive.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 40,
+    "seccion": "6.6",
+    "titulo": "Derrota y reaparición",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_40_derrota_y_reaparici_n.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_40_derrota_y_reaparici_n.svg",
+    "fuente": "07_FUENTES/fig_40_derrota_y_reaparici_n.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Recibir daño, ¿Vida cero?, Animación de muerte, Recargar, Checkpoint",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-10",
+      "RF-11"
+    ],
+    "evidencia": [
+      "scripts/player/player.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 41,
+    "seccion": "6.6",
+    "titulo": "Progresión entre secciones",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_41_progresi_n_entre_secciones.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_41_progresi_n_entre_secciones.svg",
+    "fuente": "07_FUENTES/fig_41_progresi_n_entre_secciones.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Objetivos, ¿Requisitos completos?, Salida, Registrar completado, Siguiente escena",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-14",
+      "RF-15"
+    ],
+    "evidencia": [
+      "scripts/entities/exit.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 42,
+    "seccion": "6.7",
+    "titulo": "Inicio desde menú",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_42_inicio_desde_men.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_42_inicio_desde_men.svg",
+    "fuente": "07_FUENTES/fig_42_inicio_desde_men.puml",
+    "descripcion": "Modelo de secuencia basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Jugador, MainMenu, GameManager, Prologue, NarrativeManager",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-02"
+    ],
+    "evidencia": [
+      "scripts/ui/main_menu.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 43,
+    "seccion": "6.7",
+    "titulo": "Combo de tres golpes",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_43_combo_de_tres_golpes.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_43_combo_de_tres_golpes.svg",
+    "fuente": "07_FUENTES/fig_43_combo_de_tres_golpes.puml",
+    "descripcion": "Modelo de secuencia basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Jugador, KoraPlayer, LabMotion, BaseEnemy, GameManager",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-06",
+      "RF-08"
+    ],
+    "evidencia": [
+      "scripts/player/lab_motion.gd",
+      "scripts/player/player.gd"
+    ]
+  },
+  {
+    "numero": 44,
+    "seccion": "6.7",
+    "titulo": "Daño y reaparición",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_44_da_o_y_reaparici_n.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_44_da_o_y_reaparici_n.svg",
+    "fuente": "07_FUENTES/fig_44_da_o_y_reaparici_n.puml",
+    "descripcion": "Modelo de secuencia basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Hazard, KoraPlayer, GameManager, Section, Checkpoint",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-10",
+      "RF-11",
+      "RF-12"
+    ],
+    "evidencia": [
+      "scripts/entities/hazard.gd",
+      "scripts/player/player.gd"
+    ]
+  },
+  {
+    "numero": 45,
+    "seccion": "6.7",
+    "titulo": "Interacción y registro",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_45_interacci_n_y_registro.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_45_interacci_n_y_registro.svg",
+    "fuente": "07_FUENTES/fig_45_interacci_n_y_registro.puml",
+    "descripcion": "Modelo de secuencia basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Jugador, InteractiveTerminal, GameManager, NarrativeManager, GameUI",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-13",
+      "RF-15",
+      "RF-16"
+    ],
+    "evidencia": [
+      "scripts/entities/interactive.gd",
+      "autoload/narrative_manager.gd"
+    ]
+  },
+  {
+    "numero": 46,
+    "seccion": "6.7",
+    "titulo": "Salida y transición",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_46_salida_y_transici_n.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_46_salida_y_transici_n.svg",
+    "fuente": "07_FUENTES/fig_46_salida_y_transici_n.puml",
+    "descripcion": "Modelo de secuencia basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Jugador, LevelExit, GameManager, Section, GameUI",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-14",
+      "RF-18"
+    ],
+    "evidencia": [
+      "scripts/entities/exit.gd",
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 47,
+    "seccion": "6.7",
+    "titulo": "Jefe y apertura",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_47_jefe_y_apertura.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_47_jefe_y_apertura.svg",
+    "fuente": "07_FUENTES/fig_47_jefe_y_apertura.puml",
+    "descripcion": "Modelo de secuencia basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Jugador, Boss, GameManager, EnergyDoor, NarrativeManager",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-09",
+      "RF-14",
+      "RF-15"
+    ],
+    "evidencia": [
+      "scripts/entities/boss.gd",
+      "scripts/entities/door.gd"
+    ]
+  },
+  {
+    "numero": 48,
+    "seccion": "6.8",
+    "titulo": "Estados del protagonista",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_48_estados_del_protagonista.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_48_estados_del_protagonista.svg",
+    "fuente": "07_FUENTES/fig_48_estados_del_protagonista.puml",
+    "descripcion": "Modelo de estados basado en componentes y transiciones observables del proyecto.",
+    "elementos": "idle, walk, run, jump, fall, dash, combo_1, combo_2, combo_3, hurt, death",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-04",
+      "RF-05",
+      "RF-06",
+      "RF-10"
+    ],
+    "evidencia": [
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 49,
+    "seccion": "6.8",
+    "titulo": "Estados de combate",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_49_estados_de_combate.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_49_estados_de_combate.svg",
+    "fuente": "07_FUENTES/fig_49_estados_de_combate.puml",
+    "descripcion": "Modelo de estados basado en componentes y transiciones observables del proyecto.",
+    "elementos": "combo_1, combo_2, combo_3, combo_1_end, idle",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-06",
+      "RF-07"
+    ],
+    "evidencia": [
+      "scripts/player/lab_motion.gd"
+    ]
+  },
+  {
+    "numero": 50,
+    "seccion": "6.8",
+    "titulo": "Estados del enemigo",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_50_estados_del_enemigo.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_50_estados_del_enemigo.svg",
+    "fuente": "07_FUENTES/fig_50_estados_del_enemigo.puml",
+    "descripcion": "Modelo de estados basado en componentes y transiciones observables del proyecto.",
+    "elementos": "patrol, warning, attack, rest, death",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-08"
+    ],
+    "evidencia": [
+      "scripts/entities/enemy.gd"
+    ]
+  },
+  {
+    "numero": 51,
+    "seccion": "6.8",
+    "titulo": "Estados del jefe",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_51_estados_del_jefe.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_51_estados_del_jefe.svg",
+    "fuente": "07_FUENTES/fig_51_estados_del_jefe.puml",
+    "descripcion": "Modelo de estados basado en componentes y transiciones observables del proyecto.",
+    "elementos": "idle, warning, attack, rest, defeated",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-09"
+    ],
+    "evidencia": [
+      "scripts/entities/boss.gd"
+    ]
+  },
+  {
+    "numero": 52,
+    "seccion": "6.8",
+    "titulo": "Estados de mecanismos",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_52_estados_de_mecanismos.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_52_estados_de_mecanismos.svg",
+    "fuente": "07_FUENTES/fig_52_estados_de_mecanismos.puml",
+    "descripcion": "Modelo de estados basado en componentes y transiciones observables del proyecto.",
+    "elementos": "bloqueado, disponible, activado",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-13",
+      "RF-14"
+    ],
+    "evidencia": [
+      "scripts/entities/interactive.gd"
+    ]
+  },
+  {
+    "numero": 53,
+    "seccion": "6.8",
+    "titulo": "Estados de campaña",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_53_estados_de_campa_a.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_53_estados_de_campa_a.svg",
+    "fuente": "07_FUENTES/fig_53_estados_de_campa_a.puml",
+    "descripcion": "Modelo de estados basado en componentes y transiciones observables del proyecto.",
+    "elementos": "menú, prólogo, sección, epílogo",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-02",
+      "RF-14"
+    ],
+    "evidencia": [
+      "autoload/game_manager.gd"
+    ]
+  },
+  {
+    "numero": 54,
+    "seccion": "6.9",
+    "titulo": "Componentes del juego",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_54_componentes_del_juego.png",
+    "svg": "03_UML_ARQUITECTURA/fig_54_componentes_del_juego.svg",
+    "fuente": "07_FUENTES/fig_54_componentes_del_juego.puml",
+    "descripcion": "Modelo de componentes basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Escenas, Autoloads, GDScript, JSON, Recursos, Pruebas",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-21"
+    ],
+    "evidencia": [
+      "project.godot",
+      "autoload/game_manager.gd",
+      "tests/campaign_test.gd"
+    ]
+  },
+  {
+    "numero": 55,
+    "seccion": "6.10",
+    "titulo": "Despliegue local",
+    "cu": "",
+    "png": "03_UML_ARQUITECTURA/fig_55_despliegue_local.png",
+    "svg": "03_UML_ARQUITECTURA/fig_55_despliegue_local.svg",
+    "fuente": "07_FUENTES/fig_55_despliegue_local.puml",
+    "descripcion": "Modelo de despliegue basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Equipo Windows, Godot 4.7.2, GDScript, Recursos locales, Ventana 1920 × 1080",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-19",
+      "RF-21"
+    ],
+    "evidencia": [
+      "project.godot",
+      "README.md"
+    ]
+  },
+  {
+    "numero": 56,
+    "seccion": "6.11",
+    "titulo": "Navegación de campaña",
+    "cu": "",
+    "png": "04_UML_COMPORTAMIENTO/fig_56_navegaci_n_de_campa_a.png",
+    "svg": "04_UML_COMPORTAMIENTO/fig_56_navegaci_n_de_campa_a.svg",
+    "fuente": "07_FUENTES/fig_56_navegaci_n_de_campa_a.puml",
+    "descripcion": "Modelo de actividad basado en componentes y transiciones observables del proyecto.",
+    "elementos": "Menú, Prólogo, 1.1 a 1.3, 2.1 a 2.3, 3.1 a 3.3, 4.1 a 4.3, Epílogo",
+    "funcionamiento": "Las flechas indican colaboración o sucesión según la notación del modelo; las condiciones se describen en el texto del capítulo.",
+    "rf": [
+      "RF-01",
+      "RF-02",
+      "RF-14"
+    ],
+    "evidencia": [
+      "data/sections.json",
+      "autoload/game_manager.gd"
+    ]
+  }
+]

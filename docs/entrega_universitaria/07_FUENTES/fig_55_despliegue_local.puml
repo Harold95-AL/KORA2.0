@@ -1,0 +1,14 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+node "Equipo Windows" as N0
+node "Godot 4.7.2" as N1
+node "GDScript" as N2
+node "Recursos locales" as N3
+node "Ventana 1920 × 1080" as N4
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+@enduml

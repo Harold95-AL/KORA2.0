@@ -1,0 +1,16 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+component "Menú y cinemáticas" as N0
+component "GameManager" as N1
+component "Escena de sección" as N2
+component "Jugador y entidades" as N3
+component "NarrativeManager" as N4
+component "GameUI" as N5
+N0 ..> N1 : solicitan
+N1 ..> N2 : carga
+N2 ..> N3 : contiene
+N3 ..> N4 : activan
+N4 ..> N5 : diálogo
+
+@enduml

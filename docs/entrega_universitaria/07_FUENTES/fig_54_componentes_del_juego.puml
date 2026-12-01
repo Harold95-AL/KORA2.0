@@ -1,0 +1,16 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+component "Escenas" as N0
+component "Autoloads" as N1
+component "GDScript" as N2
+component "JSON" as N3
+component "Recursos" as N4
+component "Pruebas" as N5
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+@enduml

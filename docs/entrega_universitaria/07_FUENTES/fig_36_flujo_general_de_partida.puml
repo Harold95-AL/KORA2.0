@@ -1,0 +1,16 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+rectangle "Menú" as N0
+rectangle "Nueva partida" as N1
+rectangle "Prólogo" as N2
+rectangle "Sección" as N3
+rectangle "Salida" as N4
+rectangle "Epílogo" as N5
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N3 --> N4
+N4 --> N5
+@enduml
