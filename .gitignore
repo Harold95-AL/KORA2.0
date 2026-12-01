@@ -7,4 +7,6 @@ export_credentials.cfg
 *.tmp
 __pycache__/
 *.py[cod]
+# Archivos de bloqueo temporales de Microsoft Word.
+~$*.docx
 
