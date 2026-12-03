@@ -1,5 +1,10 @@
 extends CanvasLayer
 ## Interfaz compartida. Funciona durante pausa, transición y diálogos manuales.
+var prompt_pad := false
+var return_focus: Control
+var prompt_card: Panel
+var prompt_target: Node2D
+var prompt_tween: Tween
 var hud: Control
 var heading: Label
 var energy_status: Label
@@ -48,8 +53,11 @@ func _ready() -> void:
 	tasks = _label(mission, Rect2(6, 26, 274, 11), 7, Color("b1bed3"))
 	var bottom := _panel(hud, Rect2(0, 342, 640, 18), Color("0c1525"))
 	controls = _label(bottom, Rect2(10, 1, 625, 16), 8)
+	bottom.hide()
 	controls.text = "A/D mover · Espacio salto · J ataque · I fuerte · K dash · F usar · Tab archivo · Esc pausa · F1 secciones"
-	prompt = _label(hud, Rect2(65, 310, 510, 22), 10, Color("fff0bb"))
+	prompt_card = _panel(hud, Rect2(0,0,140,18),Color.WHITE)
+	prompt_card.modulate.a = 0
+	prompt = _label(prompt_card, Rect2(4, 2, 132, 15), 8, Color("fff0bb"))
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner = _panel(hud, Rect2(170, 48, 300, 18), Color.WHITE)
 	notice = _label(banner, Rect2(4, 3, 292, 14), 10, Color("aee9ff"))
@@ -78,6 +86,7 @@ func _ready() -> void:
 	add_child(overlay)
 	_panel(overlay, Rect2(106, 36, 428, 288), Color("0b1424"))
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	scroll.position = Vector2(120, 48)
 	scroll.size = Vector2(400, 264)
 	overlay.add_child(scroll)
@@ -156,8 +165,16 @@ func _process(delta: float) -> void:
 				if value < distance:
 					distance = value
 					nearest = candidate
-	prompt.text = "[F] " + nearest.title if is_instance_valid(nearest) else ""
-	prompt.visible = current.is_empty()
+	var target := nearest if current.is_empty() and not overlay.visible else null
+	if target != prompt_target or (not is_instance_valid(target) and prompt_card.modulate.a > 0 and not (prompt_tween and prompt_tween.is_running())):
+		prompt_target = target
+		if prompt_tween: prompt_tween.kill()
+		prompt_tween = create_tween()
+		prompt_tween.tween_property(prompt_card,"modulate:a",1.0 if is_instance_valid(target) else 0.0,0.15)
+	if is_instance_valid(target):
+		prompt.text = ("[Y]  " if prompt_pad else "[F]  ") + target.title
+		prompt_card.size.y = maxf(18,prompt.get_minimum_size().y+5)
+		prompt_card.position = (target.get_global_transform_with_canvas().origin - Vector2(70,48+roundf(sin(Time.get_ticks_msec()*0.004)))).clamp(Vector2(3,52),get_viewport().get_visible_rect().size-prompt_card.size-Vector2(3,3)).round()
 	var boss := get_tree().get_first_node_in_group("active_boss")
 	boss_bar.visible = is_instance_valid(boss)
 	boss_title.visible = is_instance_valid(boss)
@@ -208,6 +225,8 @@ func _next_dialogue() -> void:
 	_sync_pause()
 
 func _show_line() -> void:
+	dialogue_panel.modulate.a = 0
+	create_tween().tween_property(dialogue_panel,"modulate:a",1.0,0.15)
 	dialogue_title.text = current["title"]
 	dialogue_text.text = current["lines"][line_index]
 	dialogue_hint.text = "F / Enter: siguiente · Esc: cerrar   %d/%d" % [line_index + 1, current["lines"].size()] if current["blocking"] else "LUMA · transmisión en movimiento"
@@ -234,10 +253,12 @@ func _sync_pause() -> void:
 
 func close_overlay() -> void:
 	overlay.hide()
+	if is_instance_valid(return_focus) and return_focus.is_visible_in_tree(): return_focus.grab_focus()
 	result_open = false
 	_sync_pause()
 
 func _begin_overlay(title: String) -> void:
+	if not overlay.visible: return_focus = get_viewport().gui_get_focus_owner()
 	for child in overlay_list.get_children():
 		overlay_list.remove_child(child)
 		child.queue_free()
@@ -248,6 +269,8 @@ func _begin_overlay(title: String) -> void:
 	overlay_list.add_child(label)
 	preload("res://scripts/ui/display_layout.gd").apply(label)
 	overlay.show()
+	overlay.modulate.a = 0
+	create_tween().tween_property(overlay,"modulate:a",1.0,0.15)
 	focus_first.call_deferred()
 	_sync_pause()
 
@@ -269,6 +292,10 @@ func focus_first() -> void:
 
 func show_options() -> void:
 	_begin_overlay("OPCIONES")
+	var guide := Label.new()
+	guide.text = "A/D  Mover     Espacio  Saltar     K  Dash\nJ  Ataque     I  Fuerte     F  Usar     Tab  Archivo"
+	guide.text += "\nMando: cruceta para navegar · A aceptar · B volver · Y usar"
+	overlay_list.add_child(guide)
 	var volume := roundi(db_to_linear(AudioServer.get_bus_volume_db(0))*10)
 	var slider := HSlider.new()
 	slider.max_value = 10
@@ -297,7 +324,7 @@ func show_result(won: bool) -> void:
 	_button("Volver al menú", func(): close_overlay(); GameManager.menu())
 
 func show_pause() -> void:
-	_begin_overlay("VOIDBOUND / PAUSA")
+	_begin_overlay("KORA  /  PAUSA")
 	_button("Continuar", close_overlay)
 	_button("Opciones", show_options)
 	_button("Reiniciar desde checkpoint", func() -> void: close_overlay(); GameManager.respawn())
@@ -343,6 +370,15 @@ func show_records() -> void:
 			NarrativeManager.read_record(id))
 	_button("Volver", close_overlay)
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		prompt_pad = true
+		if event.pressed and event.button_index == JOY_BUTTON_Y and hud.visible and not overlay.visible and current.is_empty():
+			interact_nearest()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventKey or event is InputEventMouseButton:
+		prompt_pad = false
+
 func _unhandled_input(event: InputEvent) -> void:
 	if GameManager.transitioning or result_open:
 		return
@@ -350,13 +386,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 			advance_dialogue()
 			get_viewport().set_input_as_handled()
-		elif event.is_action_pressed("pause"):
+		elif (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_START and event.pressed)):
 			current = {}
 			_next_dialogue()
 			get_viewport().set_input_as_handled()
 		return
 	if not GameManager.campaign_active:
-		if overlay.visible and (event.is_action_pressed("pause") or event.is_action_pressed("gallery")):
+		if overlay.visible and ((event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_START and event.pressed)) or event.is_action_pressed("gallery")):
 			close_overlay()
 			get_viewport().set_input_as_handled()
 		return
@@ -366,7 +402,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			show_selector()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause"):
+	elif (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_START and event.pressed)):
 		if overlay.visible:
 			close_overlay()
 		else:

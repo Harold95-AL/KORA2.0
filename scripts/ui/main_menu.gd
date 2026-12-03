@@ -8,7 +8,7 @@ var selected: Button
 
 func _ready() -> void:
 	GameManager.campaign_active = false
-	$Title.text = "VOIDBOUND"
+	$Title.text = "KORA"
 	$Background.add_child(landscape)
 	landscape.texture = preload("res://assets/sprites/backgrounds/kora/level_1_1/ruinas_cristalinas.png")
 	landscape.position = Vector2(320,180)
@@ -21,7 +21,7 @@ func _ready() -> void:
 	add_child(options)
 	options.pressed.connect(GameUI.show_options)
 	cursor.text = ">"
-	cursor.add_theme_color_override("font_color", Color("86ffda"))
+	cursor.add_theme_color_override("font_color", Color("ffcf75"))
 	add_child(cursor)
 	add_child(sound)
 	sound.stream = preload("res://assets/audio/player/jump.wav")
@@ -32,9 +32,11 @@ func _ready() -> void:
 			node.focus_entered.connect(func(): select_button(node))
 			node.mouse_entered.connect(func(): if not node.disabled and not GameUI.overlay.visible: node.grab_focus())
 	$NewGame.grab_focus()
+	modulate.a = 0
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.24)
 	GameUI.clear_dialogues()
-	$Version.text = "RETO EXIGENTE · Prólogo + 12 secciones + Epílogo"
-	$Legend.text = "DOMINA EL DASH\nK: impulso\n1 dash aéreo por salto\nAmarillo: esquiva el ataque\nVerde: contraataca\nI: rompe la guardia\nF1: selector de secciones"
+	$Version.text = "Campaña  /  12 secciones"
+	$Legend.text = "GUÍA DE CAMPO\n\nK   Impulso aéreo\nJ   Ataque rápido\nI   Romper guardia"
 	$NewGame.pressed.connect(GameManager.new_game)
 	$Continue.disabled = GameManager.section_index < 0
 	$Continue.pressed.connect(func() -> void: GameManager.goto_section(GameManager.section_index))

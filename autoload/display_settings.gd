@@ -14,7 +14,7 @@ func _ready() -> void:
 	get_tree().node_added.connect(_prepare_text)
 	call_deferred("_prepare_existing_labels")
 	get_window().min_size = Vector2i(640,360)
-	if DisplayServer.get_name()=="headless": return
+	if OS.has_feature("web") or DisplayServer.get_name()=="headless": return
 	# Respetar --resolution al ejecutar capturas y pruebas de otros tamaños.
 	if "--resolution" not in OS.get_cmdline_args():
 		var usable := DisplayServer.screen_get_usable_rect()

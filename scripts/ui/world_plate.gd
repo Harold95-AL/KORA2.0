@@ -6,6 +6,8 @@ const FONT_SIZE := 8
 const MAX_ROW_WIDTH := 144.0
 const KEYS := ["K", "E", "X", "F", "J", "I", "A", "D", "TAB", "ESPACIO", "ENTER"]
 
+var revealed := false
+var motion: Tween
 var source: Label
 var last_text := ""
 var rows := VBoxContainer.new()
@@ -16,6 +18,7 @@ func bind(label: Label) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_stylebox_override("panel", PLATE_STYLE)
 	add_child(rows)
+	rows.modulate.a = 0
 	rows.add_theme_constant_override("separation", 1)
 	source.tree_exiting.connect(queue_free)
 	_process(0)
@@ -25,7 +28,19 @@ func _process(_delta: float) -> void:
 		return
 	var transform := source.get_global_transform_with_canvas()
 	var origin := transform.origin.round()
-	visible = source.is_visible_in_tree() and not source.text.is_empty() and Rect2(-360, -70, 1000, 430).has_point(origin)
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var owner_node := source.get_parent() as Node2D
+	var show_hint := is_instance_valid(player) and source.is_visible_in_tree() and not source.text.is_empty() and not owner_node.is_in_group("interactables")
+	if show_hint:
+		var screen_player := player.get_global_transform_with_canvas().origin
+		show_hint = absf(origin.x-screen_player.x)<175 and absf(origin.y-screen_player.y)<155
+	if revealed != show_hint:
+		revealed = show_hint
+		if motion: motion.kill()
+		motion = create_tween()
+		motion.tween_property(rows,"modulate:a",1.0 if revealed else 0.0,0.14)
+	visible = revealed or rows.modulate.a > 0.01
+	self_modulate.a = rows.modulate.a
 	if not visible:
 		return
 	if last_text != source.text:
@@ -33,7 +48,8 @@ func _process(_delta: float) -> void:
 		_rebuild_rows()
 	if source.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER:
 		origin.x += roundf((source.size.x * transform.get_scale().x - size.x) / 2)
-	position = origin
+	var view := get_viewport_rect().size
+	position = (origin + Vector2(0, 4*(1-rows.modulate.a))).clamp(Vector2(3,48),view-size-Vector2(3,4)).round()
 
 func _rebuild_rows() -> void:
 	for child in rows.get_children():

@@ -7,6 +7,7 @@ var elapsed: float = 0.0
 func _ready() -> void:
 	GameManager.campaign_active = false
 	pages = NarrativeManager.content["EPILOGUE" if epilogue else "PROLOGUE"]["pages"]
+	$Next.grab_focus()
 	$Next.pressed.connect(_next)
 	$Skip.pressed.connect(_finish)
 	$Skip.text = "Ir a créditos" if epilogue else "Omitir prólogo"
@@ -18,6 +19,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _show() -> void:
+	$Text.modulate.a = 0
+	create_tween().tween_property($Text,"modulate:a",1.0,0.16)
 	$Heading.text = pages[index]["title"]
 	$Text.text = pages[index]["text"]
 	$Next.text = "Volver al menú" if epilogue and index == pages.size() - 1 else "Continuar · F / Enter"
