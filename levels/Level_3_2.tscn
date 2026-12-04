@@ -43,7 +43,7 @@ size = Vector2(200, 48)
 size = Vector2(562, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(1060, 48)
+size = Vector2(944, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
 size = Vector2(360, 48)
@@ -228,17 +228,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(530.0, 24.0)
+position = Vector2(472, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 1060, 0, 1060, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 944, 0, 944, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 1060, 0)
+points = PackedVector2Array(0, 0, 944, 0)
 width = 2.0
 default_color = Color(0.5725490196078431, 0.5725490196078431, 0.7411764705882353, 1)
 
@@ -390,7 +390,7 @@ width = 2.0
 default_color = Color(0.5725490196078431, 0.5725490196078431, 0.7411764705882353, 1)
 
 [node name="Block10" type="StaticBody2D" parent="Geometry"]
-position = Vector2(1180, 280)
+position = Vector2(1170, 260)
 collision_layer = 1
 collision_mask = 2
 
@@ -410,7 +410,7 @@ width = 2.0
 default_color = Color(0.5725490196078431, 0.5725490196078431, 0.7411764705882353, 1)
 
 [node name="Block11" type="StaticBody2D" parent="Geometry"]
-position = Vector2(1300, 240)
+position = Vector2(1460, 218)
 collision_layer = 1
 collision_mask = 2
 
@@ -430,7 +430,7 @@ width = 2.0
 default_color = Color(0.5725490196078431, 0.5725490196078431, 0.7411764705882353, 1)
 
 [node name="Block12" type="StaticBody2D" parent="Geometry"]
-position = Vector2(3820, 280)
+position = Vector2(3760, 262)
 collision_layer = 1
 collision_mask = 2
 
@@ -450,7 +450,7 @@ width = 2.0
 default_color = Color(0.5725490196078431, 0.5725490196078431, 0.7411764705882353, 1)
 
 [node name="Block13" type="StaticBody2D" parent="Geometry"]
-position = Vector2(3940, 240)
+position = Vector2(4054, 220)
 collision_layer = 1
 collision_mask = 2
 
@@ -576,14 +576,14 @@ required_keys = PackedStringArray("redirect")
 [node name="InteractiveTerminal9" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("art_consola")
 crystal_jewel = ExtResource("art_testigo")
-position = Vector2(1350, 240)
+position = Vector2(1510, 218)
 title = "Memoria opcional"
 record_id = "REG_03"
 
 [node name="InteractiveTerminal10" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("art_consola")
 crystal_jewel = ExtResource("art_testigo")
-position = Vector2(3990, 240)
+position = Vector2(4104, 220)
 title = "Memoria opcional"
 record_id = "REG_04"
 
@@ -624,7 +624,7 @@ damage = 2
 
 [node name="Hazard15" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("art_pinchos")
-position = Vector2(1940, 320)
+position = Vector2(1810, 320)
 width = 100.0
 cycle = true
 phase_offset = 0.68
@@ -815,7 +815,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(64, 0, 1060, 516)
+region_rect = Rect2(64, 0, 944, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_borde_laboratorio")
@@ -823,7 +823,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 1060, 8)
+region_rect = Rect2(0, 0, 944, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_laboratorio")
@@ -834,7 +834,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_laboratorio")
 centered = false
-position = Vector2(1054, 0)
+position = Vector2(938, 0)
 flip_h = true
 
 [node name="Detalle2" type="Sprite2D" parent="WorldArt"]

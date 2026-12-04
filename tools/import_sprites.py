@@ -33,7 +33,7 @@ def main():
             raise ValueError(f"Dimensiones inesperadas: {path}: {dimensions}")
         columns = dimensions[0] // width
         rows = dimensions[1] // height
-        if columns * rows != item["frames"]:
+        if columns * rows < item["frames"] or (columns * rows != item["frames"] and "columns" not in item):
             raise ValueError(f"Dimensiones inesperadas: {path}: {dimensions} para {item['frames']} celdas")
         layouts[item["name"]] = (columns, rows)
         lines.append(f'[ext_resource type="Texture2D" path="res://{path}" id="{index + 1}"]')

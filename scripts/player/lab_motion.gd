@@ -1,8 +1,8 @@
 extends RefCounted
 ## Traducción del objeto player de lab_reference.html. Sin dependencias de escena.
 ## Orden conservado: entradas → física → colisiones → impactos → estados → reloj.
-const FRAMES := {"idle": 10, "walk": 10, "run": 10, "death": 9, "hurt": 9, "dash": 9, "design": 1, "jump": 6, "fall": 4, "fall_loop": 3, "combo_1": 9, "combo_2": 9, "combo_3": 9, "combo_1_end": 4}
-const FPS := {"idle": 8.0, "walk": 10.0, "run": 14.0, "death": 14.0, "hurt": 22.0, "dash": 41.0, "design": 1.0, "jump": 12.0, "fall": 12.0, "fall_loop": 10.0, "combo_1": 22.0, "combo_2": 22.0, "combo_3": 20.0, "combo_1_end": 12.0}
+const FRAMES := {"block": 17, "idle": 10, "walk": 10, "run": 10, "death": 9, "hurt": 9, "dash": 9, "design": 1, "jump": 6, "fall": 4, "fall_loop": 3, "combo_1": 9, "combo_2": 9, "combo_3": 9, "combo_1_end": 4}
+const FPS := {"block": 20.0, "idle": 8.0, "walk": 10.0, "run": 14.0, "death": 14.0, "hurt": 22.0, "dash": 41.0, "design": 1.0, "jump": 12.0, "fall": 12.0, "fall_loop": 10.0, "combo_1": 22.0, "combo_2": 22.0, "combo_3": 20.0, "combo_1_end": 12.0}
 var walk_speed := 110.0
 var run_speed := 210.0
 var jump_force := 380.0
@@ -136,6 +136,14 @@ func before_move(dt: float, input: Dictionary) -> void:
 		vx = move_toward(vx, 0.0, 640.0 * dt)
 		if not grounded: vy += gravity * dt
 		return
+	if input.get("block_held", false) and not is_attacking() and not is_dashing:
+		set_state("block")
+		vx = move_toward(vx, 0.0, 1200.0 * dt)
+		if not grounded: vy += gravity * dt
+		jump_buffer = 0.0
+		return
+	if state == "block":
+		set_state("idle" if grounded else "fall")
 	if input.get("dash_pressed", false): dash()
 	if is_dashing:
 		dash_timer -= dt
@@ -196,7 +204,7 @@ func accept_ground(on_ground: bool) -> void:
 	grounded = on_ground
 
 func choose_state(input: Dictionary) -> void:
-	if state in ["hurt", "death"]: return
+	if state in ["hurt", "death", "block"]: return
 	if force_state != "none":
 		state = force_state
 	elif attacking_this_step:
@@ -228,7 +236,7 @@ func damage() -> int:
 	return {"combo_1": 25, "combo_2": 45, "combo_3": 60, "combo_1_end": 15}.get(state, 0)
 
 func animate(dt: float) -> void:
-	if state == "death" and frame_index == FRAMES["death"] - 1: return
+	if state in ["death", "block"] and frame_index == FRAMES[state] - 1: return
 	var fps: float = fps_overrides.get(state, FPS[state])
 	var duration := 1.0 / maxf(1.0, fps)
 	anim_timer += dt

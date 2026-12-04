@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	if phase == 2:
 		for body in get_overlapping_bodies():
 			if body is KoraPlayer:
-				body.take_damage(damage, global_position + Vector2(width * 0.5, 0))
+				body.take_damage(damage, global_position + Vector2(width * 0.5, 0), false)
 	queue_redraw()
 
 func _draw() -> void:

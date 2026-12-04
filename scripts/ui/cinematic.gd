@@ -1,5 +1,8 @@
 extends Control
 @export var epilogue := false
+@export var illustrations: Array[Texture2D] = []
+@onready var illustration := get_node_or_null("Illustration") as TextureRect
+var illustration_fade: Tween
 var pages: Array = []
 var index := 0
 var elapsed: float = 0.0
@@ -19,6 +22,12 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _show() -> void:
+	if illustration and index < illustrations.size():
+		illustration.texture = illustrations[index]
+		if illustration_fade: illustration_fade.kill()
+		illustration.modulate.a = 0.25
+		illustration_fade = create_tween()
+		illustration_fade.tween_property(illustration, "modulate:a", 1.0, 0.23)
 	$Text.modulate.a = 0
 	create_tween().tween_property($Text,"modulate:a",1.0,0.16)
 	$Heading.text = pages[index]["title"]
@@ -56,6 +65,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_finish()
 
 func _draw() -> void:
+	if illustration:
+		draw_rect(Rect2(0, 0, 640, 360), Color("080f1c"))
+		return
 	draw_set_transform(Vector2.ZERO)
 	draw_rect(Rect2(0, 0, 640, 360), Color("080f1c"))
 	for star in range(60):

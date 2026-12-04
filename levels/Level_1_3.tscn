@@ -40,7 +40,7 @@ size = Vector2(580, 48)
 size = Vector2(600, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
-size = Vector2(500, 48)
+size = Vector2(292, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape5"]
 size = Vector2(120, 48)
@@ -49,7 +49,7 @@ size = Vector2(120, 48)
 size = Vector2(308, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape7"]
-size = Vector2(580, 48)
+size = Vector2(452, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
 size = Vector2(120, 48)
@@ -197,17 +197,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block4"]
-position = Vector2(250.0, 24.0)
+position = Vector2(146.0, 24.0)
 shape = SubResource("Shape4")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block4"]
 visible = false
-polygon = PackedVector2Array(0, 0, 500, 0, 500, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 292, 0, 292, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block4"]
 visible = false
-points = PackedVector2Array(0, 0, 500, 0)
+points = PackedVector2Array(0, 0, 292, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.6235294117647059, 0.7803921568627451, 1)
 
@@ -263,17 +263,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block7"]
-position = Vector2(290.0, 24.0)
+position = Vector2(226.0, 24.0)
 shape = SubResource("Shape7")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block7"]
 visible = false
-polygon = PackedVector2Array(0, 0, 580, 0, 580, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 452, 0, 452, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block7"]
 visible = false
-points = PackedVector2Array(0, 0, 580, 0)
+points = PackedVector2Array(0, 0, 452, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.6235294117647059, 0.7803921568627451, 1)
 
@@ -371,7 +371,7 @@ return_delay = 2.4
 [node name="MovingPlatform1" parent="Entities" instance=ExtResource("MovingPlatform")]
 surface_texture = ExtResource("repisa_inestable")
 texture_filter = 1
-position = Vector2(2760, 440)
+position = Vector2(2664, 432)
 travel = Vector2(0, 0)
 width = 64.0
 duration = 2.6
@@ -448,7 +448,7 @@ damage = 2
 
 [node name="Hazard12" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("Pinchos")
-position = Vector2(2580, 440)
+position = Vector2(2270, 440)
 width = 100.0
 cycle = true
 phase_offset = 0.0
@@ -495,7 +495,7 @@ offset = Vector2(0, -39)
 z_index = -1
 
 [node name="roca_5" type="Sprite2D" parent="WorldArt"]
-position = Vector2(2180, 400)
+position = Vector2(2000, 400)
 texture_filter = 1
 texture = ExtResource("roca")
 offset = Vector2(0, -20)
@@ -509,7 +509,7 @@ offset = Vector2(0, -21)
 z_index = -1
 
 [node name="pilar_7" type="Sprite2D" parent="WorldArt"]
-position = Vector2(2650, 440)
+position = Vector2(2505, 440)
 texture_filter = 1
 texture = ExtResource("pilar")
 offset = Vector2(0, -23.5)

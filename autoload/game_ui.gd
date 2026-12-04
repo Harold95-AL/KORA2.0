@@ -6,6 +6,8 @@ var prompt_card: Panel
 var prompt_target: Node2D
 var prompt_tween: Tween
 var hud: Control
+const TransmissionPanel = preload("res://scripts/ui/transmission_panel.gd")
+var mission := TransmissionPanel.new()
 var heading: Label
 var energy_status: Label
 var objective: Label
@@ -41,10 +43,13 @@ func _ready() -> void:
 	hud = Control.new()
 	add_child(hud)
 	var top := _panel(hud, Rect2(6, 6, 108, 34), Color("0c1525"))
-	var mission := _panel(hud, Rect2(122, 6, 286, 39), Color.WHITE)
+	mission.kind = TransmissionPanel.Kind.MISSION
+	hud.add_child(mission)
+	mission.position = Vector2(120, 6)
+	mission.size = Vector2(286, 39)
 	top.add_child(suit)
-	suit.position = Vector2(7,5)
-	heading = _label(mission, Rect2(6, 2, 274, 11), 9, Color("8ce5dc"))
+	suit.position = Vector2(7,3)
+	heading = _label(mission, Rect2(20, 2, 225, 11), 9, Color("8ce5dc"))
 	energy_status = _label(top, Rect2(4, 21, 48, 11), 9, Color("8ce5dc"))
 	energy_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dash_status = _label(top,Rect2(48,21,54,11),8,Color("8ce5dc"))
@@ -54,12 +59,17 @@ func _ready() -> void:
 	var bottom := _panel(hud, Rect2(0, 342, 640, 18), Color("0c1525"))
 	controls = _label(bottom, Rect2(10, 1, 625, 16), 8)
 	bottom.hide()
-	controls.text = "A/D mover · Espacio salto · J ataque · I fuerte · K dash · F usar · Tab archivo · Esc pausa · F1 secciones"
-	prompt_card = _panel(hud, Rect2(0,0,140,18),Color.WHITE)
+	controls.text = "A/D mover · Espacio salto · J ataque · I fuerte · K dash · L bloqueo · F usar · Tab archivo · Esc pausa · F1 secciones"
+	prompt_card = TransmissionPanel.new()
+	hud.add_child(prompt_card)
+	prompt_card.size = Vector2(140,18)
 	prompt_card.modulate.a = 0
 	prompt = _label(prompt_card, Rect2(4, 2, 132, 15), 8, Color("fff0bb"))
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	banner = _panel(hud, Rect2(170, 48, 300, 18), Color.WHITE)
+	banner = TransmissionPanel.new()
+	hud.add_child(banner)
+	banner.position = Vector2(170,48)
+	banner.size = Vector2(300,18)
 	notice = _label(banner, Rect2(4, 3, 292, 14), 10, Color("aee9ff"))
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_bar = ProgressBar.new()
@@ -75,8 +85,12 @@ func _ready() -> void:
 	hud.add_child(boss_bar)
 	boss_title = _label(hud, Rect2(140, 58, 360, 16), 10, Color("ffbbbf"))
 	boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	dialogue_panel = _panel(self, Rect2(117, 260, 406, 77), Color("14253c"))
-	dialogue_title = _label(dialogue_panel, Rect2(8, 4, 354, 12), 11, Color("83e3d7"))
+	dialogue_panel = TransmissionPanel.new()
+	dialogue_panel.set("kind", TransmissionPanel.Kind.RADIO)
+	add_child(dialogue_panel)
+	dialogue_panel.position = Vector2(117,260)
+	dialogue_panel.size = Vector2(406,77)
+	dialogue_title = _label(dialogue_panel, Rect2(21, 3, 368, 12), 11, Color("83e3d7"))
 	dialogue_text = _label(dialogue_panel, Rect2(8, 17, 390, 44), 16)
 	dialogue_hint = _label(dialogue_panel, Rect2(8, 62, 390, 12), 8, Color("acb9d0"))
 	dialogue_panel.hide()
@@ -127,8 +141,8 @@ func _process(delta: float) -> void:
 	if GameManager.campaign_active:
 		var explorer = get_tree().get_first_node_in_group("player")
 		if is_instance_valid(explorer):
-			dash_status.text = "A TIERRA" if explorer.air_dash_spent else ("%.1f s" % maxf(0,explorer.motion.dash_cooldown) if explorer.motion.dash_cooldown>0 else "DASH OK")
-			suit.update_meter(delta, 0.0 if explorer.air_dash_spent else 1.0-explorer.motion.dash_cooldown/0.4)
+			dash_status.text = "ATERRIZA" if explorer.air_dash_spent else ("%.1f s" % maxf(0,explorer.motion.dash_cooldown) if explorer.motion.dash_cooldown>0 else "LISTO")
+			suit.update_meter(0.0 if get_tree().paused else delta, 1.0-explorer.motion.dash_cooldown/0.4, explorer.air_dash_spent)
 	if notice_time > 0.0 and not get_tree().paused:
 		notice_time -= delta
 	notice.visible = notice_time > 0.0 and current.is_empty()
@@ -154,7 +168,12 @@ func _process(delta: float) -> void:
 	for task in section["tasks"]:
 		if not GameManager.has_key(task["key"]):
 			remaining.append(task["label"])
-	tasks.text = "Siguiente: " + remaining[0] if not remaining.is_empty() else "Objetivo cumplido · Busca la salida →"
+	var count: int = section["tasks"].size()
+	if mission.total != count or mission.completed != count - remaining.size():
+		mission.total = count
+		mission.completed = count - remaining.size()
+		mission.queue_redraw()
+	tasks.text = "› " + remaining[0] if not remaining.is_empty() else "Objetivo cumplido · Busca la salida →"
 	nearest = null
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	var distance := INF
@@ -293,7 +312,7 @@ func focus_first() -> void:
 func show_options() -> void:
 	_begin_overlay("OPCIONES")
 	var guide := Label.new()
-	guide.text = "A/D  Mover     Espacio  Saltar     K  Dash\nJ  Ataque     I  Fuerte     F  Usar     Tab  Archivo"
+	guide.text = "A/D  Mover     Espacio  Saltar     K  Dash    L  Bloquear\nJ  Ataque     I  Fuerte     F  Usar     Tab  Archivo"
 	guide.text += "\nMando: cruceta para navegar · A aceptar · B volver · Y usar"
 	overlay_list.add_child(guide)
 	var volume := roundi(db_to_linear(AudioServer.get_bus_volume_db(0))*10)

@@ -6,6 +6,8 @@ const PULSE = preload("res://scripts/entities/projectile.gd")
 @export var speed := 80.0
 @export_enum("duelist", "brute", "ranged") var attack_style := "duelist"
 @export var combo_strikes := 1
+var idle_sprite: Sprite2D
+var idle_time := 0.0
 var health: int
 var origin_x: float
 var direction := -1.0
@@ -21,10 +23,35 @@ func _ready() -> void:
 	add_to_group("enemies")
 	health = max_health
 	origin_x = position.x
+	if get_tree().current_scene and get_tree().current_scene.scene_file_path.contains("Level_1_"):
+		_setup_idle()
+	else:
+		call_deferred("_check_section_idle")
+
+func _check_section_idle() -> void:
+	var ancestor := get_parent()
+	while ancestor:
+		if ancestor.scene_file_path.contains("Level_1_"):
+			_setup_idle()
+			return
+		ancestor = ancestor.get_parent()
+
+func _setup_idle() -> void:
+	if attack_style not in ["duelist", "ranged"]: return
+	idle_sprite = Sprite2D.new()
+	idle_sprite.texture = load("res://assets/sprites/enemies/section_1/%s_idle.png" % attack_style)
+	idle_sprite.hframes = 8
+	idle_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	idle_sprite.position.y = -20
+	add_child(idle_sprite)
 
 func _physics_process(delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player") as KoraPlayer
 	if not is_instance_valid(player) or health <= 0: return
+	if idle_sprite:
+		idle_time += delta
+		idle_sprite.frame = int(idle_time * 8) % 8
+		idle_sprite.flip_h = direction < 0
 	flash = maxf(0.0,flash-delta)
 	velocity.y += 950.0*delta
 	var difference := player.global_position-global_position
@@ -120,7 +147,10 @@ func _draw() -> void:
 			draw_rect(Rect2(0 if direction>0 else -145,-36,145,36),Color(color,0.18))
 			draw_line(Vector2.ZERO,Vector2(direction*145,0),color,2)
 	if flash>0: color = Color.WHITE
-	draw_colored_polygon(PackedVector2Array([Vector2(-19,0),Vector2(-16,-27),Vector2(0,-38),Vector2(19,-22),Vector2(19,0)]),color)
-	draw_circle(Vector2(8*direction,-23),3,Color("182438"))
+	if idle_sprite:
+		idle_sprite.modulate = color if mode != "patrol" or flash > 0 else Color.WHITE
+	else:
+		draw_colored_polygon(PackedVector2Array([Vector2(-19,0),Vector2(-16,-27),Vector2(0,-38),Vector2(19,-22),Vector2(19,0)]),color)
+		draw_circle(Vector2(8*direction,-23),3,Color("182438"))
 	if attack_style=="brute" and mode!="rest": draw_line(Vector2(direction*21,-32),Vector2(direction*21,-3),Color("e1eafa"),4)
 	draw_line(Vector2(-18,-43),Vector2(-18+36.0*health/max_health,-43),Color("f4c2a3"),3)

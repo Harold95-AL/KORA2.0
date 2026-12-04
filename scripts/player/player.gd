@@ -18,6 +18,7 @@ const Effects = preload("res://scripts/player/player_effects.gd")
 var motion = Motion.new()
 var effects: Node2D
 var spawn_position := Vector2.ZERO
+var void_transition := false
 var death_hold := 0.0
 var invulnerability := 0.0
 var show_body := false
@@ -54,13 +55,41 @@ func _physics_process(delta: float) -> void:
 			if death_hold >= 1.0 / Motion.FPS["death"] + 0.25:
 				respawn()
 		return
-	if Input.is_action_just_pressed("restart") or (not reference_collisions and global_position.y > respawn_y):
+	if not reference_collisions and global_position.y > respawn_y:
+		if not void_transition: _fall_into_void()
+		return
+	if Input.is_action_just_pressed("restart"):
 		respawn()
 		return
 	step_motion(minf(delta, 0.1), poll_input())
 
+func _fall_into_void() -> void:
+	void_transition = true
+	var layer := CanvasLayer.new()
+	layer.layer = 8
+	add_child(layer)
+	var curtain := ColorRect.new()
+	curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(curtain)
+	curtain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	curtain.color = Color(0.05,0.03,0.14,0)
+	var phase := create_tween().set_parallel(true)
+	phase.tween_property(curtain,"color:a",1.0,0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	for i in range(24):
+		var shard := ColorRect.new()
+		shard.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		curtain.add_child(shard)
+		shard.color = Color("8673d8") if i % 3 else Color("8de9d9")
+		shard.size = Vector2(2 + i % 2, 5 + i % 12)
+		shard.position = Vector2(fmod(i * 137.0, curtain.size.x), curtain.size.y + i % 9 * 12)
+		phase.tween_property(shard,"position:y",-32.0,0.42 + i % 4 * 0.025).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await phase.finished
+	layer.queue_free()
+	void_transition = false
+	respawn()
+
 func poll_input() -> Dictionary:
-	var input := {"move_x": 0.0, "is_running": false, "jump_pressed": false, "jump_held": false, "attack_pressed": false, "heavy_pressed": false, "dash_pressed": false}
+	var input := {"move_x": 0.0, "is_running": false, "jump_pressed": false, "jump_held": false, "attack_pressed": false, "heavy_pressed": false, "dash_pressed": false, "block_held": false}
 	var pads := Input.get_connected_joypads()
 	if not pads.is_empty():
 		var pad := pads[0]
@@ -78,10 +107,12 @@ func poll_input() -> Dictionary:
 			input[key + "_pressed"] = buttons[key] and not previous_pad.get(key, false)
 		input.jump_held = buttons.jump
 		input.is_running = Input.is_joy_button_pressed(pad, JOY_BUTTON_LEFT_SHOULDER)
+		input.block_held = Input.get_joy_axis(pad, JOY_AXIS_TRIGGER_LEFT) > 0.5
 		previous_pad = buttons
 	if Input.is_action_pressed("move_left"): input.move_x = -1.0
 	if Input.is_action_pressed("move_right"): input.move_x = 1.0
 	input.is_running = input.is_running or Input.is_action_pressed("run")
+	input.block_held = input.block_held or Input.is_action_pressed("block")
 	var keys := {"jump": Input.is_action_pressed("jump"), "attack": Input.is_action_pressed("attack") or mouse_attack, "heavy": Input.is_action_pressed("heavy_attack") or mouse_heavy, "dash": Input.is_action_pressed("dash")}
 	for key in keys:
 		input[key + "_pressed"] = input[key + "_pressed"] or (keys[key] and not previous_keys.get(key, false))
@@ -215,10 +246,13 @@ func force_dash() -> void:
 	motion.dash()
 	velocity = Vector2(motion.vx, motion.vy)
 
-func take_damage(amount: int, source: Vector2) -> void:
+func take_damage(amount: int, source: Vector2, blockable := true) -> void:
 	if not GameManager.campaign_active or invulnerability > 0.0 or GameManager.transitioning: return
 	var direction := signi(roundi(global_position.x - source.x))
 	if motion.state == "death": return
+	if blockable and motion.state == "block" and (source.x - global_position.x) * motion.facing > 0.0:
+		camera_shake(0.06, 1.5)
+		return
 	GameManager.damage(amount)
 	if direction == 0: direction = -motion.facing
 	if GameManager.health == 0:

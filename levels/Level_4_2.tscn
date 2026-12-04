@@ -39,7 +39,7 @@ size = Vector2(200, 48)
 size = Vector2(570, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(700, 48)
+size = Vector2(578, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
 size = Vector2(360, 48)
@@ -218,17 +218,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(350.0, 24.0)
+position = Vector2(289, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 700, 0, 700, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 578, 0, 578, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 700, 0)
+points = PackedVector2Array(0, 0, 578, 0)
 width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
@@ -380,7 +380,7 @@ width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
 [node name="Block10" type="StaticBody2D" parent="Geometry"]
-position = Vector2(4120, 240)
+position = Vector2(4128, 220)
 collision_layer = 1
 collision_mask = 2
 
@@ -400,7 +400,7 @@ width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
 [node name="Block11" type="StaticBody2D" parent="Geometry"]
-position = Vector2(4240, 200)
+position = Vector2(4420, 180)
 collision_layer = 1
 collision_mask = 2
 
@@ -501,7 +501,7 @@ position = Vector2(4680, 320)
 [node name="InteractiveTerminal6" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("archivo_memorias")
 crystal_jewel = ExtResource("art_testigo")
-position = Vector2(4300, 200)
+position = Vector2(4480, 180)
 title = "Memoria opcional"
 record_id = "REG_06"
 
@@ -550,7 +550,7 @@ damage = 2
 
 [node name="Hazard12" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("art_pinchos")
-position = Vector2(1600, 320)
+position = Vector2(1486, 320)
 width = 100.0
 cycle = true
 phase_offset = 0.51
@@ -787,7 +787,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(64, 0, 700, 516)
+region_rect = Rect2(64, 0, 578, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_borde_camara")
@@ -795,7 +795,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 700, 8)
+region_rect = Rect2(0, 0, 578, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_camara")
@@ -806,7 +806,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_camara")
 centered = false
-position = Vector2(694, 0)
+position = Vector2(572, 0)
 flip_h = true
 
 [node name="Detalle10" type="Sprite2D" parent="WorldArt"]

@@ -1,37 +1,64 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 [ext_resource type="Script" path="res://scripts/ui/cinematic.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/02.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/04.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="Caption"]
+bg_color = Color(0.025, 0.036, 0.09, 0.96)
+border_width_top = 1
+border_color = Color(0.29, 0.47, 0.59, 1)
+
 [node name="Prologue" type="Control"]
 script = ExtResource("1")
 epilogue = false
+illustrations = Array[Texture2D]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
+
+[node name="Illustration" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+texture_filter = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Caption" type="Panel" parent="."]
+offset_top = 234.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Caption")
+
 [node name="Heading" type="Label" parent="."]
 offset_left = 36.0
-offset_top = 20.0
+offset_top = 241.0
 offset_right = 615.0
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.55, 0.91, 0.85, 1)
 [node name="Text" type="Label" parent="."]
 offset_left = 38.0
-offset_top = 173.0
+offset_top = 265.0
 offset_right = 604.0
-offset_bottom = 296.0
+offset_bottom = 317.0
 autowrap_mode = 3
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 8
 theme_override_constants/line_spacing = -2
 [node name="Counter" type="Label" parent="."]
 offset_left = 565.0
-offset_top = 140.0
-theme_override_font_sizes/font_size = 12
+offset_top = 245.0
+theme_override_font_sizes/font_size = 8
 [node name="Next" type="Button" parent="."]
 offset_left = 330.0
-offset_top = 309.0
+offset_top = 319.0
 offset_right = 604.0
-offset_bottom = 343.0
+offset_bottom = 348.0
 focus_mode = 2
 theme_override_font_sizes/font_size = 13
 [node name="Skip" type="Button" parent="."]
 offset_left = 38.0
-offset_top = 309.0
+offset_top = 319.0
 offset_right = 280.0
-offset_bottom = 343.0
+offset_bottom = 348.0
 focus_mode = 2
 theme_override_font_sizes/font_size = 13

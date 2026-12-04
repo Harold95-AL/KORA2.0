@@ -52,7 +52,7 @@ size = Vector2(370, 48)
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(300, 48)
+size = Vector2(177, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
 size = Vector2(360, 48)
@@ -254,17 +254,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(150.0, 24.0)
+position = Vector2(88.5, 24.0)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
 visible = false
-polygon = PackedVector2Array(0, 0, 300, 0, 300, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 177, 0, 177, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block3"]
 visible = false
-points = PackedVector2Array(0, 0, 300, 0)
+points = PackedVector2Array(0, 0, 177, 0)
 width = 2.0
 default_color = Color(0.7333333333333333, 0.5411764705882353, 0.7725490196078432, 1)
 
@@ -381,7 +381,7 @@ required_keys = PackedStringArray("boss")
 surface_texture = ExtResource("art_ascensor")
 fractured_texture = ExtResource("repisa_fisurada")
 collapsing_texture = ExtResource("losa_en_colapso")
-position = Vector2(2550, 278)
+position = Vector2(2790, 260)
 travel = Vector2(0, 0)
 width = 56.0
 duration = 2.6
@@ -393,7 +393,7 @@ return_delay = 2.4
 surface_texture = ExtResource("art_ascensor")
 fractured_texture = ExtResource("repisa_fisurada")
 collapsing_texture = ExtResource("losa_en_colapso")
-position = Vector2(3340, 278)
+position = Vector2(3160, 256)
 travel = Vector2(0, 0)
 width = 56.0
 duration = 2.6
@@ -441,7 +441,7 @@ attack_style = "ranged"
 combo_strikes = 2
 
 [node name="BaseEnemy11" parent="Entities" instance=ExtResource("BaseEnemy")]
-position = Vector2(1400.0, 320)
+position = Vector2(1300, 320)
 max_health = 140
 patrol_distance = 42.0
 speed = 102.0
@@ -679,7 +679,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 300, 44)
+region_rect = Rect2(96, 0, 177, 44)
 
 [node name="FracturaInferior" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_losa")
@@ -687,7 +687,7 @@ centered = false
 position = Vector2(0, 48)
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(96, 0, 300, 34)
+region_rect = Rect2(96, 0, 177, 34)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_borde_corazon")
@@ -695,7 +695,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 300, 8)
+region_rect = Rect2(0, 0, 177, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_canto_corazon")
@@ -706,7 +706,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_canto_corazon")
 centered = false
-position = Vector2(294, 0)
+position = Vector2(171, 0)
 flip_h = true
 
 [node name="Detalle3" type="Sprite2D" parent="WorldArt"]

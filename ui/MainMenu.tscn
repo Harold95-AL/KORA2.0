@@ -1,86 +1,130 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
+
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/kora/level_1_1/ruinas_cristalinas.png" id="2"]
+[ext_resource type="SpriteFrames" path="res://resources/player/player_frames.tres" id="3"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/player/jump.wav" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/title_sky.gd" id="5"]
+
 [node name="MainMenu" type="Control"]
-layout_mode = 3
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1")
-[node name="Background" type="ColorRect" parent="."]
-offset_right = 640.0
-offset_bottom = 360.0
-color = Color(0.035, 0.06, 0.105, 1)
+
+[node name="Landscape" type="Sprite2D" parent="."]
+position = Vector2(320,160)
+scale = Vector2(0.40,0.40)
+texture = ExtResource("2")
+modulate = Color(0.82,0.82,0.97,1)
+texture_filter = 1
+
+[node name="StarChart" type="Node2D" parent="."]
+script = ExtResource("5")
+
+[node name="Headland" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0,223,44,222,58,219,105,218,127,214,164,214,183,210,191,210,191,218,185,224,181,224,175,237,155,242,148,251,109,261,87,282,0,305)
+color = Color(0.052,0.064,0.13,1)
+
+[node name="Kora" type="AnimatedSprite2D" parent="."]
+position = Vector2(163,198)
+texture_filter = 1
+sprite_frames = ExtResource("3")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Dock" type="ColorRect" parent="."]
+offset_top = 255
+offset_right = 640
+offset_bottom = 360
+color = Color(0.04,0.052,0.11,0.97)
+mouse_filter = 2
+
+[node name="Rim" type="ColorRect" parent="Dock"]
+offset_right = 640
+offset_bottom = 1
+color = Color(0.34,0.52,0.62,1)
+mouse_filter = 2
+
 [node name="Title" type="Label" parent="."]
-offset_left = 38.0
-offset_top = 27.0
+offset_left = 27
+offset_top = 20
 text = "KORA"
-theme_override_font_sizes/font_size = 40
-theme_override_colors/font_color = Color(0.5, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.94,0.97,1,1)
+theme_override_colors/font_shadow_color = Color(0.09,0.08,0.21,1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+
 [node name="Subtitle" type="Label" parent="."]
-offset_left = 40.0
-offset_top = 82.0
-text = "LA MEMORIA DE LAS ESTRELLAS"
-theme_override_font_sizes/font_size = 13
-[node name="Version" type="Label" parent="."]
-offset_left = 40.0
-offset_top = 113.0
-text = "Boceto jugable · Prólogo + 12 secciones + Epílogo"
-theme_override_font_sizes/font_size = 11
-[node name="Legend" type="Label" parent="."]
-offset_left = 341.0
-offset_top = 148.0
-offset_right = 615.0
-text = "EXPLORA LA RESONANCIA
-Turquesa / mecanismos
-Verde / checkpoint y salida
-Violeta / memorias opcionales
-Amarillo / aviso de peligro
-Rojo / descarga o ataque
-F1: selector de secciones"
-theme_override_font_sizes/font_size = 11
-theme_override_constants/line_spacing = -2
+offset_left = 35
+offset_top = 93
+text = "La memoria de las estrellas"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.83,0.95,0.96,1)
+theme_override_colors/font_shadow_color = Color(0.05,0.06,0.14,1)
+theme_override_constants/shadow_offset_y = 2
+
 [node name="Footer" type="Label" parent="."]
-offset_left = 40.0
-offset_top = 337.0
-text = "Progreso durante esta sesión · Sprites: Ozzbit Games · Arte y audio provisionales"
-theme_override_font_sizes/font_size = 10
+offset_left = 32
+offset_top = 342
+text = "F11  Pantalla completa                         Sprites · Ozzbit Games"
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.62,0.68,0.78,1)
 
 [node name="NewGame" type="Button" parent="."]
-offset_left = 40.0
-offset_top = 140.0
-offset_right = 302.0
-offset_bottom = 170.0
+offset_left = 32
+offset_top = 265
+offset_right = 302
+offset_bottom = 299
 text = "Comenzar aventura"
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
 
 [node name="Continue" type="Button" parent="."]
-offset_left = 40.0
-offset_top = 176.0
-offset_right = 302.0
-offset_bottom = 206.0
+offset_left = 310
+offset_top = 265
+offset_right = 608
+offset_bottom = 299
 text = "Continuar sesión"
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
 
 [node name="Sections" type="Button" parent="."]
-offset_left = 40.0
-offset_top = 212.0
-offset_right = 302.0
-offset_bottom = 242.0
-text = "Selector de secciones"
-theme_override_font_sizes/font_size = 14
+offset_left = 32
+offset_top = 306
+offset_right = 165
+offset_bottom = 333
+text = "Secciones"
+theme_override_font_sizes/font_size = 8
 
 [node name="Laboratory" type="Button" parent="."]
-offset_left = 40.0
-offset_top = 248.0
-offset_right = 302.0
-offset_bottom = 278.0
-text = "Laboratorio de sprites"
-theme_override_font_sizes/font_size = 14
+offset_left = 170
+offset_top = 306
+offset_right = 315
+offset_bottom = 333
+text = "Laboratorio"
+theme_override_font_sizes/font_size = 8
+
+[node name="Options" type="Button" parent="."]
+offset_left = 320
+offset_top = 306
+offset_right = 465
+offset_bottom = 333
+text = "Opciones"
+theme_override_font_sizes/font_size = 8
 
 [node name="Exit" type="Button" parent="."]
-offset_left = 40.0
-offset_top = 284.0
-offset_right = 302.0
-offset_bottom = 314.0
+offset_left = 470
+offset_top = 306
+offset_right = 608
+offset_bottom = 333
 text = "Salir"
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 8
+
+[node name="Selection" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-4,0,0,-4,4,0,0,4)
+color = Color(1,0.83,0.49,1)
+
+[node name="FocusSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+pitch_scale = 2.2
+volume_db = -23

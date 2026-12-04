@@ -91,6 +91,13 @@
 	  "frames": 4,
 	  "fps": 12,
 	  "loop": false
+	},
+	{
+	  "loop": false,
+	  "name": "block",
+	  "fps": 20,
+	  "columns": 5,
+	  "frames": 17
 	}
   ]
 }

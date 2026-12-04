@@ -38,7 +38,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/mota_ion.png" id="mota_ion"]
 
 [sub_resource type="RectangleShape2D" id="Shape0"]
-size = Vector2(520, 48)
+size = Vector2(490, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape1"]
 size = Vector2(740, 48)
@@ -241,17 +241,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block0"]
-position = Vector2(260.0, 24.0)
+position = Vector2(245, 24.0)
 shape = SubResource("Shape0")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block0"]
 visible = false
-polygon = PackedVector2Array(0, 0, 520, 0, 520, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 490, 0, 490, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block0"]
 visible = false
-points = PackedVector2Array(0, 0, 520, 0)
+points = PackedVector2Array(0, 0, 490, 0)
 width = 2.0
 default_color = Color(0.4, 0.48627450980392156, 0.6705882352941176, 1)
 
@@ -989,13 +989,13 @@ locked_hint = "Activa primero el mecanismo anterior."
 [node name="InteractiveTerminal9" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("art_consola")
 crystal_jewel = ExtResource("art_testigo")
-position = Vector2(390, 1440)
+position = Vector2(488, 1340)
 title = "Memoria opcional"
 record_id = "REG_05"
 
 [node name="MovingPlatform10" parent="Entities" instance=ExtResource("MovingPlatform")]
 surface_texture = ExtResource("art_repisa_fisurada")
-position = Vector2(1020, 1038)
+position = Vector2(958, 1018)
 travel = Vector2(0, 0)
 width = 56.0
 duration = 2.6
@@ -1129,7 +1129,7 @@ combo_strikes = 2
 
 [node name="Hazard25" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("art_pinchos")
-position = Vector2(360, 240)
+position = Vector2(330, 240)
 width = 100.0
 cycle = true
 phase_offset = 0.0
@@ -1184,7 +1184,7 @@ damage = 2
 
 [node name="Hazard30" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("art_pinchos")
-position = Vector2(1200, 1080)
+position = Vector2(966, 1080)
 width = 100.0
 cycle = true
 phase_offset = 0.34
@@ -1385,7 +1385,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 520, 44)
+region_rect = Rect2(0, 0, 490, 44)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block0"]
 texture = ExtResource("art_borde_pozo")
@@ -1393,7 +1393,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 520, 8)
+region_rect = Rect2(0, 0, 490, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block0"]
 texture = ExtResource("art_canto_pozo")
@@ -1404,7 +1404,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block0"]
 texture = ExtResource("art_canto_pozo")
 centered = false
-position = Vector2(514, 0)
+position = Vector2(484, 0)
 flip_h = true
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block1"]
@@ -2273,6 +2273,64 @@ region_enabled = true
 texture_repeat = 2
 region_rect = Rect2(0,0,16,612)
 modulate = Color(0.61,0.65,0.72,1)
+
+[node name="EchoApproach" type="StaticBody2D" parent="Geometry"]
+position = Vector2(200, 1382)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/EchoApproach"]
+position = Vector2(32.0, 6.0)
+shape = SubResource("Shape17")
+
+[node name="Blockout" type="Polygon2D" parent="Geometry/EchoApproach"]
+visible = false
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 12, 0, 12)
+color = Color(0.13, 0.22, 0.29, 1)
+
+[node name="Surface" type="Line2D" parent="Geometry/EchoApproach"]
+visible = false
+points = PackedVector2Array(0, 0, 64, 0)
+width = 2.0
+default_color = Color(0.4, 0.48627450980392156, 0.6705882352941176, 1)
+
+[node name="Repisa" type="Sprite2D" parent="Geometry/EchoApproach"]
+texture = ExtResource("pasarela_celosia")
+centered = false
+position = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 64, 12)
+
+
+[node name="EchoPerch" type="StaticBody2D" parent="Geometry"]
+position = Vector2(458, 1340)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/EchoPerch"]
+position = Vector2(32.0, 6.0)
+shape = SubResource("Shape17")
+
+[node name="Blockout" type="Polygon2D" parent="Geometry/EchoPerch"]
+visible = false
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 12, 0, 12)
+color = Color(0.13, 0.22, 0.29, 1)
+
+[node name="Surface" type="Line2D" parent="Geometry/EchoPerch"]
+visible = false
+points = PackedVector2Array(0, 0, 64, 0)
+width = 2.0
+default_color = Color(0.4, 0.48627450980392156, 0.6705882352941176, 1)
+
+[node name="Repisa" type="Sprite2D" parent="Geometry/EchoPerch"]
+texture = ExtResource("pasarela_celosia")
+centered = false
+position = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 64, 12)
+
 
 [node name="Player" parent="." instance=ExtResource("Player")]
 position = Vector2(140, 240)

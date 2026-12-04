@@ -39,7 +39,7 @@ size = Vector2(392, 48)
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(352, 48)
+size = Vector2(248, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
 size = Vector2(360, 48)
@@ -200,17 +200,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(176.0, 24.0)
+position = Vector2(124.0, 24.0)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
 visible = false
-polygon = PackedVector2Array(0, 0, 352, 0, 352, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 248, 0, 248, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block3"]
 visible = false
-points = PackedVector2Array(0, 0, 352, 0)
+points = PackedVector2Array(0, 0, 248, 0)
 width = 2.0
 default_color = Color(0.47843137254901963, 0.6627450980392157, 0.7215686274509804, 1)
 
@@ -257,7 +257,7 @@ width = 2.0
 default_color = Color(0.47843137254901963, 0.6627450980392157, 0.7215686274509804, 1)
 
 [node name="Block6" type="StaticBody2D" parent="Geometry"]
-position = Vector2(2630, 278)
+position = Vector2(2810, 262)
 collision_layer = 1
 collision_mask = 2
 
@@ -277,7 +277,7 @@ width = 2.0
 default_color = Color(0.47843137254901963, 0.6627450980392157, 0.7215686274509804, 1)
 
 [node name="Block7" type="StaticBody2D" parent="Geometry"]
-position = Vector2(3330, 278)
+position = Vector2(3180, 258)
 collision_layer = 1
 collision_mask = 2
 
@@ -390,7 +390,7 @@ attack_style = "ranged"
 combo_strikes = 2
 
 [node name="BaseEnemy8" parent="Entities" instance=ExtResource("BaseEnemy")]
-position = Vector2(1426.24, 320)
+position = Vector2(1354, 320)
 max_health = 110
 patrol_distance = 42.0
 speed = 86.0
@@ -519,7 +519,7 @@ texture = ExtResource("muro_camara")
 centered = false
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 352, 480)
+region_rect = Rect2(96, 0, 248, 480)
 
 [node name="cornisa_camara" type="Sprite2D" parent="Geometry/Block3"]
 position = Vector2(0, 0)
@@ -527,7 +527,7 @@ texture = ExtResource("cornisa_camara")
 centered = false
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 352, 16)
+region_rect = Rect2(96, 0, 248, 16)
 
 [node name="muro_camara" type="Sprite2D" parent="Geometry/Block4"]
 position = Vector2(0, 5)
@@ -613,7 +613,7 @@ z_index = -2
 modulate = Color(0.75,0.83,0.84,1)
 
 [node name="brote_apagado5" type="Sprite2D" parent="WorldArt"]
-position = Vector2(1493, 320)
+position = Vector2(1436, 320)
 texture = ExtResource("brote_apagado")
 offset = Vector2(0, -20.5)
 z_index = -2
@@ -786,7 +786,7 @@ flip_h = false
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block3"]
 centered = false
 texture = ExtResource("Canto")
-position = Vector2(347,0)
+position = Vector2(243,0)
 flip_h = true
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block4"]

@@ -47,7 +47,7 @@ size = Vector2(200, 48)
 size = Vector2(262, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(520, 48)
+size = Vector2(465, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
 size = Vector2(120, 48)
@@ -235,17 +235,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(260.0, 24.0)
+position = Vector2(232.5, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 520, 0, 520, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 465, 0, 465, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 520, 0)
+points = PackedVector2Array(0, 0, 465, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
@@ -460,7 +460,7 @@ width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
 [node name="Block13" type="StaticBody2D" parent="Geometry"]
-position = Vector2(4400, 360)
+position = Vector2(4310, 342)
 collision_layer = 1
 collision_mask = 2
 
@@ -480,7 +480,7 @@ width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
 [node name="Block14" type="StaticBody2D" parent="Geometry"]
-position = Vector2(4520, 320)
+position = Vector2(4600, 298)
 collision_layer = 1
 collision_mask = 2
 
@@ -573,7 +573,7 @@ damage = 2
 [node name="InteractiveTerminal5" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("art_consola")
 crystal_jewel = ExtResource("art_testigo")
-position = Vector2(2320, 360)
+position = Vector2(2466, 260)
 title = "Libera a la criatura (opcional)"
 state_key = "rescued"
 story_id = "RESCUE"
@@ -581,7 +581,7 @@ story_id = "RESCUE"
 [node name="InteractiveTerminal6" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("inscripcion")
 crystal_jewel = ExtResource("art_testigo")
-position = Vector2(4570, 320)
+position = Vector2(4650, 298)
 title = "Memoria opcional"
 record_id = "REG_INSCRIPTION"
 
@@ -621,7 +621,7 @@ combo_strikes = 2
 
 [node name="Hazard11" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("art_pinchos")
-position = Vector2(4662, 400)
+position = Vector2(4460, 400)
 width = 100.0
 cycle = true
 phase_offset = 0.34
@@ -800,7 +800,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(64, 0, 520, 476)
+region_rect = Rect2(64, 0, 465, 476)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_borde_caverna")
@@ -808,7 +808,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 520, 8)
+region_rect = Rect2(0, 0, 465, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_caverna")
@@ -819,7 +819,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_caverna")
 centered = false
-position = Vector2(514, 0)
+position = Vector2(459, 0)
 flip_h = true
 
 [node name="Detalle1" type="Sprite2D" parent="WorldArt"]
@@ -1273,6 +1273,64 @@ emission_shape = 3
 emission_rect_extents = Vector2(2800,420)
 gravity = Vector2(1,-3)
 color = Color(0.66,0.78,0.98,0.55)
+
+[node name="RescueApproach" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2130, 302)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RescueApproach"]
+position = Vector2(45.0, 6.0)
+shape = SubResource("Shape13")
+
+[node name="Blockout" type="Polygon2D" parent="Geometry/RescueApproach"]
+visible = false
+polygon = PackedVector2Array(0, 0, 90, 0, 90, 12, 0, 12)
+color = Color(0.13, 0.22, 0.29, 1)
+
+[node name="Surface" type="Line2D" parent="Geometry/RescueApproach"]
+visible = false
+points = PackedVector2Array(0, 0, 90, 0)
+width = 2.0
+default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
+
+[node name="Repisa" type="Sprite2D" parent="Geometry/RescueApproach"]
+texture = ExtResource("pasarela_celosia")
+centered = false
+position = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 90, 12)
+
+
+[node name="RescuePerch" type="StaticBody2D" parent="Geometry"]
+position = Vector2(2416, 260)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RescuePerch"]
+position = Vector2(55.0, 6.0)
+shape = SubResource("Shape14")
+
+[node name="Blockout" type="Polygon2D" parent="Geometry/RescuePerch"]
+visible = false
+polygon = PackedVector2Array(0, 0, 110, 0, 110, 12, 0, 12)
+color = Color(0.13, 0.22, 0.29, 1)
+
+[node name="Surface" type="Line2D" parent="Geometry/RescuePerch"]
+visible = false
+points = PackedVector2Array(0, 0, 110, 0)
+width = 2.0
+default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
+
+[node name="Repisa" type="Sprite2D" parent="Geometry/RescuePerch"]
+texture = ExtResource("pasarela_celosia")
+centered = false
+position = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 110, 12)
+
 
 [node name="Player" parent="." instance=ExtResource("Player")]
 position = Vector2(100, 320)

@@ -49,7 +49,7 @@ size = Vector2(328, 48)
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
-size = Vector2(448, 48)
+size = Vector2(350, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape9"]
 size = Vector2(320, 48)
@@ -300,17 +300,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block8"]
-position = Vector2(224.0, 24.0)
+position = Vector2(175.0, 24.0)
 shape = SubResource("Shape8")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block8"]
 visible = false
-polygon = PackedVector2Array(0, 0, 448, 0, 448, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 350, 0, 350, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block8"]
 visible = false
-points = PackedVector2Array(0, 0, 448, 0)
+points = PackedVector2Array(0, 0, 350, 0)
 width = 2.0
 default_color = Color(0.29411764705882354, 0.5333333333333333, 0.6274509803921569, 1)
 
@@ -404,7 +404,7 @@ default_color = Color(0.29411764705882354, 0.5333333333333333, 0.627450980392156
 
 [node name="Block13" type="StaticBody2D" parent="Geometry"]
 script = ExtResource("Ground")
-position = Vector2(980, 320)
+position = Vector2(954, 306)
 collision_layer = 1
 collision_mask = 2
 
@@ -425,7 +425,7 @@ default_color = Color(0.29411764705882354, 0.5333333333333333, 0.627450980392156
 
 [node name="Block14" type="StaticBody2D" parent="Geometry"]
 script = ExtResource("Ground")
-position = Vector2(1090, 280)
+position = Vector2(1104, 252)
 collision_layer = 1
 collision_mask = 2
 
@@ -446,7 +446,7 @@ default_color = Color(0.29411764705882354, 0.5333333333333333, 0.627450980392156
 
 [node name="Block15" type="StaticBody2D" parent="Geometry"]
 script = ExtResource("Ground")
-position = Vector2(1220, 240)
+position = Vector2(1378, 212)
 collision_layer = 1
 collision_mask = 2
 
@@ -529,7 +529,7 @@ position = Vector2(1710, 360)
 position = Vector2(3630, 280)
 
 [node name="InteractiveTerminal5" parent="Entities" instance=ExtResource("InteractiveTerminal")]
-position = Vector2(1280, 240)
+position = Vector2(1438, 212)
 title = "Memoria opcional"
 record_id = "REG_VOICE"
 
@@ -640,7 +640,7 @@ offset = Vector2(0, -21)
 z_index = -1
 
 [node name="flores_4" type="Sprite2D" parent="WorldArt"]
-position = Vector2(1120, 280)
+position = Vector2(1134, 252)
 texture_filter = 1
 texture = ExtResource("flores")
 offset = Vector2(0, -14)

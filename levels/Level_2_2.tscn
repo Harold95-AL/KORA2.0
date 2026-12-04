@@ -42,7 +42,7 @@ size = Vector2(312, 48)
 size = Vector2(392, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(220, 48)
+size = Vector2(128, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
 size = Vector2(340, 48)
@@ -215,17 +215,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(110.0, 24.0)
+position = Vector2(64.0, 24.0)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
 visible = false
-polygon = PackedVector2Array(0, 0, 220, 0, 220, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block3"]
 visible = false
-points = PackedVector2Array(0, 0, 220, 0)
+points = PackedVector2Array(0, 0, 128, 0)
 width = 2.0
 default_color = Color(0.6078431372549019, 0.5686274509803921, 0.788235294117647, 1)
 
@@ -335,7 +335,7 @@ width = 2.0
 default_color = Color(0.6078431372549019, 0.5686274509803921, 0.788235294117647, 1)
 
 [node name="Block9" type="StaticBody2D" parent="Geometry"]
-position = Vector2(1720, 240)
+position = Vector2(1680, 224)
 collision_layer = 1
 collision_mask = 2
 
@@ -355,7 +355,7 @@ width = 2.0
 default_color = Color(0.6078431372549019, 0.5686274509803921, 0.788235294117647, 1)
 
 [node name="Block10" type="StaticBody2D" parent="Geometry"]
-position = Vector2(1840, 200)
+position = Vector2(1952, 180)
 collision_layer = 1
 collision_mask = 2
 
@@ -472,7 +472,7 @@ position = Vector2(4180, 320)
 [node name="InteractiveTerminal9" parent="Entities" instance=ExtResource("InteractiveTerminal")]
 crystal_art = ExtResource("pedestal")
 crystal_jewel = ExtResource("gema")
-position = Vector2(1890, 200)
+position = Vector2(2012, 180)
 title = "Memoria opcional"
 record_id = "REG_02"
 
@@ -645,7 +645,7 @@ texture = ExtResource("muro_santuario")
 centered = false
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 220, 480)
+region_rect = Rect2(96, 0, 128, 480)
 
 [node name="cornisa_santuario" type="Sprite2D" parent="Geometry/Block3"]
 position = Vector2(0, 0)
@@ -653,7 +653,7 @@ texture = ExtResource("cornisa_santuario")
 centered = false
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 220, 16)
+region_rect = Rect2(96, 0, 128, 16)
 
 [node name="muro_santuario" type="Sprite2D" parent="Geometry/Block4"]
 position = Vector2(0, 5)
@@ -787,7 +787,7 @@ z_index = -2
 modulate = Color(0.75,0.83,0.84,1)
 
 [node name="brote_apagado5" type="Sprite2D" parent="WorldArt"]
-position = Vector2(1455, 320)
+position = Vector2(1442, 320)
 texture = ExtResource("brote_apagado")
 offset = Vector2(0, -20.5)
 z_index = -2
@@ -974,7 +974,7 @@ flip_h = false
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block3"]
 centered = false
 texture = ExtResource("Canto")
-position = Vector2(215,0)
+position = Vector2(123,0)
 flip_h = true
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block4"]

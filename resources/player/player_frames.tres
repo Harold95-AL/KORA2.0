@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/player/male_hero-death.png" id="death_sheet"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/male_hero-hurt.png" id="hurt_sheet"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/player/male_hero-block.png" id="block_sheet"]
+
 [sub_resource type="AtlasTexture" id="combo_1_0"]
 atlas = ExtResource("9")
 region = Rect2(0, 0, 128, 128)
@@ -424,8 +426,81 @@ region = Rect2(128, 256, 128, 128)
 atlas = ExtResource("death_sheet")
 region = Rect2(256, 256, 128, 128)
 
+[sub_resource type="AtlasTexture" id="block_0"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_1"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_2"]
+atlas = ExtResource("block_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_3"]
+atlas = ExtResource("block_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_4"]
+atlas = ExtResource("block_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_5"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_6"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_7"]
+atlas = ExtResource("block_sheet")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_8"]
+atlas = ExtResource("block_sheet")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_9"]
+atlas = ExtResource("block_sheet")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_10"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_11"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_12"]
+atlas = ExtResource("block_sheet")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_13"]
+atlas = ExtResource("block_sheet")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_14"]
+atlas = ExtResource("block_sheet")
+region = Rect2(512, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_15"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_16"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 384, 128, 128)
+
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("death_0")},
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("block_0")}, {"duration": 1.0, "texture": SubResource("block_1")}, {"duration": 1.0, "texture": SubResource("block_2")}, {"duration": 1.0, "texture": SubResource("block_3")}, {"duration": 1.0, "texture": SubResource("block_4")}, {"duration": 1.0, "texture": SubResource("block_5")}, {"duration": 1.0, "texture": SubResource("block_6")}, {"duration": 1.0, "texture": SubResource("block_7")}, {"duration": 1.0, "texture": SubResource("block_8")}, {"duration": 1.0, "texture": SubResource("block_9")}, {"duration": 1.0, "texture": SubResource("block_10")}, {"duration": 1.0, "texture": SubResource("block_11")}, {"duration": 1.0, "texture": SubResource("block_12")}, {"duration": 1.0, "texture": SubResource("block_13")}, {"duration": 1.0, "texture": SubResource("block_14")}, {"duration": 1.0, "texture": SubResource("block_15")}, {"duration": 1.0, "texture": SubResource("block_16")}],
+"loop": false,
+"name": &"block",
+"speed": 20.0
+}, {"frames": [{"duration": 1.0, "texture": SubResource("death_0")},
 {"duration": 1.0, "texture": SubResource("death_1")},
 {"duration": 1.0, "texture": SubResource("death_2")},
 {"duration": 1.0, "texture": SubResource("death_3")},

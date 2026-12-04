@@ -55,7 +55,7 @@ size = Vector2(330, 48)
 size = Vector2(600, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(620, 48)
+size = Vector2(462, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
 size = Vector2(168, 48)
@@ -86,6 +86,12 @@ size = Vector2(24, 900)
 
 [sub_resource type="RectangleShape2D" id="Shape13"]
 size = Vector2(24, 900)
+
+[sub_resource type="RectangleShape2D" id="EcoAcceso"]
+size = Vector2(85, 12)
+
+[sub_resource type="RectangleShape2D" id="EcoAlto"]
+size = Vector2(120, 12)
 
 [node name="Level_4_1" type="Node2D"]
 script = ExtResource("Level")
@@ -252,17 +258,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(310.0, 24.0)
+position = Vector2(231, 24.0)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
 visible = false
-polygon = PackedVector2Array(0, 0, 620, 0, 620, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 462, 0, 462, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block3"]
 visible = false
-points = PackedVector2Array(0, 0, 620, 0)
+points = PackedVector2Array(0, 0, 462, 0)
 width = 2.0
 default_color = Color(0.7176470588235294, 0.49019607843137253, 0.6, 1)
 
@@ -478,7 +484,7 @@ default_color = Color(0.7176470588235294, 0.49019607843137253, 0.6, 1)
 surface_texture = ExtResource("art_repisa_fisurada")
 fractured_texture = ExtResource("art_repisa_fisurada")
 collapsing_texture = ExtResource("losa_en_colapso")
-position = Vector2(2128, 320)
+position = Vector2(2072, 310)
 travel = Vector2(0, 0)
 width = 56.0
 duration = 2.6
@@ -574,7 +580,7 @@ damage = 2
 
 [node name="Hazard11" parent="Entities" instance=ExtResource("Hazard")]
 spike_sheet = ExtResource("art_pinchos")
-position = Vector2(3220, 320)
+position = Vector2(3280, 320)
 width = 81.2
 cycle = true
 phase_offset = 1
@@ -847,7 +853,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 620, 516)
+region_rect = Rect2(96, 0, 462, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_borde_corrupcion")
@@ -855,7 +861,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 620, 8)
+region_rect = Rect2(0, 0, 462, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_canto_corrupcion")
@@ -866,7 +872,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_canto_corrupcion")
 centered = false
-position = Vector2(614, 0)
+position = Vector2(456, 0)
 flip_h = true
 
 [node name="Detalle3" type="Sprite2D" parent="WorldArt"]
@@ -880,7 +886,7 @@ material = SubResource("Pulso")
 [node name="Detalle4" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_flor_geoda")
 centered = false
-position = Vector2(1945, 265)
+position = Vector2(1890, 265)
 z_index = -2
 modulate = Color(0.75,0.79,0.82,1)
 material = SubResource("Pulso")
@@ -1238,7 +1244,7 @@ gravity = Vector2(1,-3)
 color = Color(0.73,0.65,0.96,0.48)
 
 [node name="CristalDelEco" parent="Entities" instance=ExtResource("InteractiveTerminal")]
-position = Vector2(2758, 360)
+position = Vector2(3472, 220)
 title = "Escucha el cristal"
 state_key = "eco_eshar"
 story_id = "ECO_FRACTURADO"
@@ -1270,6 +1276,64 @@ texture = ExtResource("tuberia_en_flor")
 centered = false
 position = Vector2(3280, 285)
 texture = ExtResource("tuberia_en_flor")
+
+[node name="EcoAcceso" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3120, 260)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/EcoAcceso"]
+position = Vector2(42.5, 6.0)
+shape = SubResource("EcoAcceso")
+
+[node name="Blockout" type="Polygon2D" parent="Geometry/EcoAcceso"]
+visible = false
+polygon = PackedVector2Array(0, 0, 85, 0, 85, 12, 0, 12)
+color = Color(0.13, 0.22, 0.29, 1)
+
+[node name="Surface" type="Line2D" parent="Geometry/EcoAcceso"]
+visible = false
+points = PackedVector2Array(0, 0, 85, 0)
+width = 2.0
+default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
+
+[node name="Repisa" type="Sprite2D" parent="Geometry/EcoAcceso"]
+texture = ExtResource("art_repisa_fisurada")
+centered = false
+position = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 85, 12)
+
+
+[node name="EcoAlto" type="StaticBody2D" parent="Geometry"]
+position = Vector2(3412, 220)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/EcoAlto"]
+position = Vector2(60.0, 6.0)
+shape = SubResource("EcoAlto")
+
+[node name="Blockout" type="Polygon2D" parent="Geometry/EcoAlto"]
+visible = false
+polygon = PackedVector2Array(0, 0, 120, 0, 120, 12, 0, 12)
+color = Color(0.13, 0.22, 0.29, 1)
+
+[node name="Surface" type="Line2D" parent="Geometry/EcoAlto"]
+visible = false
+points = PackedVector2Array(0, 0, 120, 0)
+width = 2.0
+default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
+
+[node name="Repisa" type="Sprite2D" parent="Geometry/EcoAlto"]
+texture = ExtResource("art_repisa_fisurada")
+centered = false
+position = Vector2(0, 0)
+region_enabled = true
+texture_repeat = 2
+region_rect = Rect2(0, 0, 120, 12)
+
 
 [node name="Player" parent="." instance=ExtResource("Player")]
 position = Vector2(100, 320)
