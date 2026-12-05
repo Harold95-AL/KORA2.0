@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/canto_pozo.png" id="art_canto_pozo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/geoda.png" id="art_geoda"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/anillo.png" id="art_anillo"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/conductor.png" id="art_conductor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/conductor_pozo.png" id="art_conductor"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/cabrestante.png" id="art_cabrestante"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/ascensor.png" id="art_ascensor"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/rampa_pozo.png" id="art_rampa_pozo"]
@@ -36,6 +36,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/pasarela_celosia.png" id="pasarela_celosia"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/bobina_conducto.png" id="bobina_conducto"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/mota_ion.png" id="mota_ion"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/baliza_servicio.png" id="prop_baliza_servicio"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_3/esquirlas_caverna.png" id="prop_esquirlas_caverna"]
 
 [sub_resource type="RectangleShape2D" id="Shape0"]
 size = Vector2(490, 48)
@@ -1414,7 +1417,7 @@ texture = ExtResource("art_anillo")
 centered = false
 position = Vector2(820, 247)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_muro_pozo")
@@ -1449,21 +1452,21 @@ texture = ExtResource("art_anillo")
 centered = false
 position = Vector2(154, 367)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle3" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(374, 436)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle4" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_cabrestante")
 centered = false
 position = Vector2(565, 391)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_muro_pozo")
@@ -1498,12 +1501,12 @@ texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(835, 556)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle6" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_geoda")
 centered = false
-position = Vector2(1260, 555)
+position = Vector2(1302, 554)
 z_index = -2
 modulate = Color(0.75,0.79,0.82,1)
 
@@ -1540,7 +1543,7 @@ texture = ExtResource("art_cabrestante")
 centered = false
 position = Vector2(167, 631)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle8" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_geoda")
@@ -1587,9 +1590,9 @@ modulate = Color(0.75,0.79,0.82,1)
 [node name="Detalle10" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_conductor")
 centered = false
-position = Vector2(1207, 796)
+position = Vector2(1170, 795)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block6"]
 texture = ExtResource("art_muro_pozo")
@@ -1624,14 +1627,14 @@ texture = ExtResource("art_anillo")
 centered = false
 position = Vector2(154, 847)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle12" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_cabrestante")
 centered = false
-position = Vector2(565, 871)
+position = Vector2(544, 868)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("muro_pozo_variante")
@@ -1666,7 +1669,7 @@ texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(835, 1036)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle14" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_geoda")
@@ -1708,7 +1711,7 @@ texture = ExtResource("art_cabrestante")
 centered = false
 position = Vector2(167, 1111)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block9"]
 texture = ExtResource("art_muro_pozo")
@@ -1750,7 +1753,7 @@ texture = ExtResource("art_anillo")
 centered = false
 position = Vector2(1000, 1207)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block10"]
 texture = ExtResource("muro_pozo_variante")
@@ -1785,14 +1788,14 @@ texture = ExtResource("art_anillo")
 centered = false
 position = Vector2(154, 1327)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle19" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_cabrestante")
 centered = false
-position = Vector2(565, 1351)
+position = Vector2(531, 1348)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block11"]
 texture = ExtResource("art_muro_pozo")
@@ -1827,12 +1830,12 @@ texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(835, 1516)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle21" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_geoda")
 centered = false
-position = Vector2(1260, 1515)
+position = Vector2(1250, 1514)
 z_index = -2
 modulate = Color(0.75,0.79,0.82,1)
 
@@ -1869,7 +1872,7 @@ texture = ExtResource("art_cabrestante")
 centered = false
 position = Vector2(167, 1591)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block13"]
 texture = ExtResource("muro_pozo_variante")
@@ -1939,21 +1942,21 @@ texture = ExtResource("art_anillo")
 centered = false
 position = Vector2(154, 1807)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle25" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(374, 1876)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle26" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_cabrestante")
 centered = false
-position = Vector2(565, 1831)
+position = Vector2(513, 1828)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Estrato" type="Sprite2D" parent="Geometry/Block15"]
 texture = ExtResource("art_muro_pozo")
@@ -1988,19 +1991,19 @@ texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(835, 1996)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle28" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_cabrestante")
 centered = false
 position = Vector2(1039, 1951)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle29" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_geoda")
 centered = false
-position = Vector2(1260, 1995)
+position = Vector2(1302, 1994)
 z_index = -2
 modulate = Color(0.75,0.79,0.82,1)
 
@@ -2037,14 +2040,14 @@ texture = ExtResource("art_cabrestante")
 centered = false
 position = Vector2(167, 2071)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.55, 0.65, 0.78, 1)
 
 [node name="Detalle31" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_conductor")
 centered = false
 position = Vector2(694, 2116)
 z_index = -2
-modulate = Color(0.75,0.79,0.82,1)
+modulate = Color(0.83, 0.9, 0.93, 1)
 
 [node name="Detalle32" type="Sprite2D" parent="WorldArt"]
 texture = ExtResource("art_geoda")
@@ -2208,6 +2211,142 @@ texture = ExtResource("art_rampa_pozo")
 centered = false
 position = Vector2(32, -12)
 flip_h = true
+
+[node name="AmbienteSubsuelo1" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(225, 215)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo2" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(997, 345)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo3" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(269, 455)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo4" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1142, 575)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo5" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(448, 705)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo6" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1074, 815)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo7" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(266, 945)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo8" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1142, 1055)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo9" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(243, 1185)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo10" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1142, 1295)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo11" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(267, 1425)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo12" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1180, 1535)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo13" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(445, 1665)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo14" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1128, 1775)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo15" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(276, 1905)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo16" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_baliza_servicio")
+texture_filter = 1
+centered = false
+position = Vector2(1142, 2015)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
+
+[node name="AmbienteSubsuelo17" type="Sprite2D" parent="WorldArt"]
+texture = ExtResource("prop_esquirlas_caverna")
+texture_filter = 1
+centered = false
+position = Vector2(769, 2145)
+z_index = -2
+modulate = Color(0.76, 0.84, 0.89, 1)
 
 [node name="Motas" type="CPUParticles2D" parent="WorldArt"]
 texture = ExtResource("mota_ion")
