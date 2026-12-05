@@ -6,6 +6,7 @@
 
 [ext_resource type="AudioStream" path="res://assets/audio/player/jump.wav" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/title_sky.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/kora/level_1_1/roca_menu.png" id="Rock"]
 
 [node name="MainMenu" type="Control"]
 anchor_right = 1.0
@@ -24,7 +25,9 @@ script = ExtResource("5")
 
 [node name="Headland" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(0,223,44,222,58,219,105,218,127,214,164,214,183,210,191,210,191,218,185,224,181,224,175,237,155,242,148,251,109,261,87,282,0,305)
-color = Color(0.052,0.064,0.13,1)
+texture_filter = 1
+texture = ExtResource("Rock")
+uv = PackedVector2Array(0,13,44,12,58,9,105,8,127,4,164,4,183,0,191,0,191,8,185,14,181,14,175,27,155,32,148,41,109,51,87,72,0,95)
 
 [node name="Kora" type="AnimatedSprite2D" parent="."]
 position = Vector2(163,198)

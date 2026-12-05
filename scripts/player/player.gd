@@ -48,6 +48,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if GameManager.campaign_active and GameManager.transitioning: return
+	if void_transition: return
 	if motion.state == "death":
 		step_motion(minf(delta, 0.1), {})
 		if motion.frame_index == Motion.FRAMES["death"] - 1:
@@ -56,7 +57,7 @@ func _physics_process(delta: float) -> void:
 				respawn()
 		return
 	if not reference_collisions and global_position.y > respawn_y:
-		if not void_transition: _fall_into_void()
+		_fall_into_void()
 		return
 	if Input.is_action_just_pressed("restart"):
 		respawn()
@@ -142,13 +143,12 @@ func step_motion(delta: float, input: Dictionary) -> void:
 	# La pista HTML conserva sus reglas originales.
 	var command := input.duplicate()
 	var campaign_rules := GameManager.campaign_active and not reference_collisions
-	if campaign_rules and not motion.grounded and air_dash_spent:
-		command["dash_pressed"] = false
-	var was_dashing: bool = motion.is_dashing
-	var was_grounded: bool = motion.grounded
+	if campaign_rules and command.get("dash_pressed", false):
+		# El contacto del tick anterior puede quedar obsoleto tras mover al jugador.
+		motion.grounded = motion.grounded and test_move(global_transform, Vector2(0, 1))
+		if not motion.grounded and air_dash_spent:
+			command["dash_pressed"] = false
 	motion.before_move(delta, command)
-	if campaign_rules and not was_grounded and not was_dashing and motion.is_dashing:
-		air_dash_spent = true
 	if reference_collisions:
 		motion.integrate_reference(delta, reference_platforms)
 		global_position = Vector2(motion.x, motion.y)
@@ -163,7 +163,10 @@ func step_motion(delta: float, input: Dictionary) -> void:
 		if not on_ground and motion.vy >= 0.0:
 			on_ground = test_move(global_transform, Vector2(0, 0.1))
 		motion.accept_ground(on_ground)
-	if motion.grounded: air_dash_spent = false
+	if motion.grounded:
+		air_dash_spent = false
+	elif campaign_rules and motion.is_dashing:
+		air_dash_spent = true
 	motion.choose_state(input)
 	_update_attack()
 	motion.animate(delta)
@@ -256,6 +259,7 @@ func take_damage(amount: int, source: Vector2, blockable := true) -> void:
 	GameManager.damage(amount)
 	if direction == 0: direction = -motion.facing
 	if GameManager.health == 0:
+		death_hold = 0.0
 		motion.die(direction)
 	else:
 		motion.hurt(direction)
@@ -286,6 +290,7 @@ func respawn() -> void:
 	mouse_heavy = false
 	invulnerability = 0.0
 	air_dash_spent = false
+	death_hold = 0.0
 	_sync_sprite()
 	camera_initialized = false
 

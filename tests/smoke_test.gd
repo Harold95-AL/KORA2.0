@@ -25,8 +25,9 @@ func _run() -> void:
 	await frames(10)
 	var player = lab.get_node("Player")
 	var atlas: SpriteFrames = player.sprite.sprite_frames
-	check(atlas.get_animation_names().size() == 12, "12 animaciones del personaje disponibles")
-	check(atlas.has_animation("dash") and atlas.get_frame_count("dash") == 9 and atlas.get_animation_speed("dash") == 18.0, "Dash usa sus nueve fotogramas a 18 FPS")
+	var motion = preload("res://scripts/player/lab_motion.gd")
+	check(atlas.get_animation_names().size() == motion.FRAMES.size(), "Cada estado del jugador tiene una animación")
+	check(atlas.has_animation("dash") and atlas.get_frame_count("dash") == 9 and atlas.get_animation_speed("dash") == motion.FPS["dash"], "Dash tiene nueve fotogramas y coincide con la velocidad del jugador")
 	check(atlas.has_animation("design") and atlas.get_frame_count("design") == 1, "Sprite de referencia de diseño disponible en SpriteFrames")
 	check(atlas.has_animation("walk"), "Caminar analógico y transición del HTML disponibles")
 	check(InputMap.has_action("run") and InputMap.has_action("dash") and InputMap.has_action("heavy_attack"), "Modificador, dash y golpe fuerte del HTML")
@@ -35,7 +36,10 @@ func _run() -> void:
 		frame_count += atlas.get_frame_count(animation)
 		for index in range(atlas.get_frame_count(animation)):
 			check(atlas.get_frame_texture(animation, index).get_size() == Vector2(128, 128), "%s/%d: recorte 128x128" % [animation, index])
-	check(frame_count == 84, "84 fotogramas del personaje")
+	var expected_frame_count := 0
+	for animation in motion.FRAMES:
+		expected_frame_count += int(motion.FRAMES[animation])
+	check(frame_count == expected_frame_count, "El atlas coincide con la cantidad de fotogramas del controlador")
 	check(player.is_on_floor(), "Jugador apoyado en el suelo")
 	Input.action_press("move_right")
 	player.force_dash()
@@ -91,7 +95,9 @@ func _run() -> void:
 	await frames(55)
 	check(player.sprite.animation == &"idle", "Combo termina y devuelve el control")
 	player.position.y = 700
-	await frames(3)
+	for tick in range(60):
+		await frames(1)
+		if not player.void_transition: break
 	check(player.position.distance_to(origin) < 2.0, "Caída fuera del escenario reinicia posición")
 	for pair in [["gallery", KEY_F1], ["debug_collision", KEY_F2]]:
 		var event := InputMap.action_get_events(pair[0])[0] as InputEventKey

@@ -13,6 +13,7 @@ var energy_status: Label
 var objective: Label
 var tasks: Label
 var combat_status: Label
+var patrol_marker := preload("res://scripts/ui/patrol_marker.gd").new()
 var prompt: Label
 var controls: Label
 var notice: Label
@@ -63,6 +64,9 @@ func _ready() -> void:
 	combat_panel.position = Vector2(414, 6)
 	combat_panel.size = Vector2(132, 18)
 	combat_status = _label(combat_panel, Rect2(7, 3, 118, 12), 8, Color("ffcf95"))
+	patrol_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	patrol_marker.hide()
+	hud.add_child(patrol_marker)
 	var bottom := _panel(hud, Rect2(0, 342, 640, 18), Color("0c1525"))
 	controls = _label(bottom, Rect2(10, 1, 625, 16), 8)
 	bottom.hide()
@@ -187,6 +191,7 @@ func _process(delta: float) -> void:
 		if line_time <= 0.0:
 			advance_dialogue()
 	if not GameManager.campaign_active or GameManager.section_index < 0:
+		patrol_marker.hide()
 		return
 	var section: Dictionary = GameManager.sections[GameManager.section_index]
 	if last_zone != GameManager.section_index:
@@ -207,6 +212,7 @@ func _process(delta: float) -> void:
 	tasks.text = "› " + remaining[0] if not remaining.is_empty() else "Objetivo cumplido · Busca la salida →"
 	var level := get_tree().current_scene
 	combat_status.get_parent().visible = is_instance_valid(level) and level.has_method("remaining_patrols")
+	patrol_marker.show_target(level.last_patrol() if combat_status.get_parent().visible and current.is_empty() and not overlay.visible else null)
 	if combat_status.get_parent().visible:
 		var patrols: int = level.remaining_patrols()
 		combat_status.text = "SELLO · %d/%d" % [level.patrol_total - patrols, level.patrol_total] if patrols > 0 else "SELLO LIBERADO"
@@ -250,7 +256,7 @@ func interact_nearest() -> void:
 	if is_instance_valid(nearest) and not overlay.visible and (current.is_empty() or not bool(current["blocking"])) and not GameManager.transitioning:
 		nearest.interact()
 
-func dialogue(title: String, lines: Array, blocking: bool) -> void:
+func dialogue(title: String, lines: Array, blocking: bool, reading_record := false) -> void:
 	var pages: Array[String] = []
 	var font := dialogue_text.get_theme_font("font")
 	for paragraph in lines:
@@ -268,8 +274,12 @@ func dialogue(title: String, lines: Array, blocking: bool) -> void:
 				row = candidate
 		rows.append(row)
 		pages.append("\n".join(rows))
-	pending.append({"title": title, "lines": pages, "blocking": blocking})
-	if current.is_empty():
+	var dialogue_entry := {"title": title, "lines": pages, "blocking": blocking}
+	if reading_record:
+		pending.push_front(dialogue_entry)
+	else:
+		pending.append(dialogue_entry)
+	if current.is_empty() or (reading_record and not bool(current["blocking"])):
 		_next_dialogue()
 
 func _next_dialogue() -> void:
@@ -287,7 +297,8 @@ func _show_line() -> void:
 	create_tween().tween_property(dialogue_panel,"modulate:a",1.0,0.15)
 	dialogue_title.text = current["title"]
 	dialogue_text.text = current["lines"][line_index]
-	dialogue_hint.text = "F / Enter: siguiente · Esc: cerrar   %d/%d" % [line_index + 1, current["lines"].size()] if current["blocking"] else "LUMA · transmisión en movimiento"
+	var action := "cerrar" if line_index + 1 == current["lines"].size() else "siguiente"
+	dialogue_hint.text = "F / Enter / Y: %s · Esc / B: cerrar   %d/%d" % [action, line_index + 1, current["lines"].size()] if current["blocking"] else "LUMA · transmisión en movimiento"
 	line_time = maxf(4.5, float(dialogue_text.text.length()) * 0.045)
 
 func advance_dialogue() -> void:
@@ -433,9 +444,13 @@ func show_records() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton:
 		prompt_pad = true
-		if event.pressed and event.button_index == JOY_BUTTON_Y and hud.visible and not overlay.visible and current.is_empty():
-			interact_nearest()
-			get_viewport().set_input_as_handled()
+		if event.pressed and event.button_index == JOY_BUTTON_Y and not overlay.visible and not GameManager.transitioning:
+			if not current.is_empty() and bool(current["blocking"]):
+				advance_dialogue()
+				get_viewport().set_input_as_handled()
+			elif hud.visible and is_instance_valid(nearest):
+				interact_nearest()
+				get_viewport().set_input_as_handled()
 	elif event is InputEventKey or event is InputEventMouseButton:
 		prompt_pad = false
 

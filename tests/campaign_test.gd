@@ -71,6 +71,11 @@ func run() -> void:
 		narrative.flags["TEST_SEEN"] = true
 		gm.health = 1
 		player.take_damage(1, player.position)
+		check(player.motion.state == "death", "El golpe letal reproduce la animación de derrota")
+		for tick in range(90):
+			await frames(1)
+			if not is_instance_valid(player):
+				break
 		await settle()
 		ui.clear_dialogues()
 		level = current_scene
@@ -154,16 +159,29 @@ func run() -> void:
 	current_scene._next()
 	await settle()
 	check(current_scene.name == "MainMenu", "Créditos vuelven al menú")
+	ui.dialogue("Transmisión", ["Mensaje ambiental"], false)
 	narrative.read_record("REG_01")
-	check(paused and narrative.records.has("REG_01"), "Registro se abre y queda archivado")
+	check(paused and narrative.records.has("REG_01") and ui.current.title == narrative.content["REG_01"]["title"], "El registro se abre de inmediato y queda archivado")
+	var pages: int = ui.current["lines"].size()
 	var advance := InputEventAction.new()
 	advance.action = "interact"
 	advance.pressed = true
-	ui._unhandled_input(advance)
+	for page in range(pages):
+		ui._unhandled_input(advance)
 	check(not paused, "F cierra la última página del registro")
 	narrative.read_record("REG_01")
 	check(paused, "Registro encontrado se puede releer")
-	ui.clear_dialogues()
-	check(not paused, "Cerrar registro devuelve el control")
+	var button := InputEventJoypadButton.new()
+	button.button_index = JOY_BUTTON_Y
+	button.pressed = true
+	for page in range(pages):
+		ui._input(button)
+	check(not paused, "Y cierra la última página del registro")
+	narrative.read_record("REG_01")
+	var cancel := InputEventAction.new()
+	cancel.action = "ui_cancel"
+	cancel.pressed = true
+	ui._unhandled_input(cancel)
+	check(not paused, "Cancelar el registro devuelve el control")
 	print("CAMPAÑA: ", failures, " fallos")
 	quit(0 if failures == 0 else 1)

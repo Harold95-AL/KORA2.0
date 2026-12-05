@@ -40,7 +40,7 @@ func _show() -> void:
 func _next() -> void:
 	if index + 1 >= pages.size():
 		if epilogue:
-			GameUI.show_result(true)
+			GameManager.menu()
 		else:
 			_finish()
 	else:

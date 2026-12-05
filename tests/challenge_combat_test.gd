@@ -146,9 +146,13 @@ func run() -> void:
 	await frames(60)
 	check(boss.mode=="rest" and boss.timer<=0.70,"Recuperación de segunda fase de hasta 0,70 s")
 	boss.free()
+	# Las ondas del jefe son hijas de la arena y pueden sobrevivir al jefe.
+	var projectile_script := load("res://scripts/entities/projectile.gd")
+	for projectile in arena.get_children():
+		if projectile.get_script() == projectile_script:
+			projectile.free()
 	await reset_player()
 	player.position = Vector2(1000,-500)
-	player.motion.grounded = false
 	Input.action_press("dash")
 	await frames(1)
 	Input.action_release("dash")

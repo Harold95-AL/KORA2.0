@@ -15,9 +15,9 @@ const PUZZLE_ORDER: Array[int] = [1, 3, 2]
 
 func _ready() -> void:
 	entry_position = player.global_position
-	player.global_position = GameManager.enter_section(section_index, player.position)
+	player.global_position = GameManager.enter_section(section_index, entry_position)
 	_register_patrols()
-	player.spawn_position = player.position
+	player.spawn_position = player.global_position
 	player.respawn_y = bounds.end.y + 100.0
 	var camera: Camera2D = $Player/Camera2D
 	camera.limit_left = int(bounds.position.x)
@@ -55,6 +55,11 @@ func _patrol_defeated(enemy: Node2D, key: String) -> void:
 
 func remaining_patrols() -> int:
 	return patrol_remaining.size()
+
+func last_patrol() -> Node2D:
+	if patrol_remaining.size() != 1:
+		return null
+	return patrol_remaining.keys().front()
 
 func combat_return_position() -> Vector2:
 	# El descenso 3.3 avanza en vertical; los demás recorridos avanzan hacia la derecha.

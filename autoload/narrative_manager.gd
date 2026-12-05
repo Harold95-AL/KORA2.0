@@ -26,5 +26,5 @@ func read_record(id: String) -> void:
 		return
 	records[id] = true
 	var entry: Dictionary = content[id]
-	GameUI.dialogue(entry["title"], entry["lines"], true)
+	GameUI.dialogue(entry["title"], entry["lines"], true, true)
 
