@@ -12,11 +12,77 @@
 [ext_resource type="Texture2D" uid="uid://dmco7yndhiy7b" path="res://assets/sprites/player/male_hero-combo_2.png" id="10"]
 [ext_resource type="Texture2D" uid="uid://v0xbr77fumwk" path="res://assets/sprites/player/male_hero-combo_3.png" id="11"]
 [ext_resource type="Texture2D" uid="uid://cupi0i3gb31bm" path="res://assets/sprites/player/male_hero-combo_1_end.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://4j1leg33reim" path="res://assets/sprites/player/male_hero-block.png" id="block_sheet"]
+[ext_resource type="Texture2D" uid="uid://btjnwgfd3ak0t" path="res://assets/sprites/player/male_hero-death.png" id="death_sheet"]
+[ext_resource type="Texture2D" uid="uid://c8f0371qcuxqj" path="res://assets/sprites/player/male_hero-hurt.png" id="hurt_sheet"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/player/male_hero-death.png" id="death_sheet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player/male_hero-hurt.png" id="hurt_sheet"]
+[sub_resource type="AtlasTexture" id="block_0"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 0, 128, 128)
 
-[ext_resource type="Texture2D" path="res://assets/sprites/player/male_hero-block.png" id="block_sheet"]
+[sub_resource type="AtlasTexture" id="block_1"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_2"]
+atlas = ExtResource("block_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_3"]
+atlas = ExtResource("block_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_4"]
+atlas = ExtResource("block_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_5"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_6"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_7"]
+atlas = ExtResource("block_sheet")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_8"]
+atlas = ExtResource("block_sheet")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_9"]
+atlas = ExtResource("block_sheet")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_10"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_11"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_12"]
+atlas = ExtResource("block_sheet")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_13"]
+atlas = ExtResource("block_sheet")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_14"]
+atlas = ExtResource("block_sheet")
+region = Rect2(512, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_15"]
+atlas = ExtResource("block_sheet")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="block_16"]
+atlas = ExtResource("block_sheet")
+region = Rect2(128, 384, 128, 128)
 
 [sub_resource type="AtlasTexture" id="combo_1_0"]
 atlas = ExtResource("9")
@@ -178,6 +244,42 @@ region = Rect2(128, 256, 128, 128)
 atlas = ExtResource("4")
 region = Rect2(256, 256, 128, 128)
 
+[sub_resource type="AtlasTexture" id="death_0"]
+atlas = ExtResource("death_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_1"]
+atlas = ExtResource("death_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_2"]
+atlas = ExtResource("death_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_3"]
+atlas = ExtResource("death_sheet")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_4"]
+atlas = ExtResource("death_sheet")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_5"]
+atlas = ExtResource("death_sheet")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_6"]
+atlas = ExtResource("death_sheet")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_7"]
+atlas = ExtResource("death_sheet")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="death_8"]
+atlas = ExtResource("death_sheet")
+region = Rect2(256, 256, 128, 128)
+
 [sub_resource type="AtlasTexture" id="design_0"]
 atlas = ExtResource("5")
 region = Rect2(0, 0, 128, 128)
@@ -209,6 +311,42 @@ region = Rect2(128, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="fall_loop_2"]
 atlas = ExtResource("8")
 region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_0"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_1"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_2"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_3"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_4"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_5"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_6"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_7"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="hurt_8"]
+atlas = ExtResource("hurt_sheet")
+region = Rect2(256, 256, 128, 128)
 
 [sub_resource type="AtlasTexture" id="idle_0"]
 atlas = ExtResource("1")
@@ -354,161 +492,64 @@ region = Rect2(1024, 0, 128, 128)
 atlas = ExtResource("2")
 region = Rect2(1152, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="hurt_0"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_1"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_2"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_3"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(0, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_4"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(128, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_5"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(256, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_6"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(0, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_7"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(128, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="hurt_8"]
-atlas = ExtResource("hurt_sheet")
-region = Rect2(256, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_0"]
-atlas = ExtResource("death_sheet")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_1"]
-atlas = ExtResource("death_sheet")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_2"]
-atlas = ExtResource("death_sheet")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_3"]
-atlas = ExtResource("death_sheet")
-region = Rect2(0, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_4"]
-atlas = ExtResource("death_sheet")
-region = Rect2(128, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_5"]
-atlas = ExtResource("death_sheet")
-region = Rect2(256, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_6"]
-atlas = ExtResource("death_sheet")
-region = Rect2(0, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_7"]
-atlas = ExtResource("death_sheet")
-region = Rect2(128, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="death_8"]
-atlas = ExtResource("death_sheet")
-region = Rect2(256, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_0"]
-atlas = ExtResource("block_sheet")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_1"]
-atlas = ExtResource("block_sheet")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_2"]
-atlas = ExtResource("block_sheet")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_3"]
-atlas = ExtResource("block_sheet")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_4"]
-atlas = ExtResource("block_sheet")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_5"]
-atlas = ExtResource("block_sheet")
-region = Rect2(0, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_6"]
-atlas = ExtResource("block_sheet")
-region = Rect2(128, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_7"]
-atlas = ExtResource("block_sheet")
-region = Rect2(256, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_8"]
-atlas = ExtResource("block_sheet")
-region = Rect2(384, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_9"]
-atlas = ExtResource("block_sheet")
-region = Rect2(512, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_10"]
-atlas = ExtResource("block_sheet")
-region = Rect2(0, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_11"]
-atlas = ExtResource("block_sheet")
-region = Rect2(128, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_12"]
-atlas = ExtResource("block_sheet")
-region = Rect2(256, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_13"]
-atlas = ExtResource("block_sheet")
-region = Rect2(384, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_14"]
-atlas = ExtResource("block_sheet")
-region = Rect2(512, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_15"]
-atlas = ExtResource("block_sheet")
-region = Rect2(0, 384, 128, 128)
-
-[sub_resource type="AtlasTexture" id="block_16"]
-atlas = ExtResource("block_sheet")
-region = Rect2(128, 384, 128, 128)
-
 [resource]
 animations = [{
-"frames": [{"duration": 1.0, "texture": SubResource("block_0")}, {"duration": 1.0, "texture": SubResource("block_1")}, {"duration": 1.0, "texture": SubResource("block_2")}, {"duration": 1.0, "texture": SubResource("block_3")}, {"duration": 1.0, "texture": SubResource("block_4")}, {"duration": 1.0, "texture": SubResource("block_5")}, {"duration": 1.0, "texture": SubResource("block_6")}, {"duration": 1.0, "texture": SubResource("block_7")}, {"duration": 1.0, "texture": SubResource("block_8")}, {"duration": 1.0, "texture": SubResource("block_9")}, {"duration": 1.0, "texture": SubResource("block_10")}, {"duration": 1.0, "texture": SubResource("block_11")}, {"duration": 1.0, "texture": SubResource("block_12")}, {"duration": 1.0, "texture": SubResource("block_13")}, {"duration": 1.0, "texture": SubResource("block_14")}, {"duration": 1.0, "texture": SubResource("block_15")}, {"duration": 1.0, "texture": SubResource("block_16")}],
-"loop": false,
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("block_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("block_16")
+}],
+"loop": 0,
 "name": &"block",
 "speed": 20.0
-}, {"frames": [{"duration": 1.0, "texture": SubResource("death_0")},
-{"duration": 1.0, "texture": SubResource("death_1")},
-{"duration": 1.0, "texture": SubResource("death_2")},
-{"duration": 1.0, "texture": SubResource("death_3")},
-{"duration": 1.0, "texture": SubResource("death_4")},
-{"duration": 1.0, "texture": SubResource("death_5")},
-{"duration": 1.0, "texture": SubResource("death_6")},
-{"duration": 1.0, "texture": SubResource("death_7")},
-{"duration": 1.0, "texture": SubResource("death_8")}], "loop": false, "name": &"death", "speed": 14.0}, {
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("combo_1_0")
@@ -654,18 +695,37 @@ animations = [{
 "name": &"dash",
 "speed": 41.0
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("hurt_0")},
-{"duration": 1.0, "texture": SubResource("hurt_1")},
-{"duration": 1.0, "texture": SubResource("hurt_2")},
-{"duration": 1.0, "texture": SubResource("hurt_3")},
-{"duration": 1.0, "texture": SubResource("hurt_4")},
-{"duration": 1.0, "texture": SubResource("hurt_5")},
-{"duration": 1.0, "texture": SubResource("hurt_6")},
-{"duration": 1.0, "texture": SubResource("hurt_7")},
-{"duration": 1.0, "texture": SubResource("hurt_8")}],
-"loop": false,
-"name": &"hurt",
-"speed": 22.0
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("death_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("death_8")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -705,6 +765,38 @@ animations = [{
 "loop": 1,
 "name": &"fall_loop",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hurt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hurt_8")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,

@@ -65,9 +65,14 @@ func respawn() -> void:
 	if transitioning or section_index < 0:
 		return
 	health = MAX_HEALTH
-	# Recarga enemigos, peligros, plataformas y secuencia parcial del puzle.
-	# Conserva puertas resueltas, registros, historia y checkpoint seguro.
+	# Recarga el nivel conservando las victorias y los mecanismos de la sesión.
 	change_scene(sections[section_index]["scene"])
+
+func respawn_at(position: Vector2) -> void:
+	if transitioning or section_index < 0:
+		return
+	checkpoints[str(section_index)] = position
+	respawn()
 
 func goto_section(index: int, fresh: bool = false) -> void:
 	if transitioning or index < 0 or index >= sections.size():

@@ -1,68 +1,195 @@
 [gd_resource type="Theme" format=3 uid="uid://cmdjt2s7lvol2"]
 
+[ext_resource type="Texture2D" uid="uid://b88lca07c0gl0" path="res://resources/ui/astral_chrome.png" id="atlas"]
 [ext_resource type="FontFile" uid="uid://utgjpooj3txv" path="res://assets/fonts/silkscreen/Silkscreen-Regular.ttf" id="font"]
-[sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.055,0.055,0.13,0.93)
-border_color = Color(0.24,0.42,0.51,1)
-anti_aliasing = false
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 3
-corner_radius_bottom_right = 3
 
-[sub_resource type="StyleBoxFlat" id="normal"]
-bg_color = Color(0.09,0.10,0.21,0.96)
-border_color = Color(0.30,0.49,0.58,1)
-anti_aliasing = false
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 3
-corner_radius_bottom_right = 3
+[sub_resource type="StyleBoxTexture" id="disabled"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 72, 32, 24)
 
-[sub_resource type="StyleBoxFlat" id="hover"]
-bg_color = Color(0.13,0.22,0.30,1)
-border_color = Color(0.44,0.9,0.86,1)
-anti_aliasing = false
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 3
-corner_radius_bottom_right = 3
+[sub_resource type="StyleBoxTexture" id="focus"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 144, 32, 24)
 
-[sub_resource type="StyleBoxFlat" id="pressed"]
-bg_color = Color(0.23,0.14,0.38,1)
-border_color = Color(0.70,0.53,0.98,1)
-anti_aliasing = false
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 3
-corner_radius_bottom_right = 3
+[sub_resource type="StyleBoxTexture" id="primary_hover"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 120, 32, 24)
 
-[sub_resource type="StyleBoxFlat" id="focus"]
-bg_color = Color(0,0,0,0)
-border_color = Color(1,0.81,0.43,1)
-anti_aliasing = false
-border_width_left = 1
-border_width_right = 1
-border_width_top = 1
-border_width_bottom = 1
-corner_radius_top_left = 3
-corner_radius_bottom_right = 3
+[sub_resource type="StyleBoxTexture" id="pressed"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 48, 32, 24)
+
+[sub_resource type="StyleBoxTexture" id="primary"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 96, 32, 24)
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 24, 32, 24)
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="thumb"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 240, 11, 11)
+
+[sub_resource type="AtlasTexture" id="thumb_hot"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 264, 11, 11)
+
+[sub_resource type="AtlasTexture" id="tick"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 288, 1, 2)
+
+[sub_resource type="StyleBoxTexture" id="fill"]
+content_margin_left = 1.0
+content_margin_top = 3.0
+content_margin_right = 1.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 216, 8, 6)
+
+[sub_resource type="StyleBoxTexture" id="track"]
+content_margin_left = 1.0
+content_margin_top = 3.0
+content_margin_right = 1.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 192, 8, 6)
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+texture = ExtResource("atlas")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 168, 32, 24)
 
 [resource]
 default_font = ExtResource("font")
 default_font_size = 8
-Button/styles/normal = SubResource("normal")
-Button/styles/hover = SubResource("hover")
-Button/styles/pressed = SubResource("pressed")
+AdventureButton/base_type = &"Button"
+AdventureButton/styles/disabled = SubResource("disabled")
+AdventureButton/styles/focus = SubResource("focus")
+AdventureButton/styles/hover = SubResource("primary_hover")
+AdventureButton/styles/hover_pressed = SubResource("pressed")
+AdventureButton/styles/normal = SubResource("primary")
+AdventureButton/styles/pressed = SubResource("pressed")
+Button/styles/disabled = SubResource("disabled")
 Button/styles/focus = SubResource("focus")
-Button/styles/disabled = SubResource("panel")
+Button/styles/hover = SubResource("hover")
+Button/styles/hover_pressed = SubResource("pressed")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+CheckButton/styles/disabled = SubResource("disabled")
+CheckButton/styles/focus = SubResource("focus")
+CheckButton/styles/hover = SubResource("hover")
+CheckButton/styles/hover_pressed = SubResource("pressed")
+CheckButton/styles/normal = SubResource("normal")
+CheckButton/styles/pressed = SubResource("pressed")
+HSlider/icons/grabber = SubResource("thumb")
+HSlider/icons/grabber_highlight = SubResource("thumb_hot")
+HSlider/icons/tick = SubResource("tick")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")
+HSlider/styles/slider = SubResource("track")
+OptionButton/styles/disabled = SubResource("disabled")
+OptionButton/styles/focus = SubResource("focus")
+OptionButton/styles/hover = SubResource("hover")
+OptionButton/styles/hover_pressed = SubResource("pressed")
+OptionButton/styles/normal = SubResource("normal")
+OptionButton/styles/pressed = SubResource("pressed")
 Panel/styles/panel = SubResource("panel")
 PanelContainer/styles/panel = SubResource("panel")
+PopupMenu/styles/hover = SubResource("hover")
+PopupMenu/styles/panel = SubResource("panel")

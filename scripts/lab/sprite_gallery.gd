@@ -19,6 +19,7 @@ func _ready() -> void:
 	$Zoom.item_selected.connect(_set_zoom)
 	$Speed.value_changed.connect(_set_speed)
 	_select_animation(0)
+	selector.grab_focus()
 	preload("res://scripts/ui/display_layout.gd").apply(self)
 	sprite.position *= 3.0
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

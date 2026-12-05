@@ -1,0 +1,294 @@
+KORA · Cuaderno de producción de sprites
+Guía para PixelLab u otra IA de pixel art
+
+Empieza por el Tirador, su pulso y el Duelista. Genera primero UNA imagen base; úsala como referencia adjunta en cada generación posterior. Cada párrafo entre líneas en blanco es un prompt independiente. Los nombres de archivo son propuestas de entrega. Los tamaños del cuerpo y los avisos se basan en Godot; los fotogramas propuestos son decisiones artísticas, no estados nuevos ya implementados.
+
+REPARTO VERIFICADO · D = Duelista, T = Tirador, B = Bruto
+Sección 1, accidente: 1.1 D×1 T×2 | 1.2 D×3 T×2 y SIL | 1.3 D×1 T×2.
+Sección 2, jardines: 2.1 D×2 T×2 y SIL | 2.2 D×1 T×2 | 2.3 D×2 T×1 y ORÚ.
+Sección 3, subsuelo: 3.1 D×1 T×2 y criatura atrapada representada con SIL | 3.2 D×1 T×1 B×1 | 3.3 D×5 T×6.
+Sección 4, núcleo: 4.1 B×3 T×1 | 4.2 D×2 T×2 | 4.3 D×1 T×2 y Saren.
+Las hojas se comparten entre instancias. En 4.3 el reparto actual difiere del informe antiguo. En sección 1 ya se muestran ranged_idle.png y duelist_idle.png (384×48, ocho celdas de 48×48, 8 FPS). Fuera de esa sección el script común aún dibuja el cuerpo por código. Bruto, ORÚ, Saren y SIL también usan dibujo procedural.
+
+ENTREGA
+Una carpeta por personaje. Incluye base.png, una hoja PNG RGBA por acción y, si la IA lo permite, los fotogramas individuales en orden. El explorador mide unos 32 px visibles aunque su celda sea de 128×128. Mira cada resultado a escala 1:1 sobre fondo claro y oscuro. Rechaza las hojas que cambien la longitud del arma, los pies de sitio o la escala entre cuadros. Si PixelLab devuelve una cuadrícula en vez de una tira, conserva la celda original e indica columnas y filas. Las imágenes de daño y derrota necesitan integración posterior: en enemigos comunes el golpe actual es un flash y la derrota retira el nodo.
+
+
+TIRADOR
+Adjunta assets/sprites/enemies/section_1/ranged_idle.png como referencia de identidad.
+BASE · ranged_base.png
+Crea un único sprite maestro para KORA, plataforma 2D de pixel art lateral. Conserva la capucha índigo angulosa y el visor cian del Tirador de referencia. Cuerpo de unos 32 px de alto, emisor recto a la altura del pecho; deja aire delante de la boca. El jugador debe reconocer que apunta incluso a contraluz. Una pose de reposo orientada a la derecha, celda 48×48, ancla (24,44) medida desde arriba a la izquierda. Luz superior izquierda, colores agrupados en tres valores, contorno selectivo oscuro, píxel duro, transparencia real. Entrega solo el personaje, sin sombra proyectada, escenario ni letras.
+
+ranged_idle.png
+Anima el sprite maestro adjunto de Tirador para KORA. El pecho sube un píxel, el visor permanece nivelado y una luz débil recorre el emisor. Entrega 8 cuadros en una tira horizontal de 384×48, celdas 48×48, ancla fija (24,44), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ranged_patrol.png
+Anima el sprite maestro adjunto de Tirador para KORA. Patrulla con pasos cortos y firmes. El cañón oscila como máximo un píxel; alterna claramente los dos apoyos. Entrega 8 cuadros en una tira horizontal de 384×48, celdas 48×48, ancla fija (24,44), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ranged_warning.png
+Anima el sprite maestro adjunto de Tirador para KORA. Clava los pies, alinea el visor y concentra una chispa ámbar en la boca durante el aviso de 0,55 s. Sostén la última pose; entrega el proyectil en una hoja aparte. Entrega 6 cuadros en una tira horizontal de 288×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ranged_attack.png
+Anima el sprite maestro adjunto de Tirador para KORA. Descarga en el primer cuadro, retroceso seco de hombro y regreso parcial. Acción de 0,22 s; la boca queda libre para superponer el pulso del juego. Entrega 4 cuadros en una tira horizontal de 192×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ranged_rest.png
+Anima el sprite maestro adjunto de Tirador para KORA. Abre el disipador y baja el emisor, dejando clara una ventana de recuperación. Entrega 6 cuadros en una tira horizontal de 288×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ranged_hurt.png
+Anima el sprite maestro adjunto de Tirador para KORA. Golpe breve al hombro, un cuadro claro en el visor y recuperación del equilibrio. Entrega 3 cuadros en una tira horizontal de 144×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ranged_defeat.png
+Anima el sprite maestro adjunto de Tirador para KORA. Se apaga el visor, cae el emisor y la figura se repliega hacia el suelo. Entrega 7 cuadros en una tira horizontal de 336×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+DUELISTA
+Adjunta assets/sprites/enemies/section_1/duelist_idle.png.
+BASE · duelist_base.png
+Crea un único sprite maestro para KORA, plataforma 2D de pixel art lateral. Toma del original el casco cobrizo, la bufanda coral y la hoja corta clara inclinada. Torso estrecho de unos 32 px, rodilla delantera flexionada y mano libre atrás. La espada debe destacar también sobre las cavernas. Una pose de reposo orientada a la derecha, celda 48×48, ancla (24,44) medida desde arriba a la izquierda. Luz superior izquierda, colores agrupados en tres valores, contorno selectivo oscuro, píxel duro, transparencia real. Entrega solo el personaje, sin sombra proyectada, escenario ni letras.
+
+duelist_idle.png
+Anima el sprite maestro adjunto de Duelista para KORA. Respiración corta; punta de la espada estable y extremo de la bufanda con un leve retraso. Entrega 8 cuadros en una tira horizontal de 384×48, celdas 48×48, ancla fija (24,44), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_patrol.png
+Anima el sprite maestro adjunto de Duelista para KORA. Paso de esgrima lateral; adelanta el pie derecho y recoge el trasero manteniendo la guardia. Entrega 8 cuadros en una tira horizontal de 384×48, celdas 48×48, ancla fija (24,44), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_warning.png
+Anima el sprite maestro adjunto de Duelista para KORA. Carga el peso atrás, recoge la hoja y deja la punta inmóvil un instante durante el aviso de 0,55 s. Entrega 6 cuadros en una tira horizontal de 288×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_attack.png
+Anima el sprite maestro adjunto de Duelista para KORA. Estocada explosiva a la derecha: extensión desde el primer cuadro y una silueta larga de contacto. Anima el cuerpo en el sitio; Godot aplica el desplazamiento. Entrega 4 cuadros en una tira horizontal de 192×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_chain.png
+Anima el sprite maestro adjunto de Duelista para KORA. Desde el final de la estocada, recoge el codo para anunciar el segundo golpe y resuelve con un corte inverso corto. Haz legible la pausa antes del contacto. Entrega 6 cuadros en una tira horizontal de 288×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_rest.png
+Anima el sprite maestro adjunto de Duelista para KORA. La punta baja, abre la guardia y recupera postura en dos tiempos. Entrega 6 cuadros en una tira horizontal de 288×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_hurt.png
+Anima el sprite maestro adjunto de Duelista para KORA. Hombro hacia atrás, espada desviada y pie todavía apoyado. Entrega 3 cuadros en una tira horizontal de 144×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+duelist_defeat.png
+Anima el sprite maestro adjunto de Duelista para KORA. Cede una rodilla, la hoja toca el suelo y se apaga el visor. Entrega 7 cuadros en una tira horizontal de 336×48, celdas 48×48, ancla fija (24,44), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+BRUTO BLINDADO
+
+BASE · brute_base.png
+Crea un único sprite maestro para KORA, plataforma 2D de pixel art lateral. Centinela pesado del complejo abandonado. Escudo vertical en el antebrazo delantero, hombro alto, placas de pizarra azul y cierres cerámicos. Cuerpo cercano a 34×32 px; el peso viene de la anchura y la postura, no de duplicar su altura. Una pose de reposo orientada a la derecha, celda 64×64, ancla (32,58) medida desde arriba a la izquierda. Luz superior izquierda, colores agrupados en tres valores, contorno selectivo oscuro, píxel duro, transparencia real. Entrega solo el personaje, sin sombra proyectada, escenario ni letras.
+
+brute_guard.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Ancla ambos pies, encaja el antebrazo blindado y deja respirar las juntas traseras. Entrega 6 cuadros en una tira horizontal de 384×64, celdas 64×64, ancla fija (32,58), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_patrol.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Dos pasos pesados y alternos; el escudo permanece orientado al frente. Entrega 8 cuadros en una tira horizontal de 512×64, celdas 64×64, ancla fija (32,58), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_warning.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Durante 0,66 s separa las placas del hombro y echa el peso atrás; termina comprimido para embestir. Entrega 7 cuadros en una tira horizontal de 448×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_attack.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Golpe de escudo horizontal de 0,22 s, contacto desde el inicio, sin desplazar la celda. Entrega 4 cuadros en una tira horizontal de 256×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_block_hit.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Un impacto frontal ligero rebota en la placa con una chispa minúscula; pies firmes. Entrega 3 cuadros en una tira horizontal de 192×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_guard_break.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Un golpe fuerte abre el escudo hacia fuera y deja expuesto el centro del torso. Entrega 5 cuadros en una tira horizontal de 320×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_rest.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Apoya el escudo bajo, recompone los cierres y recupera la postura. Entrega 6 cuadros en una tira horizontal de 384×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_hurt.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Impacto en el flanco, hombros torcidos y paso contenido. Entrega 3 cuadros en una tira horizontal de 192×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+brute_defeat.png
+Anima el sprite maestro adjunto de Bruto blindado para KORA. Dobla las piernas bajo el peso, cae el escudo y se apaga la luz central. Entrega 8 cuadros en una tira horizontal de 512×64, celdas 64×64, ancla fija (32,58), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+ORÚ
+
+BASE · oru_base.png
+Crea un único sprite maestro para KORA, plataforma 2D de pixel art lateral. Construcción Eshar que custodia el santuario. Piedra verde azulada erosionada, bronce antiguo bajo las juntas, hombros en arco de jardín y lente central. Silueta de unos 76×68 px, deliberadamente simétrica; raíces cortas sin confundirlas con extremidades. Una pose de reposo orientada a la derecha, celda 96×96, ancla (48,88) medida desde arriba a la izquierda. Luz superior izquierda, colores agrupados en tres valores, contorno selectivo oscuro, píxel duro, transparencia real. Entrega solo el personaje, sin sombra proyectada, escenario ni letras.
+
+oru_waiting.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Quietud monumental, luz interna lenta; pies fijos. Entrega 6 cuadros en una tira horizontal de 576×96, celdas 96×96, ancla fija (48,88), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_sweep_warn.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Retrae el brazo exterior y describe la dirección del barrido con las placas. Entrega 6 cuadros en una tira horizontal de 576×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_sweep.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Barrido lateral de gran radio. Dibuja el gesto corporal; el arco de peligro se superpone aparte. Entrega 5 cuadros en una tira horizontal de 480×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_wave_warn.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Eleva ambos brazos y comprime el núcleo hacia el suelo. Entrega 6 cuadros en una tira horizontal de 576×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_wave.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Golpea el suelo en el primer cuadro; las dos ondas salen como sprites aparte. Entrega 5 cuadros en una tira horizontal de 480×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_mark_warn.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Fija la mirada en el punto elegido y abre un anillo de la palma; la marca se dibujará en el mundo. Entrega 6 cuadros en una tira horizontal de 576×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_mark.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Cierra la palma para detonar la marca ya fijada y vuelve a una pose legible. Entrega 5 cuadros en una tira horizontal de 480×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_rest.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Separa las placas, expón el núcleo frío y mantén una respiración vulnerable. Entrega 6 cuadros en una tira horizontal de 576×96, celdas 96×96, ancla fija (48,88), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_hurt.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Reacción breve localizada en el núcleo abierto. Entrega 3 cuadros en una tira horizontal de 288×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_phase_2.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Al llegar a media vida dos aros giran en sentidos opuestos y el núcleo alcanza doble pulso; acaba en guardia. Entrega 7 cuadros en una tira horizontal de 672×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+oru_defeated.png
+Anima el sprite maestro adjunto de ORÚ para KORA. Apoya las manos en la piedra y queda inerte como un arco que todavía permite reconocer al guardián. Entrega 9 cuadros en una tira horizontal de 864×96, celdas 96×96, ancla fija (48,88), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+SAREN
+
+BASE · saren_base.png
+Crea un único sprite maestro para KORA, plataforma 2D de pixel art lateral. Ingeniero Eshar cuya conciencia sostiene el sistema de contención. Figura vertical de unos 76×90 px con medio rostro de cerámica, placas índigo suspendidas y hebras de luz que mantienen juntas las costillas. Deja asomar una mano de ingeniero bajo la armadura; transmite agotamiento y deber. Una pose de reposo orientada a la derecha, celda 128×128, ancla (64,112) medida desde arriba a la izquierda. Luz superior izquierda, colores agrupados en tres valores, contorno selectivo oscuro, píxel duro, transparencia real. Entrega solo el personaje, sin sombra proyectada, escenario ni letras.
+
+saren_waiting.png
+Anima el sprite maestro adjunto de Saren para KORA. Quietud monumental, luz interna lenta; pies fijos. Entrega 6 cuadros en una tira horizontal de 768×128, celdas 128×128, ancla fija (64,112), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_sweep_warn.png
+Anima el sprite maestro adjunto de Saren para KORA. Retrae el brazo exterior y describe la dirección del barrido con las placas. Entrega 6 cuadros en una tira horizontal de 768×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_sweep.png
+Anima el sprite maestro adjunto de Saren para KORA. Barrido lateral de gran radio. Dibuja el gesto corporal; el arco de peligro se superpone aparte. Entrega 5 cuadros en una tira horizontal de 640×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_wave_warn.png
+Anima el sprite maestro adjunto de Saren para KORA. Eleva ambos brazos y comprime el núcleo hacia el suelo. Entrega 6 cuadros en una tira horizontal de 768×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_wave.png
+Anima el sprite maestro adjunto de Saren para KORA. Golpea el suelo en el primer cuadro; las dos ondas salen como sprites aparte. Entrega 5 cuadros en una tira horizontal de 640×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_mark_warn.png
+Anima el sprite maestro adjunto de Saren para KORA. Fija la mirada en el punto elegido y abre un anillo de la palma; la marca se dibujará en el mundo. Entrega 6 cuadros en una tira horizontal de 768×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_mark.png
+Anima el sprite maestro adjunto de Saren para KORA. Cierra la palma para detonar la marca ya fijada y vuelve a una pose legible. Entrega 5 cuadros en una tira horizontal de 640×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_rest.png
+Anima el sprite maestro adjunto de Saren para KORA. Separa las placas, expón el núcleo frío y mantén una respiración vulnerable. Entrega 6 cuadros en una tira horizontal de 768×128, celdas 128×128, ancla fija (64,112), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_hurt.png
+Anima el sprite maestro adjunto de Saren para KORA. Reacción breve localizada en el núcleo abierto. Entrega 3 cuadros en una tira horizontal de 384×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_fan_warn.png
+Anima el sprite maestro adjunto de Saren para KORA. Abre tres emisores con ángulos muy próximos y orienta el torso al blanco. Entrega 6 cuadros en una tira horizontal de 768×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_fan.png
+Anima el sprite maestro adjunto de Saren para KORA. Una contracción simultánea de los tres emisores lanza el abanico; los proyectiles van por separado. Entrega 5 cuadros en una tira horizontal de 640×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_fracture.png
+Anima el sprite maestro adjunto de Saren para KORA. Las placas se separan en el mismo orden que las costillas, exponen luz violeta y quedan suspendidas alrededor del cuerpo original. Último cuadro utilizable como base de fase dos. Entrega 9 cuadros en una tira horizontal de 1152×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_shield_break.png
+Anima el sprite maestro adjunto de Saren para KORA. El anillo frontal se parte en dos y los fragmentos caen hacia dentro, dejando el núcleo accesible. Entrega 5 cuadros en una tira horizontal de 640×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+saren_released.png
+Anima el sprite maestro adjunto de Saren para KORA. Baja la mano, las hebras pierden tensión y el último pulso se estabiliza. Termina en reposo sereno para la conversación final. Entrega 10 cuadros en una tira horizontal de 1280×128, celdas 128×128, ancla fija (64,112), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+SIL
+
+BASE · sil_base.png
+Crea un único sprite maestro para KORA, plataforma 2D de pixel art lateral. Pequeño organismo nativo translúcido de unos 20 px, redondeado, núcleo menta visible y una prolongación asimétrica que revela hacia dónde mira. Curioso y vivo; anatomía alienígena sin patas o cara de mascota terrestre. Una pose de reposo orientada a la derecha, celda 32×32, ancla (16,28) medida desde arriba a la izquierda. Luz superior izquierda, colores agrupados en tres valores, contorno selectivo oscuro, píxel duro, transparencia real. Entrega solo el personaje, sin sombra proyectada, escenario ni letras.
+
+sil_idle.png
+Anima el sprite maestro adjunto de SIL para KORA. Flota en un arco vertical de dos píxeles, con membrana blanda y pulso tenue. Entrega 8 cuadros en una tira horizontal de 256×32, celdas 32×32, ancla fija (16,28), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+sil_guide.png
+Anima el sprite maestro adjunto de SIL para KORA. Se inclina hacia el camino y la prolongación sigue al cuerpo con retraso. Entrega 8 cuadros en una tira horizontal de 256×32, celdas 32×32, ancla fija (16,28), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+sil_signal.png
+Anima el sprite maestro adjunto de SIL para KORA. Emite tres pulsos del núcleo y mira atrás esperando al explorador. Entrega 9 cuadros en una tira horizontal de 288×32, celdas 32×32, ancla fija (16,28), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+sil_weak.png
+Anima el sprite maestro adjunto de SIL para KORA. Recogido cerca del suelo, luz tenue e irregular, todavía reconocible contra roca oscura. Entrega 8 cuadros en una tira horizontal de 256×32, celdas 32×32, ancla fija (16,28), perfil derecho. Bucle continuo; el último cuadro enlaza con el primero sin duplicarlo. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+sil_free.png
+Anima el sprite maestro adjunto de SIL para KORA. Se despliega lentamente, recupera el brillo y termina mirando hacia la salida. Entrega 7 cuadros en una tira horizontal de 224×32, celdas 32×32, ancla fija (16,28), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+sil_farewell.png
+Anima el sprite maestro adjunto de SIL para KORA. Se inclina hacia el explorador, gira y termina mirando hacia el jardín. Entrega 9 cuadros en una tira horizontal de 288×32, celdas 32×32, ancla fija (16,28), perfil derecho. Una sola ejecución. Conserva el diseño, la paleta y la escala. Cámara fija, píxeles enteros y fondo transparente.
+
+EFECTOS DE COMBATE · hojas independientes con canal alfa
+Las medidas mayores son para el lienzo transparente. El centro visible del pulso normal del juego tiene radio 7 px. Las advertencias deben poder prolongarse desde Godot y distinguirse por forma, incluso en escala de grises.
+
+pulso_base.png
+Dibuja un solo proyectil enemigo de KORA en vista lateral. Esfera coral de 14 px de diámetro, núcleo blanco de 6 px, corona irregular de dos tonos. Centro en (12,12). Pixel art de KORA, PNG individual, 24×24 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+pulso_vuelo.png
+Usa el pulso base adjunto. La corona rota alrededor de un centro quieto; conserva el diámetro en los seis cuadros y cierra el bucle. Pixel art de KORA, hoja horizontal de 6 cuadros, 24×24 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+pulso_estela.png
+Estela que sale de un punto a la derecha y se afina hacia la izquierda en tres grupos de píxeles coral. Ciclo corto que pueda rotarse con cualquier trayectoria. Pixel art de KORA, hoja horizontal de 6 cuadros, 32×16 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+pulso_impacto.png
+Un destello coral nace en el centro, se abre en cuatro fragmentos y desaparece por completo. Una sola ejecución sobre pared o personaje. Pixel art de KORA, hoja horizontal de 6 cuadros, 32×32 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+disparo_boca.png
+Fogonazo de un emisor cristalino que apunta a la derecha: primer cuadro blanco, dos puntas coral, último transparente; origen central. Pixel art de KORA, hoja horizontal de 4 cuadros, 16×16 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+mira_tirador.png
+Tramo repetible horizontal de una guía de puntería ámbar, un píxel central y pausa rítmica transparente. Debe poder rotarse hacia la posición fijada por el tirador. Pixel art de KORA, PNG individual, 8×3 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+onda_suelo.png
+Cresta de resonancia triangular de 20 px de ancho y 22 de alto; avanza hacia la derecha pegada a la base. Núcleo coral caliente y pie de piedra en sombra. Bucle; debe poder reflejarse. Pixel art de KORA, hoja horizontal de 6 cuadros, 32×32 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+arco_aviso.png
+Semicírculo superior fino de radio 150 px, centrado en la base; pequeñas muescas ámbar orientadas hacia fuera. Interior transparente para que se vea el terreno. Pixel art de KORA, PNG individual, 304×160 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+barrido_impacto.png
+Usa como referencia el arco de aviso. Una cresta coral recorre su mismo borde semicircular y se extingue. Mantén el interior despejado. Pixel art de KORA, hoja horizontal de 5 cuadros, 304×160 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+marca_suelo.png
+Zona de descarga rectangular. Cuatro esquinas fijas sobre la misma huella y trazos ámbar que convergen hacia el eje. Interior casi transparente, animación de aviso sostenida. Pixel art de KORA, hoja horizontal de 6 cuadros, 224×100 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+descarga_marca.png
+Sobre la referencia de la marca anterior, tres venas coral convergen de golpe y se extinguen desde el centro hacia los costados. Un disparo, idéntica huella. Pixel art de KORA, hoja horizontal de 5 cuadros, 224×100 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+abanico_aviso.png
+Guía direccional del transmisor de Saren, repetible, punta ámbar con dos píxeles de pausa. Se usarán tres copias divergentes desde una sola mano. Pixel art de KORA, PNG individual, 16×3 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+fractura_losa.png
+Overlay transparente repetible para una losa del núcleo. Una grieta angulosa entra por el borde inferior y se ramifica bajo la cara caminable; termina en estado sostenido. Usa el color de las vetas de zona_4. Pixel art de KORA, hoja horizontal de 6 cuadros, 32×16 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+liberacion.png
+Tres anillos incompletos de energía apagándose hacia dentro hasta quedar una mota menta. Un solo evento, final transparente. Pixel art de KORA, hoja horizontal de 8 cuadros, 64×64 px por celda, píxeles enteros sin halo borroso, fondo transparente, sin texto.
+
+VARIANTES POR SECCIÓN · opcionales después de aprobar las bases
+Genera estas variantes usando la hoja completa original como imagen de entrada. Se pueden aplicar a todas las acciones del mismo enemigo.
+
+Sección 1 · Accidente. Adjunta la hoja del Tirador o Duelista ya aprobada. Añade polvo índigo en botas y faldones y una pequeña abrasión de metal en el hombro. Conserva el visor cian del Tirador o el casco cobrizo del Duelista; exporta sobre la misma cuadrícula, idénticas poses y transparencia.
+
+Sección 2 · Jardines. Adjunta una hoja aprobada de Tirador o Duelista. Reinterpreta dos placas como piedra verde petróleo con un brote mineral pequeño en la cara sombreada. Mantén libre el cañón o filo, el contorno original y cada fotograma en su sitio. El aviso de ataque mantiene su acento ámbar.
+
+Sección 3 · Cavernas y complejo. Adjunta la hoja de Tirador, Duelista o Bruto. Añade juntas cerámicas gris azul, polvo claro en los pies y una única marca de mantenimiento gastada. Una faceta fría capta la luz de las geodas en movimiento. Respeta exactamente cada silueta, pivote y celda original.
+
+Sección 4 · Corrupción del núcleo. Adjunta la hoja aprobada. Haz que una veta violeta recorra una sola placa y se ilumine al atacar; en el Tirador termina antes de la boca, en el Duelista antes de la empuñadura, en el Bruto antes del borde de la guardia. Todas las poses coinciden con la hoja fuente. El ámbar sigue reservado al aviso y el coral al impacto.
+
+Saren · Segunda fase. Usa el último cuadro de fracture como referencia de material y la hoja de la acción original como guía exacta de movimiento. Sustituye las placas intactas por sus fragmentos suspendidos y estrecha la luz del núcleo. Conserva los puntos de contacto, posición de manos y duración. Aplicar a guardia, avisos, cuatro ataques, vulnerabilidad y daño.
+
+OTRAS TEXTURAS Y CIERRE
+Ayen es una científica Eshar que aparece en grabaciones. Su holograma es acabado narrativo opcional; la grabadora ya tiene arte.
+
+ayen_base.png
+Crea un eco grabado de una científica Eshar en una celda transparente de 64×64, busto de tres cuartos. Manos de investigadora cerca de un instrumento, expresión concentrada, rostro construido con tres valores de luz fría. La proyección se interrumpe en dos franjas finas. Pixel art compatible con las consolas de KORA.
+
+ayen_eco.png
+Anima la base adjunta en ocho cuadros de 64×64. El rostro se mantiene legible, los dedos completan un gesto breve de explicación y una sola banda de interferencia baja por la proyección. Bucle de reposo sutil, sin texto y con transparencia.
+
+Salidas del primer tramo. En 1.1–1.3 el nodo de salida admite un arco; ya existe assets/sprites/tilesets/zona_1/portal.png. Probar primero esa pieza. Si se quiere mostrar el estado en la textura, usar este prompt:
+«A partir del portal de KORA adjunto, crea dos estados con la misma silueta, dimensiones y base de apoyo. Cerrado: incrustaciones violetas apagadas. Abierto: dos marcas menta convergen hacia la abertura. Interior transparente, sin dibujar letras, flecha ni personaje.»
+
+EPÍLOGO · Cuatro viñetas y una placa de créditos opcional. Usar de referencia las cuatro ilustraciones actuales del prólogo y el sprite del explorador. El texto se compone por separado en Godot. Lienzo recomendado 640×360; dejar el tercio inferior tranquilo. Generar una imagen por prompt.
+
+01 · El último pulso. Ilustra el mismo valle de cristal después de estabilizar el núcleo. En primer término una sola hoja nueva junto a una grieta antigua; al fondo las vetas tienen por fin luz constante. Amanecer índigo y turquesa apagado. Pixel art panorámico, sin rótulos. La recuperación acaba de empezar.
+
+02 · Una pequeña despedida. Usa de referencia a SIL y al explorador. SIL, pequeño y translúcido, gira una última vez junto a su bota antes de volver hacia el bosque. Encuadre lateral bajo, sendero abierto y luz menta más fuerte que en las cavernas. Pixel art panorámico íntimo, sin texto.
+
+03 · Regreso a las estrellas. Usa la misma nave del accidente, conservando cabina, proporciones y marcas de casco. Ahora lleva una reparación asimétrica y el propulsor auxiliar encendido. Vista tres cuartos trasera durante el ascenso, el arco del planeta queda abajo y lejos. Pixel art cinematográfico de KORA, sin tipografía.
+
+04 · La última señal. Interior de cabina, el planeta recuperado se aleja tras el cristal; en el instrumento aparecen tres impulsos, corto, largo, corto, procedentes de fuera del sistema. Mucho silencio visual. Pixel art azul noche, reflejo cian puntual, sin letras.
+
+05 · Créditos (opcional). Panorama sereno del planeta desde la órbita, pequeño en un lateral, centro oscuro y despejado para que el juego coloque sus créditos. Misma paleta y resolución que las viñetas anteriores.
+
+Ya existen las cuatro ilustraciones del prólogo, la nave averiada animada, el checkpoint con su activación, pinchos, los conjuntos de escenario de las cuatro secciones, el jugador y sus animaciones de combate. El HUD, las barras de vida, los avisos geométricos y los indicadores de interacción también tienen presentación funcional. Conserva estos recursos como referencia de escala y contraste.

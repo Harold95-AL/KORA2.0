@@ -33,11 +33,10 @@ sprite_frames = ExtResource("3")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Dock" type="ColorRect" parent="."]
+[node name="Dock" type="Panel" parent="."]
 offset_top = 255
 offset_right = 640
 offset_bottom = 360
-color = Color(0.04,0.052,0.11,0.97)
 mouse_filter = 2
 
 [node name="Rim" type="ColorRect" parent="Dock"]
@@ -77,6 +76,7 @@ offset_left = 32
 offset_top = 265
 offset_right = 302
 offset_bottom = 299
+theme_type_variation = &"AdventureButton"
 text = "Comenzar aventura"
 theme_override_font_sizes/font_size = 16
 
@@ -119,10 +119,6 @@ offset_right = 608
 offset_bottom = 333
 text = "Salir"
 theme_override_font_sizes/font_size = 8
-
-[node name="Selection" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-4,0,0,-4,4,0,0,4)
-color = Color(1,0.83,0.49,1)
 
 [node name="FocusSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4")

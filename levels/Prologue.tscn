@@ -1,14 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://scripts/ui/cinematic.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/01.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/02.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/03.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/cinematics/prologue/04.png" id="5"]
-
-[sub_resource type="StyleBoxFlat" id="Caption"]
-bg_color = Color(0.025, 0.036, 0.09, 0.96)
-border_width_top = 1
-border_color = Color(0.29, 0.47, 0.59, 1)
 
 [node name="Prologue" type="Control"]
 script = ExtResource("1")
@@ -28,7 +23,6 @@ offset_top = 234.0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Caption")
 
 [node name="Heading" type="Label" parent="."]
 offset_left = 36.0

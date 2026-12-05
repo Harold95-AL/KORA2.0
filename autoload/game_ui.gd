@@ -12,6 +12,7 @@ var heading: Label
 var energy_status: Label
 var objective: Label
 var tasks: Label
+var combat_status: Label
 var prompt: Label
 var controls: Label
 var notice: Label
@@ -38,6 +39,7 @@ var result_open := false
 var last_zone := -1
 
 func _ready() -> void:
+	get_tree().node_added.connect(_decorate_button)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 50
 	hud = Control.new()
@@ -56,6 +58,11 @@ func _ready() -> void:
 	dash_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	objective = _label(mission, Rect2(6, 14, 274, 11), 9)
 	tasks = _label(mission, Rect2(6, 26, 274, 11), 7, Color("b1bed3"))
+	var combat_panel := TransmissionPanel.new()
+	hud.add_child(combat_panel)
+	combat_panel.position = Vector2(414, 6)
+	combat_panel.size = Vector2(132, 18)
+	combat_status = _label(combat_panel, Rect2(7, 3, 118, 12), 8, Color("ffcf95"))
 	var bottom := _panel(hud, Rect2(0, 342, 640, 18), Color("0c1525"))
 	controls = _label(bottom, Rect2(10, 1, 625, 16), 8)
 	bottom.hide()
@@ -95,15 +102,29 @@ func _ready() -> void:
 	dialogue_hint = _label(dialogue_panel, Rect2(8, 62, 390, 12), 8, Color("acb9d0"))
 	dialogue_panel.hide()
 	overlay = Control.new()
-	overlay.size = Vector2(640, 360)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(overlay)
-	_panel(overlay, Rect2(106, 36, 428, 288), Color("0b1424"))
+	var backdrop := ColorRect.new()
+	backdrop.color = Color("060817ca")
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var frame := Panel.new()
+	overlay.add_child(frame)
+	frame.anchor_left = 0.08
+	frame.anchor_right = 0.92
+	frame.anchor_top = 0.07
+	frame.anchor_bottom = 0.93
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
-	scroll.position = Vector2(120, 48)
-	scroll.size = Vector2(400, 264)
-	overlay.add_child(scroll)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	frame.add_child(scroll)
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_left = 15
+	scroll.offset_right = -15
+	scroll.offset_top = 12
+	scroll.offset_bottom = -12
 	overlay_list = VBoxContainer.new()
 	overlay_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	overlay_list.add_theme_constant_override("separation", 8)
@@ -115,6 +136,16 @@ func _ready() -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
 	preload("res://scripts/ui/display_layout.gd").apply(self)
+
+func _decorate_button(node: Node) -> void:
+	if node is Button:
+		_attach_spark.call_deferred(node)
+
+func _attach_spark(button: Button) -> void:
+	if is_instance_valid(button) and button.is_inside_tree() and not button.has_node("SelectionSpark"):
+		var spark := preload("res://scripts/ui/button_spark.gd").new()
+		spark.name = "SelectionSpark"
+		button.add_child(spark)
 
 func _panel(parent: Node, rect: Rect2, _color: Color) -> Panel:
 	var panel := Panel.new()
@@ -174,6 +205,14 @@ func _process(delta: float) -> void:
 		mission.completed = count - remaining.size()
 		mission.queue_redraw()
 	tasks.text = "› " + remaining[0] if not remaining.is_empty() else "Objetivo cumplido · Busca la salida →"
+	var level := get_tree().current_scene
+	combat_status.get_parent().visible = is_instance_valid(level) and level.has_method("remaining_patrols")
+	if combat_status.get_parent().visible:
+		var patrols: int = level.remaining_patrols()
+		combat_status.text = "SELLO · %d/%d" % [level.patrol_total - patrols, level.patrol_total] if patrols > 0 else "SELLO LIBERADO"
+		combat_status.modulate = Color.WHITE if patrols > 0 else Color("8ce5dc")
+		if remaining.is_empty() and patrols > 0:
+			tasks.text = "› Derrota a los enemigos para abrir la salida"
 	nearest = null
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	var distance := INF
@@ -312,6 +351,7 @@ func focus_first() -> void:
 func show_options() -> void:
 	_begin_overlay("OPCIONES")
 	var guide := Label.new()
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	guide.text = "A/D  Mover     Espacio  Saltar     K  Dash    L  Bloquear\nJ  Ataque     I  Fuerte     F  Usar     Tab  Archivo"
 	guide.text += "\nMando: cruceta para navegar · A aceptar · B volver · Y usar"
 	overlay_list.add_child(guide)
@@ -354,6 +394,7 @@ func show_pause() -> void:
 func show_selector() -> void:
 	_begin_overlay("SECCIONES / PRUEBAS")
 	var hint := Label.new()
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.text = "Entrada limpia a la sección elegida. Se reinician sus mecanismos y checkpoint."
 	hint.add_theme_font_size_override("font_size", 9)
 	overlay_list.add_child(hint)

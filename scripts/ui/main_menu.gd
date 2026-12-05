@@ -35,6 +35,3 @@ func _select(button: Button) -> void:
 func _process(delta: float) -> void:
 	elapsed += delta
 	$Landscape.position.x = 320 + roundf(sin(elapsed * 0.13) * 7)
-	if selected:
-		$Selection.position = (selected.position + Vector2(-9, selected.size.y / 2)).round()
-		$Selection.modulate.a = 0.8 + 0.2 * cos(elapsed * 4)

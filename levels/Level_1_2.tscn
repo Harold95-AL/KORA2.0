@@ -31,7 +31,7 @@ size = Vector2(200, 48)
 size = Vector2(508, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(560, 48)
+size = Vector2(532, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
 size = Vector2(280, 48)
@@ -43,7 +43,7 @@ size = Vector2(128, 48)
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape6"]
-size = Vector2(328, 48)
+size = Vector2(302, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape7"]
 size = Vector2(120, 48)
@@ -58,7 +58,7 @@ size = Vector2(320, 48)
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape11"]
-size = Vector2(248, 48)
+size = Vector2(234, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape12"]
 size = Vector2(640, 48)
@@ -168,17 +168,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(280.0, 24.0)
+position = Vector2(266, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 560, 0, 560, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 532, 0, 532, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 560, 0)
+points = PackedVector2Array(0, 0, 532, 0)
 width = 2.0
 default_color = Color(0.29411764705882354, 0.5333333333333333, 0.6274509803921569, 1)
 
@@ -256,17 +256,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block6"]
-position = Vector2(164.0, 24.0)
+position = Vector2(151, 24.0)
 shape = SubResource("Shape6")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block6"]
 visible = false
-polygon = PackedVector2Array(0, 0, 328, 0, 328, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 302, 0, 302, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block6"]
 visible = false
-points = PackedVector2Array(0, 0, 328, 0)
+points = PackedVector2Array(0, 0, 302, 0)
 width = 2.0
 default_color = Color(0.29411764705882354, 0.5333333333333333, 0.6274509803921569, 1)
 
@@ -366,17 +366,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block11"]
-position = Vector2(124.0, 24.0)
+position = Vector2(117, 24.0)
 shape = SubResource("Shape11")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block11"]
 visible = false
-polygon = PackedVector2Array(0, 0, 248, 0, 248, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 234, 0, 234, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block11"]
 visible = false
-points = PackedVector2Array(0, 0, 248, 0)
+points = PackedVector2Array(0, 0, 234, 0)
 width = 2.0
 default_color = Color(0.29411764705882354, 0.5333333333333333, 0.6274509803921569, 1)
 

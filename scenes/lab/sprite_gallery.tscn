@@ -61,14 +61,12 @@ offset_left = 412.0
 offset_top = 88.0
 offset_right = 612.0
 offset_bottom = 118.0
-focus_mode = 0
 
 [node name="Replay" type="Button" parent="."]
 offset_left = 412.0
 offset_top = 128.0
 offset_right = 612.0
 offset_bottom = 158.0
-focus_mode = 0
 text = "Reproducir de nuevo"
 
 [node name="Zoom" type="OptionButton" parent="."]
@@ -76,7 +74,6 @@ offset_left = 412.0
 offset_top = 170.0
 offset_right = 612.0
 offset_bottom = 200.0
-focus_mode = 0
 selected = 1
 item_count = 3
 popup/item_0/text = "Escala 1×"
@@ -114,5 +111,4 @@ offset_left = 440.0
 offset_top = 306.0
 offset_right = 612.0
 offset_bottom = 342.0
-focus_mode = 0
 text = "Volver / F1 o Esc"

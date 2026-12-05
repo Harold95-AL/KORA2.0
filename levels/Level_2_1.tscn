@@ -38,10 +38,10 @@ size = Vector2(200, 48)
 size = Vector2(472, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(120, 48)
+size = Vector2(106, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(268, 48)
+size = Vector2(252, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
 size = Vector2(360, 48)
@@ -56,10 +56,10 @@ size = Vector2(660, 48)
 size = Vector2(400, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
-size = Vector2(328, 48)
+size = Vector2(314, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape9"]
-size = Vector2(164, 48)
+size = Vector2(142, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape10"]
 size = Vector2(840, 48)
@@ -191,17 +191,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(60.0, 24.0)
+position = Vector2(53, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 120, 0, 120, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 106, 0, 106, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 120, 0)
+points = PackedVector2Array(0, 0, 106, 0)
 width = 2.0
 default_color = Color(0.403921568627451, 0.7215686274509804, 0.6196078431372549, 1)
 
@@ -212,17 +212,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(134.0, 24.0)
+position = Vector2(126, 24.0)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
 visible = false
-polygon = PackedVector2Array(0, 0, 268, 0, 268, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 252, 0, 252, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block3"]
 visible = false
-points = PackedVector2Array(0, 0, 268, 0)
+points = PackedVector2Array(0, 0, 252, 0)
 width = 2.0
 default_color = Color(0.403921568627451, 0.7215686274509804, 0.6196078431372549, 1)
 
@@ -317,17 +317,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block8"]
-position = Vector2(164.0, 24.0)
+position = Vector2(157, 24.0)
 shape = SubResource("Shape8")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block8"]
 visible = false
-polygon = PackedVector2Array(0, 0, 328, 0, 328, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 314, 0, 314, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block8"]
 visible = false
-points = PackedVector2Array(0, 0, 328, 0)
+points = PackedVector2Array(0, 0, 314, 0)
 width = 2.0
 default_color = Color(0.403921568627451, 0.7215686274509804, 0.6196078431372549, 1)
 
@@ -338,17 +338,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block9"]
-position = Vector2(82.0, 24.0)
+position = Vector2(71, 24.0)
 shape = SubResource("Shape9")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block9"]
 visible = false
-polygon = PackedVector2Array(0, 0, 164, 0, 164, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 142, 0, 142, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block9"]
 visible = false
-points = PackedVector2Array(0, 0, 164, 0)
+points = PackedVector2Array(0, 0, 142, 0)
 width = 2.0
 default_color = Color(0.403921568627451, 0.7215686274509804, 0.6196078431372549, 1)
 
@@ -1067,7 +1067,7 @@ flip_h = false
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block2"]
 centered = false
 texture = ExtResource("Canto")
-position = Vector2(115,0)
+position = Vector2(101,0)
 flip_h = true
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block3"]
@@ -1079,7 +1079,7 @@ flip_h = false
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block3"]
 centered = false
 texture = ExtResource("Canto")
-position = Vector2(263,0)
+position = Vector2(247,0)
 flip_h = true
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block4"]
@@ -1139,7 +1139,7 @@ flip_h = false
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block8"]
 centered = false
 texture = ExtResource("Canto")
-position = Vector2(323,0)
+position = Vector2(309,0)
 flip_h = true
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block9"]
@@ -1151,7 +1151,7 @@ flip_h = false
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block9"]
 centered = false
 texture = ExtResource("Canto")
-position = Vector2(159,0)
+position = Vector2(137,0)
 flip_h = true
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block10"]

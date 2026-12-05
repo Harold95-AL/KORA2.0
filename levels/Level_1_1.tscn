@@ -6,22 +6,23 @@
 [ext_resource type="PackedScene" path="res://scenes/entities/Checkpoint.tscn" id="Checkpoint"]
 [ext_resource type="PackedScene" path="res://scenes/entities/Decoration.tscn" id="Decoration"]
 [ext_resource type="Texture2D" uid="uid://sqglvm10kcnd" path="res://assets/sprites/tilesets/zona_1/gema.png" id="Gema"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_1/pinchos.png" id="Pinchos"]
 [ext_resource type="PackedScene" path="res://scenes/entities/Hazard.tscn" id="Hazard"]
 [ext_resource type="PackedScene" path="res://scenes/entities/InteractiveTerminal.tscn" id="InteractiveTerminal"]
 [ext_resource type="Script" uid="uid://cydt7lmmw7bmp" path="res://scripts/world/section.gd" id="Level"]
 [ext_resource type="PackedScene" path="res://scenes/entities/LevelExit.tscn" id="LevelExit"]
+[ext_resource type="Texture2D" uid="uid://c6tkwrqj2cixg" path="res://assets/sprites/props/nave_estrellada_idle.png" id="NaveIdle"]
 [ext_resource type="PackedScene" uid="uid://caxmyc2hwivnp" path="res://levels/PaisajeCristalino.tscn" id="Paisaje"]
+[ext_resource type="Texture2D" uid="uid://cqnwvwfprr0td" path="res://assets/sprites/tilesets/zona_1/pinchos.png" id="Pinchos"]
 [ext_resource type="Script" uid="uid://8mkqx3yhv60s" path="res://scripts/world/tiled_platform_visual.gd" id="PlatformVisual"]
 [ext_resource type="PackedScene" uid="uid://pawl4dgsefs3" path="res://scenes/player/player.tscn" id="Player"]
 [ext_resource type="Texture2D" uid="uid://c1oaaamc5h3rc" path="res://assets/sprites/tilesets/zona_1/portal.png" id="Portal"]
 [ext_resource type="StyleBox" path="res://resources/ui/world_text_plate.tres" id="WorldPlate"]
 
 [sub_resource type="RectangleShape2D" id="Shape0"]
-size = Vector2(296, 704)
+size = Vector2(280, 704)
 
 [sub_resource type="RectangleShape2D" id="Shape1"]
-size = Vector2(272, 704)
+size = Vector2(254, 704)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
 size = Vector2(440, 744)
@@ -39,10 +40,10 @@ size = Vector2(300, 744)
 size = Vector2(360, 784)
 
 [sub_resource type="RectangleShape2D" id="Shape7"]
-size = Vector2(520, 744)
+size = Vector2(492, 744)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
-size = Vector2(216, 704)
+size = Vector2(200, 704)
 
 [sub_resource type="RectangleShape2D" id="Shape9"]
 size = Vector2(224, 704)
@@ -53,17 +54,225 @@ size = Vector2(120, 704)
 [sub_resource type="RectangleShape2D" id="Shape11"]
 size = Vector2(288, 704)
 
+[sub_resource type="RectangleShape2D" id="Escalon"]
+size = Vector2(64, 12)
+
+[sub_resource type="RectangleShape2D" id="Mirador"]
+size = Vector2(84, 12)
+
 [sub_resource type="RectangleShape2D" id="Shape12"]
 size = Vector2(24, 820)
 
 [sub_resource type="RectangleShape2D" id="Shape13"]
 size = Vector2(24, 820)
 
-[sub_resource type="RectangleShape2D" id="Escalon"]
-size = Vector2(64, 12)
+[sub_resource type="AtlasTexture" id="Nave_0"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
 
-[sub_resource type="RectangleShape2D" id="Mirador"]
-size = Vector2(84, 12)
+[sub_resource type="AtlasTexture" id="Nave_1"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_2"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_3"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(768, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_4"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(1024, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_5"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_6"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_7"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(512, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_8"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(768, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_9"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(1024, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_10"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_11"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_12"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(512, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_13"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(768, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_14"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(1024, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_15"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_16"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_17"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(512, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_18"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(768, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_19"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(1024, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_20"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(0, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_21"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(256, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_22"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(512, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_23"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(768, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Nave_24"]
+atlas = ExtResource("NaveIdle")
+region = Rect2(1024, 1024, 256, 256)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="NaveFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Nave_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("Nave_24")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
 
 [node name="Level_1_1" type="Node2D" unique_id=801997701]
 script = ExtResource("Level")
@@ -94,17 +303,17 @@ script = ExtResource("PlatformVisual")
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block0" unique_id=609255666]
-position = Vector2(148, 352)
+position = Vector2(140, 352)
 shape = SubResource("Shape0")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block0" unique_id=2127762600]
 visible = false
 color = Color(0.13, 0.22, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 296, 0, 296, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 280, 0, 280, 48, 0, 48)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block0" unique_id=1962016112]
 visible = false
-points = PackedVector2Array(0, 8, 8, 0, 288, 0, 296, 8)
+points = PackedVector2Array(0, 8, 8, 0, 272, 0, 280, 8)
 width = 2.0
 default_color = Color(0.29411766, 0.53333336, 0.627451, 1)
 
@@ -116,17 +325,17 @@ script = ExtResource("PlatformVisual")
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block1" unique_id=1200305957]
-position = Vector2(136, 352)
+position = Vector2(127, 352)
 shape = SubResource("Shape1")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block1" unique_id=1673206706]
 visible = false
 color = Color(0.13, 0.22, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 272, 0, 272, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 254, 0, 254, 48, 0, 48)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block1" unique_id=1335422292]
 visible = false
-points = PackedVector2Array(0, 8, 8, 0, 264, 0, 272, 8)
+points = PackedVector2Array(0, 8, 8, 0, 246, 0, 254, 8)
 width = 2.0
 default_color = Color(0.29411766, 0.53333336, 0.627451, 1)
 
@@ -248,17 +457,17 @@ script = ExtResource("PlatformVisual")
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block7" unique_id=312264874]
-position = Vector2(260, 372)
+position = Vector2(246, 372)
 shape = SubResource("Shape7")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block7" unique_id=806498277]
 visible = false
 color = Color(0.13, 0.22, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 520, 0, 520, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 492, 0, 492, 48, 0, 48)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block7" unique_id=1800072524]
 visible = false
-points = PackedVector2Array(0, 8, 8, 0, 512, 0, 520, 8)
+points = PackedVector2Array(0, 8, 8, 0, 484, 0, 492, 8)
 width = 2.0
 default_color = Color(0.29411766, 0.53333336, 0.627451, 1)
 
@@ -270,17 +479,17 @@ script = ExtResource("PlatformVisual")
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block8" unique_id=555618616]
-position = Vector2(108, 352)
+position = Vector2(100, 352)
 shape = SubResource("Shape8")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block8" unique_id=1142294474]
 visible = false
 color = Color(0.13, 0.22, 0.29, 1)
-polygon = PackedVector2Array(0, 0, 216, 0, 216, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 48, 0, 48)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block8" unique_id=1123370111]
 visible = false
-points = PackedVector2Array(0, 8, 8, 0, 208, 0, 216, 8)
+points = PackedVector2Array(0, 8, 8, 0, 192, 0, 200, 8)
 width = 2.0
 default_color = Color(0.29411766, 0.53333336, 0.627451, 1)
 
@@ -350,27 +559,29 @@ points = PackedVector2Array(0, 8, 8, 0, 280, 0, 288, 8)
 width = 2.0
 default_color = Color(0.29411766, 0.53333336, 0.627451, 1)
 
-[node name="Escalon" type="StaticBody2D" parent="Geometry"]
+[node name="Escalon" type="StaticBody2D" parent="Geometry" unique_id=1654426529]
+texture_filter = 1
 position = Vector2(796, 224)
 script = ExtResource("PlatformVisual")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Escalon"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Escalon" unique_id=145043623]
 position = Vector2(32, 6)
 shape = SubResource("Escalon")
 
-[node name="Blockout" type="Polygon2D" parent="Geometry/Escalon"]
+[node name="Blockout" type="Polygon2D" parent="Geometry/Escalon" unique_id=225069213]
 visible = false
 polygon = PackedVector2Array(0, 0, 64, 0, 64, 12, 0, 12)
 
-[node name="Mirador" type="StaticBody2D" parent="Geometry"]
+[node name="Mirador" type="StaticBody2D" parent="Geometry" unique_id=901060490]
+texture_filter = 1
 position = Vector2(1048, 168)
 script = ExtResource("PlatformVisual")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Mirador"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Mirador" unique_id=90577486]
 position = Vector2(42, 6)
 shape = SubResource("Mirador")
 
-[node name="Blockout" type="Polygon2D" parent="Geometry/Mirador"]
+[node name="Blockout" type="Polygon2D" parent="Geometry/Mirador" unique_id=494999369]
 visible = false
 polygon = PackedVector2Array(0, 0, 84, 0, 84, 12, 0, 12)
 
@@ -412,11 +623,16 @@ default_color = Color(0.29411766, 0.53333336, 0.627451, 1)
 
 [node name="WorldArt" type="Node2D" parent="." unique_id=1480017930]
 
-[node name="Prop0" parent="WorldArt" unique_id=1734104470 instance=ExtResource("Decoration")]
-position = Vector2(517, 320)
-kind = "ship"
-tint = Color(0.29411766, 0.53333336, 0.627451, 1)
-size = Vector2(230, 90)
+[node name="Prop0" type="AnimatedSprite2D" parent="WorldArt" unique_id=1734104470]
+z_index = -1
+texture_filter = 1
+position = Vector2(519.00006, 334)
+rotation = -0.1605703
+scale = Vector2(0.87499976, 0.875)
+sprite_frames = SubResource("NaveFrames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -41)
 
 [node name="Prop1" parent="WorldArt" unique_id=1282366279 instance=ExtResource("Decoration")]
 visible = false
@@ -497,15 +713,15 @@ speed = 78.0
 attack_style = "ranged"
 
 [node name="Hazard10" parent="Entities" unique_id=228939458 instance=ExtResource("Hazard")]
-spike_sheet = ExtResource("Pinchos")
 position = Vector2(2164, 320)
+spike_sheet = ExtResource("Pinchos")
 width = 100.0
 phase_offset = 0.8500000000000001
 active_time = 1.6
 
 [node name="Hazard11" parent="Entities" unique_id=220371785 instance=ExtResource("Hazard")]
-spike_sheet = ExtResource("Pinchos")
 position = Vector2(3344, 280)
+spike_sheet = ExtResource("Pinchos")
 width = 100.0
 phase_offset = 0.34
 active_time = 1.6

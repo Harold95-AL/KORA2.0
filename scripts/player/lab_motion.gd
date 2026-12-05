@@ -235,8 +235,11 @@ func sword_rect() -> Rect2:
 func damage() -> int:
 	return {"combo_1": 25, "combo_2": 45, "combo_3": 60, "combo_1_end": 15}.get(state, 0)
 
+# Las primeras cinco celdas despliegan el escudo; el resto sostiene la guardia.
+const BLOCK_LOOP_START := 5
+
 func animate(dt: float) -> void:
-	if state in ["death", "block"] and frame_index == FRAMES[state] - 1: return
+	if state == "death" and frame_index == FRAMES[state] - 1: return
 	var fps: float = fps_overrides.get(state, FPS[state])
 	var duration := 1.0 / maxf(1.0, fps)
 	anim_timer += dt
@@ -252,6 +255,8 @@ func animate(dt: float) -> void:
 	)
 	if frame_index + 1 < FRAMES[state] and not chain_ready:
 		frame_index += 1
+	elif state == "block":
+		frame_index = BLOCK_LOOP_START
 	elif force_state == state:
 		frame_index = 0
 	elif state == "combo_1":

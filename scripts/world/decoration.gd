@@ -4,6 +4,11 @@ extends Node2D
 @export var tint := Color("4c88a0")
 @export var size := Vector2(64, 96)
 var elapsed: float = 0.0
+const SIL_IDLE = preload("res://assets/sprites/props/sil_idle.png")
+
+func _ready() -> void:
+	if kind == "sil":
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func _process(delta: float) -> void:
 	elapsed += delta
@@ -15,10 +20,8 @@ func _draw() -> void:
 		"ship":
 			draw_texture(preload("res://assets/sprites/tecnologia/nave.png"), Vector2(-75, -60))
 		"sil":
-			var bounce := sin(elapsed * 3.0) * 3.0
-			draw_circle(Vector2(0, -12 + bounce), 10, Color("99f2c3"))
-			draw_circle(Vector2(6, -14 + bounce), 2, Color("102c36"))
-			draw_line(Vector2(-8, -8 + bounce), Vector2(-20, -20 + bounce), Color("99f2c3"), 3)
+			var frame := int(elapsed / 0.13) % 13
+			draw_texture_rect_region(SIL_IDLE, Rect2(-24, -44, 48, 48), Rect2(frame * 48, 0, 48, 48))
 		"core":
 			draw_arc(Vector2(0, -size.y / 2), size.x / 2, elapsed * 0.1, elapsed * 0.1 + TAU - 0.3, 64, Color(tint, 0.5), 4)
 			draw_circle(Vector2(0, -size.y / 2), size.x * 0.3 + sin(elapsed) * 3, Color(tint, 0.3))

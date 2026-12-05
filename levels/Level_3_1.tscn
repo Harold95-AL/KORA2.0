@@ -47,13 +47,13 @@ size = Vector2(200, 48)
 size = Vector2(262, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(465, 48)
+size = Vector2(455, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
-size = Vector2(222, 48)
+size = Vector2(194, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape5"]
 size = Vector2(640, 48)
@@ -62,7 +62,7 @@ size = Vector2(640, 48)
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape7"]
-size = Vector2(302, 48)
+size = Vector2(278, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
 size = Vector2(120, 48)
@@ -71,7 +71,7 @@ size = Vector2(120, 48)
 size = Vector2(262, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape10"]
-size = Vector2(620, 48)
+size = Vector2(584, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape11"]
 size = Vector2(120, 48)
@@ -107,71 +107,38 @@ texture_filter = 1
 [node name="Plano0" type="Parallax2D" parent="BackgroundArt"]
 z_index = -30
 scroll_scale = Vector2(0.025, 0)
-repeat_size = Vector2(1280, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano0"]
 centered = false
 texture_filter = 1
 texture = ExtResource("art_caverna")
-position = Vector2(0, 0)
-scale = Vector2(0.3827751196172249, 0.3827751196172249)
-modulate = Color(0.80,0.85,0.91,1)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano0"]
-centered = false
-texture_filter = 1
-texture = ExtResource("art_caverna")
-position = Vector2(640, 0)
-scale = Vector2(0.3827751196172249, 0.3827751196172249)
-modulate = Color(0.80,0.85,0.91,1)
-flip_h = true
+position = Vector2(0, -6)
 
 [node name="Plano1" type="Parallax2D" parent="BackgroundArt"]
 z_index = -29
-scroll_scale = Vector2(0.22, 0)
-repeat_size = Vector2(1536, 0)
+scroll_scale = Vector2(0.18, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano1"]
 centered = false
 texture_filter = 1
 texture = ExtResource("art_medio_caverna")
-position = Vector2(0, 282)
-scale = Vector2(1, 1)
-modulate = Color(0.60,0.65,0.73,1)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano1"]
-centered = false
-texture_filter = 1
-texture = ExtResource("art_medio_caverna")
-position = Vector2(768, 282)
-scale = Vector2(1, 1)
-modulate = Color(0.60,0.65,0.73,1)
-flip_h = true
+position = Vector2(0, 198)
 
 [node name="Plano2" type="Parallax2D" parent="BackgroundArt"]
 z_index = -28
 texture_filter = 1
-scroll_scale = Vector2(0.38, 0)
-repeat_size = Vector2(1536, 0)
+scroll_scale = Vector2(0.34, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano2"]
-position = Vector2(0, -7)
+position = Vector2(0, -10)
 texture = ExtResource("art_techo_caverna")
 centered = false
-flip_h = false
-modulate = Color(0.58,0.65,0.72,1)
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano2"]
-position = Vector2(768, -7)
-texture = ExtResource("art_techo_caverna")
-centered = false
-flip_h = true
-modulate = Color(0.58,0.65,0.72,1)
 
 [node name="Geometry" type="Node2D" parent="."]
 
@@ -235,17 +202,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(232.5, 24.0)
+position = Vector2(227.5, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 465, 0, 465, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 455, 0, 455, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 465, 0)
+points = PackedVector2Array(0, 0, 455, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
@@ -277,17 +244,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block4"]
-position = Vector2(111.0, 24.0)
+position = Vector2(97, 24.0)
 shape = SubResource("Shape4")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block4"]
 visible = false
-polygon = PackedVector2Array(0, 0, 222, 0, 222, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 194, 0, 194, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block4"]
 visible = false
-points = PackedVector2Array(0, 0, 222, 0)
+points = PackedVector2Array(0, 0, 194, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
@@ -340,17 +307,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block7"]
-position = Vector2(151.0, 24.0)
+position = Vector2(139, 24.0)
 shape = SubResource("Shape7")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block7"]
 visible = false
-polygon = PackedVector2Array(0, 0, 302, 0, 302, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 278, 0, 278, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block7"]
 visible = false
-points = PackedVector2Array(0, 0, 302, 0)
+points = PackedVector2Array(0, 0, 278, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
@@ -403,17 +370,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block10"]
-position = Vector2(310.0, 24.0)
+position = Vector2(292, 24.0)
 shape = SubResource("Shape10")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block10"]
 visible = false
-polygon = PackedVector2Array(0, 0, 620, 0, 620, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 584, 0, 584, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block10"]
 visible = false
-points = PackedVector2Array(0, 0, 620, 0)
+points = PackedVector2Array(0, 0, 584, 0)
 width = 2.0
 default_color = Color(0.40784313725490196, 0.5411764705882353, 0.792156862745098, 1)
 
@@ -800,7 +767,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(64, 0, 465, 476)
+region_rect = Rect2(64, 0, 455, 476)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_borde_caverna")
@@ -808,7 +775,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 465, 8)
+region_rect = Rect2(0, 0, 455, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_caverna")
@@ -819,7 +786,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_caverna")
 centered = false
-position = Vector2(459, 0)
+position = Vector2(449, 0)
 flip_h = true
 
 [node name="Detalle1" type="Sprite2D" parent="WorldArt"]
@@ -888,7 +855,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(128, 0, 222, 516)
+region_rect = Rect2(128, 0, 194, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_borde_caverna")
@@ -896,7 +863,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 222, 8)
+region_rect = Rect2(0, 0, 194, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_canto_caverna")
@@ -907,7 +874,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_canto_caverna")
 centered = false
-position = Vector2(216, 0)
+position = Vector2(188, 0)
 flip_h = true
 
 [node name="Detalle5" type="Sprite2D" parent="WorldArt"]
@@ -1002,7 +969,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(224, 0, 302, 436)
+region_rect = Rect2(224, 0, 278, 436)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("art_borde_caverna")
@@ -1010,7 +977,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 302, 8)
+region_rect = Rect2(0, 0, 278, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("art_canto_caverna")
@@ -1021,7 +988,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("art_canto_caverna")
 centered = false
-position = Vector2(296, 0)
+position = Vector2(272, 0)
 flip_h = true
 
 [node name="Detalle9" type="Sprite2D" parent="WorldArt"]
@@ -1110,7 +1077,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(32, 0, 620, 436)
+region_rect = Rect2(32, 0, 584, 436)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block10"]
 texture = ExtResource("art_borde_caverna")
@@ -1118,7 +1085,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 620, 8)
+region_rect = Rect2(0, 0, 584, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block10"]
 texture = ExtResource("art_canto_caverna")
@@ -1129,7 +1096,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block10"]
 texture = ExtResource("art_canto_caverna")
 centered = false
-position = Vector2(614, 0)
+position = Vector2(578, 0)
 flip_h = true
 
 [node name="Detalle12" type="Sprite2D" parent="WorldArt"]

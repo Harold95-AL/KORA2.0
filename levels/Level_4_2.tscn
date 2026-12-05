@@ -36,10 +36,10 @@
 size = Vector2(200, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape1"]
-size = Vector2(570, 48)
+size = Vector2(538, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(578, 48)
+size = Vector2(566, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
 size = Vector2(360, 48)
@@ -48,13 +48,13 @@ size = Vector2(360, 48)
 size = Vector2(216, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape5"]
-size = Vector2(694, 48)
+size = Vector2(664, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape6"]
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape7"]
-size = Vector2(350, 48)
+size = Vector2(330, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
 size = Vector2(400, 48)
@@ -89,72 +89,38 @@ entry_hint = ""
 [node name="Plano0" type="Parallax2D" parent="BackgroundArt"]
 z_index = -30
 scroll_scale = Vector2(0.025, 0)
-repeat_size = Vector2(1280, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano0"]
 centered = false
 texture_filter = 1
 texture = ExtResource("art_camara")
-position = Vector2(0, 0)
-scale = Vector2(0.3827751196172249, 0.3827751196172249)
-modulate = Color(0.80,0.85,0.91,1)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano0"]
-centered = false
-texture_filter = 1
-texture = ExtResource("art_camara")
-position = Vector2(640, 0)
-scale = Vector2(0.3827751196172249, 0.3827751196172249)
-modulate = Color(0.80,0.85,0.91,1)
-flip_h = true
+position = Vector2(0, -6)
 
 [node name="Plano1" type="Parallax2D" parent="BackgroundArt"]
 z_index = -29
-scroll_scale = Vector2(0.22, 0)
-repeat_size = Vector2(1536, 0)
+scroll_scale = Vector2(0.18, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano1"]
 centered = false
 texture_filter = 1
 texture = ExtResource("art_medio_camara")
-position = Vector2(0, 281)
-scale = Vector2(0.35359116022099446, 0.35359116022099446)
-modulate = Color(0.60,0.65,0.73,1)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano1"]
-centered = false
-texture_filter = 1
-texture = ExtResource("art_medio_camara")
-position = Vector2(768, 281)
-scale = Vector2(0.35359116022099446, 0.35359116022099446)
-modulate = Color(0.60,0.65,0.73,1)
-flip_h = true
+position = Vector2(0, 198)
 
 [node name="PrimerPlano" type="Parallax2D" parent="BackgroundArt"]
 z_index = -27
 texture_filter = 1
-scroll_scale = Vector2(0.38, 0)
-repeat_size = Vector2(1536, 0)
+scroll_scale = Vector2(0.34, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
-modulate = Color(0.54, 0.59, 0.68, 1)
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/PrimerPlano"]
 texture = ExtResource("techo_camara")
 centered = false
-scale = Vector2(1, 1)
-position = Vector2(0, -9)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/PrimerPlano"]
-texture = ExtResource("techo_camara")
-centered = false
-scale = Vector2(1, 1)
-position = Vector2(768, -9)
-flip_h = true
+position = Vector2(0, -10)
 
 [node name="Geometry" type="Node2D" parent="."]
 
@@ -197,17 +163,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block1"]
-position = Vector2(285.0, 24.0)
+position = Vector2(269, 24.0)
 shape = SubResource("Shape1")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block1"]
 visible = false
-polygon = PackedVector2Array(0, 0, 570, 0, 570, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 538, 0, 538, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block1"]
 visible = false
-points = PackedVector2Array(0, 0, 570, 0)
+points = PackedVector2Array(0, 0, 538, 0)
 width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
@@ -218,17 +184,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(289, 24.0)
+position = Vector2(283, 24.0)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
 visible = false
-polygon = PackedVector2Array(0, 0, 578, 0, 578, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 566, 0, 566, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block2"]
 visible = false
-points = PackedVector2Array(0, 0, 578, 0)
+points = PackedVector2Array(0, 0, 566, 0)
 width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
@@ -281,17 +247,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block5"]
-position = Vector2(347.0, 24.0)
+position = Vector2(332, 24.0)
 shape = SubResource("Shape5")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block5"]
 visible = false
-polygon = PackedVector2Array(0, 0, 694, 0, 694, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 664, 0, 664, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block5"]
 visible = false
-points = PackedVector2Array(0, 0, 694, 0)
+points = PackedVector2Array(0, 0, 664, 0)
 width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
@@ -323,17 +289,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block7"]
-position = Vector2(175.0, 24.0)
+position = Vector2(165, 24.0)
 shape = SubResource("Shape7")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block7"]
 visible = false
-polygon = PackedVector2Array(0, 0, 350, 0, 350, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 330, 0, 330, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block7"]
 visible = false
-points = PackedVector2Array(0, 0, 350, 0)
+points = PackedVector2Array(0, 0, 330, 0)
 width = 2.0
 default_color = Color(0.7372549019607844, 0.6588235294117647, 0.4666666666666667, 1)
 
@@ -745,7 +711,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(32, 0, 570, 516)
+region_rect = Rect2(32, 0, 538, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_borde_camara")
@@ -753,7 +719,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 570, 8)
+region_rect = Rect2(0, 0, 538, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_canto_camara")
@@ -764,7 +730,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_canto_camara")
 centered = false
-position = Vector2(564, 0)
+position = Vector2(532, 0)
 flip_h = true
 
 [node name="Detalle8" type="Sprite2D" parent="WorldArt"]
@@ -787,7 +753,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(64, 0, 578, 516)
+region_rect = Rect2(64, 0, 566, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_borde_camara")
@@ -795,7 +761,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 578, 8)
+region_rect = Rect2(0, 0, 566, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_camara")
@@ -806,7 +772,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block2"]
 texture = ExtResource("art_canto_camara")
 centered = false
-position = Vector2(572, 0)
+position = Vector2(560, 0)
 flip_h = true
 
 [node name="Detalle10" type="Sprite2D" parent="WorldArt"]
@@ -906,7 +872,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(160, 0, 694, 516)
+region_rect = Rect2(160, 0, 664, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block5"]
 texture = ExtResource("art_borde_camara")
@@ -914,7 +880,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 694, 8)
+region_rect = Rect2(0, 0, 664, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block5"]
 texture = ExtResource("art_canto_camara")
@@ -925,7 +891,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block5"]
 texture = ExtResource("art_canto_camara")
 centered = false
-position = Vector2(688, 0)
+position = Vector2(658, 0)
 flip_h = true
 
 [node name="Detalle15" type="Sprite2D" parent="WorldArt"]
@@ -990,7 +956,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(224, 0, 350, 516)
+region_rect = Rect2(224, 0, 330, 516)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("art_borde_camara")
@@ -998,7 +964,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 350, 8)
+region_rect = Rect2(0, 0, 330, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("art_canto_camara")
@@ -1009,7 +975,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block7"]
 texture = ExtResource("art_canto_camara")
 centered = false
-position = Vector2(344, 0)
+position = Vector2(324, 0)
 flip_h = true
 
 [node name="Detalle19" type="Sprite2D" parent="WorldArt"]

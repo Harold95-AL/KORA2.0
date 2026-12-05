@@ -8,10 +8,15 @@ extends Node2D
 @export var show_blockout_backdrop := true
 @onready var player: KoraPlayer = $Player
 var puzzle_progress: int = 0
+var patrol_total := 0
+var patrol_remaining: Dictionary[Node2D, Vector2] = {}
+var entry_position := Vector2.ZERO
 const PUZZLE_ORDER: Array[int] = [1, 3, 2]
 
 func _ready() -> void:
+	entry_position = player.global_position
 	player.global_position = GameManager.enter_section(section_index, player.position)
+	_register_patrols()
 	player.spawn_position = player.position
 	player.respawn_y = bounds.end.y + 100.0
 	var camera: Camera2D = $Player/Camera2D
@@ -25,6 +30,44 @@ func _ready() -> void:
 		NarrativeManager.call_deferred("trigger", entry_story)
 	if not entry_hint.is_empty():
 		GameUI.toast(entry_hint, 7.0)
+
+func _register_patrols() -> void:
+	for entity in $Entities.get_children():
+		if not entity.has_signal("defeated") or not entity.is_in_group("enemies"):
+			continue
+		var enemy := entity as Node2D
+		patrol_total += 1
+		var key := "patrol_defeated/" + str(get_path_to(enemy))
+		if GameManager.has_key(key):
+			enemy.remove_from_group("enemies")
+			enemy.queue_free()
+			continue
+		enemy.campaign_spawn = enemy.global_position
+		enemy.campaign_fall_limit = bounds.end.y + 100.0
+		patrol_remaining[enemy] = enemy.global_position
+		enemy.defeated.connect(_patrol_defeated.bind(enemy, key))
+
+func _patrol_defeated(enemy: Node2D, key: String) -> void:
+	GameManager.set_key(key)
+	patrol_remaining.erase(enemy)
+	if patrol_remaining.is_empty():
+		GameUI.toast("Sello de combate desactivado", 2.5)
+
+func remaining_patrols() -> int:
+	return patrol_remaining.size()
+
+func combat_return_position() -> Vector2:
+	# El descenso 3.3 avanza en vertical; los demás recorridos avanzan hacia la derecha.
+	var axis := Vector2.AXIS_Y if section_index == 8 else Vector2.AXIS_X
+	var earliest := INF
+	for spawn in patrol_remaining.values():
+		earliest = minf(earliest, spawn[axis])
+	var anchor := entry_position
+	for checkpoint in get_tree().get_nodes_in_group("checkpoints"):
+		var position_on_route: float = checkpoint.global_position[axis]
+		if position_on_route > anchor[axis] and position_on_route < earliest - 48.0:
+			anchor = checkpoint.global_position
+	return anchor
 
 func resonate(order: int) -> void:
 	if GameManager.has_key("sequence"):

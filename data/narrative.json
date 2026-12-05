@@ -355,20 +355,20 @@
   "PROLOGUE": {
     "pages": [
       {
-        "title": "PRÓLOGO / LA SEÑAL",
-        "text": "Una exploración de rutina. Un planeta sin registrar.\nTres pulsaciones: corta, larga, corta."
+        "title": "Tres pulsos",
+        "text": "LUMA: Ese planeta no figura en las cartas.\nEXPLORADOR: Espera. Ahí va otra vez.\nCorta. Larga. Corta."
       },
       {
-        "title": "Una marca temporal imposible",
-        "text": "LUMA: La transmisión está fechada treinta y una horas después de nuestra recepción.\nVOZ: Sigue... la luz... No apagues... Estoy aquí."
+        "title": "Treinta y una horas",
+        "text": "LUMA: Según la fecha, aún faltan treinta y una horas para que alguien envíe esa señal.\nVOZ: Sigue la luz… No la apagues. Estoy aquí."
       },
       {
-        "title": "Aproximación",
-        "text": "EXPLORADOR: Si alguien está pidiendo ayuda, debemos intentarlo.\nLUMA: Probabilidad de que sea una decisión prudente: baja."
+        "title": "Hacia la luz",
+        "text": "EXPLORADOR: ¿Puedes llevarnos hasta esa luz?\nLUMA: Puedo. Volver es otra cuestión.\nEXPLORADOR: Entonces avísame cuando lleguemos."
       },
       {
-        "title": "Descarga / Impacto",
-        "text": "La defensa automática de la superficie alcanza la nave.\nLUMA: Navegación desconectada. Protección de emergencia activada.\nSilencio. Después, una voz: ¿Me recibes?"
+        "title": "¿Me recibes?",
+        "text": "Las ruinas disparan. La nave cae.\nLUMA: Sin navegación. Protección de emergencia activada.\nSilencio. Luego, entre la estática: «¿Me recibes?»"
       }
     ]
   },

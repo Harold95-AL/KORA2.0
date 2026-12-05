@@ -129,6 +129,9 @@ func run() -> void:
 						break
 				check(found and gm.has_key(key), "Objetivo realizable: " + key)
 		check(narrative.records.is_empty(), "Registros opcionales no necesarios para avanzar")
+		for enemy in level.patrol_remaining.keys():
+			enemy.take_hit(1000)
+		check(level.remaining_patrols() == 0, "Patrullas derrotadas abren el sello")
 		await frames(2)
 		for door in get_nodes_in_group("doors"):
 			check(door.opened, "Puerta abierta tras resolver requisitos")

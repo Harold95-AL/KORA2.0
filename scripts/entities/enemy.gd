@@ -1,12 +1,18 @@
 extends CharacterBody2D
 ## Dirección fijada durante el aviso: esquivar deja una apertura para atacar.
+signal defeated
+
 const PULSE = preload("res://scripts/entities/projectile.gd")
+const DUELIST_FRAMES = preload("res://assets/sprites/enemies/section_1/duelist/frames.tres")
+static var duelist_variants: Dictionary[int, SpriteFrames] = {}
 @export var max_health := 110
 @export var patrol_distance := 55.0
 @export var speed := 80.0
 @export_enum("duelist", "brute", "ranged") var attack_style := "duelist"
 @export var combo_strikes := 1
 var idle_sprite: Sprite2D
+var duelist_sprite: AnimatedSprite2D
+var hurt_time := 0.0
 var idle_time := 0.0
 var health: int
 var origin_x: float
@@ -18,26 +24,32 @@ var strike := 0
 var hit_done := false
 var aim := Vector2.ZERO
 var player: KoraPlayer
+var campaign_spawn := Vector2.ZERO
+var campaign_fall_limit := INF
 
 func _ready() -> void:
 	add_to_group("enemies")
 	health = max_health
 	origin_x = position.x
-	if get_tree().current_scene and get_tree().current_scene.scene_file_path.contains("Level_1_"):
-		_setup_idle()
-	else:
-		call_deferred("_check_section_idle")
-
-func _check_section_idle() -> void:
 	var ancestor := get_parent()
 	while ancestor:
-		if ancestor.scene_file_path.contains("Level_1_"):
-			_setup_idle()
+		var level_name := ancestor.scene_file_path.get_file()
+		if level_name.begins_with("Level_"):
+			_setup_sprite(level_name.get_slice("_", 1).to_int())
 			return
 		ancestor = ancestor.get_parent()
 
-func _setup_idle() -> void:
-	if attack_style not in ["duelist", "ranged"]: return
+func _setup_sprite(section: int) -> void:
+	if attack_style == "duelist" and section >= 1 and section <= 4:
+		duelist_sprite = AnimatedSprite2D.new()
+		duelist_sprite.sprite_frames = _duelist_frames_for(section)
+		duelist_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		duelist_sprite.position.y = -23
+		duelist_sprite.flip_h = direction < 0
+		add_child(duelist_sprite)
+		duelist_sprite.play("idle")
+		return
+	if attack_style != "ranged" or section != 1: return
 	idle_sprite = Sprite2D.new()
 	idle_sprite.texture = load("res://assets/sprites/enemies/section_1/%s_idle.png" % attack_style)
 	idle_sprite.hframes = 8
@@ -45,9 +57,27 @@ func _setup_idle() -> void:
 	idle_sprite.position.y = -20
 	add_child(idle_sprite)
 
+static func _duelist_frames_for(section: int) -> SpriteFrames:
+	if section == 1:
+		return DUELIST_FRAMES
+	if not duelist_variants.has(section):
+		var frames := DUELIST_FRAMES.duplicate() as SpriteFrames
+		for animation in frames.get_animation_names():
+			var atlas := load("res://assets/sprites/enemies/section_%d/duelist/%s.png" % [section, animation]) as Texture2D
+			for index in frames.get_frame_count(animation):
+				var frame := frames.get_frame_texture(animation, index).duplicate() as AtlasTexture
+				frame.atlas = atlas
+				frames.set_frame(animation, index, frame, frames.get_frame_duration(animation, index))
+		duelist_variants[section] = frames
+	return duelist_variants[section]
+
 func _physics_process(delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player") as KoraPlayer
 	if not is_instance_valid(player) or health <= 0: return
+	if global_position.y > campaign_fall_limit:
+		global_position = campaign_spawn
+		velocity = Vector2.ZERO
+		mode = "patrol"
 	if idle_sprite:
 		idle_time += delta
 		idle_sprite.frame = int(idle_time * 8) % 8
@@ -85,10 +115,19 @@ func _physics_process(delta: float) -> void:
 				else:
 					mode = "rest"
 					timer = 0.8 if attack_style=="brute" else 0.65
+					if duelist_sprite:
+						duelist_sprite.play("rest")
 		"rest":
 			timer -= delta
 			if timer <= 0.0: mode = "patrol"
 	move_and_slide()
+	if duelist_sprite:
+		hurt_time = maxf(0.0, hurt_time - delta)
+		duelist_sprite.flip_h = direction < 0
+		if mode == "patrol":
+			duelist_sprite.play("hurt" if hurt_time > 0 else ("patrol" if absf(velocity.x) > 1.0 else "idle"))
+		elif mode == "rest" and hurt_time <= 0.0 and duelist_sprite.animation != &"rest":
+			duelist_sprite.play("rest")
 	queue_redraw()
 
 func _floor_ahead() -> bool:
@@ -106,10 +145,17 @@ func _warn(chained := false) -> void:
 	aim = player.global_position+Vector2(0,-20)
 	timer = 0.38 if chained else (0.66 if attack_style=="brute" else 0.55)
 	hit_done = false
+	if duelist_sprite:
+		hurt_time = 0.0
+		var frames := duelist_sprite.sprite_frames
+		var animation_time := frames.get_frame_count("warning") / frames.get_animation_speed("warning")
+		duelist_sprite.play("warning", animation_time / timer)
 
 func _attack() -> void:
 	mode = "attack"
 	timer = 0.22
+	if duelist_sprite:
+		duelist_sprite.play("attack")
 	if attack_style == "ranged":
 		var shot := Node2D.new()
 		shot.set_script(PULSE)
@@ -130,12 +176,26 @@ func take_hit(amount: int) -> void:
 	flash = 0.12
 	if health==0:
 		remove_from_group("enemies")
-		queue_free()
+		defeated.emit()
+		if duelist_sprite:
+			$CollisionShape2D.set_deferred("disabled", true)
+			duelist_sprite.modulate = Color.WHITE
+			duelist_sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT)
+			duelist_sprite.play("defeat")
+			queue_redraw()
+		else:
+			queue_free()
+	elif duelist_sprite:
+		hurt_time = 0.12
+		if mode in ["patrol", "rest"]:
+			duelist_sprite.stop()
+			duelist_sprite.play("hurt")
 
 func hurt_rect() -> Rect2:
 	return Rect2(global_position+Vector2(-17,-32),Vector2(34,32))
 
 func _draw() -> void:
+	if health <= 0: return
 	var color := Color("bd90ff") if attack_style=="ranged" else Color("f19474")
 	if attack_style=="brute": color = Color("91a8ca")
 	if mode=="rest": color = Color("79eda0")
@@ -149,8 +209,10 @@ func _draw() -> void:
 	if flash>0: color = Color.WHITE
 	if idle_sprite:
 		idle_sprite.modulate = color if mode != "patrol" or flash > 0 else Color.WHITE
-	else:
+	elif not duelist_sprite:
 		draw_colored_polygon(PackedVector2Array([Vector2(-19,0),Vector2(-16,-27),Vector2(0,-38),Vector2(19,-22),Vector2(19,0)]),color)
 		draw_circle(Vector2(8*direction,-23),3,Color("182438"))
+	else:
+		duelist_sprite.modulate = Color(1.35, 1.35, 1.35) if flash > 0 and mode in ["warning", "attack"] else Color.WHITE
 	if attack_style=="brute" and mode!="rest": draw_line(Vector2(direction*21,-32),Vector2(direction*21,-3),Color("e1eafa"),4)
 	draw_line(Vector2(-18,-43),Vector2(-18+36.0*health/max_health,-43),Color("f4c2a3"),3)

@@ -17,8 +17,7 @@ func _ready() -> void:
 func _build_ui() -> void:
 	var hud := CanvasLayer.new()
 	add_child(hud)
-	var top := ColorRect.new()
-	top.color = Color("0c1525")
+	var top := Panel.new()
 	top.size = Vector2(640,80)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(top)
@@ -34,10 +33,9 @@ func _build_ui() -> void:
 	controls.add_theme_font_size_override("font_size",10)
 	controls.add_theme_constant_override("line_spacing",-2)
 	hud.add_child(controls)
-	var bottom := ColorRect.new()
+	var bottom := Panel.new()
 	bottom.position = Vector2(0,311)
 	bottom.size = Vector2(640,49)
-	bottom.color = Color("0c1525")
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(bottom)
 	status = Label.new()
@@ -53,6 +51,7 @@ func _build_ui() -> void:
 	panel.size = Vector2(267,229)
 	hud.add_child(panel)
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
 	panel.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.custom_minimum_size.x = 240
@@ -90,7 +89,6 @@ func _build_ui() -> void:
 func _button(parent: Node, text: String, callable: Callable) -> void:
 	var button := Button.new()
 	button.text = text
-	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_size_override("font_size",12)
 	button.pressed.connect(callable)
 	parent.add_child(button)
@@ -132,6 +130,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.set_debug_body(not player.show_body)
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F4:
 		panel.visible = not panel.visible
+		if panel.visible:
+			panel.find_children("*", "Button", true, false)[0].grab_focus()
 
 func _draw() -> void:
 	for x in range(-1000,2001,50): draw_line(Vector2(x,-300),Vector2(x,600),Color("16253b"))

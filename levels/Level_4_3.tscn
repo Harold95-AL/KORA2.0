@@ -46,16 +46,16 @@
 size = Vector2(200, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape1"]
-size = Vector2(370, 48)
+size = Vector2(340, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
 size = Vector2(120, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(177, 48)
+size = Vector2(165, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
-size = Vector2(360, 48)
+size = Vector2(332, 48)
 
 [sub_resource type="RectangleShape2D" id="Shape5"]
 size = Vector2(3526, 48)
@@ -81,72 +81,38 @@ entry_hint = ""
 [node name="Plano0" type="Parallax2D" parent="BackgroundArt"]
 z_index = -30
 scroll_scale = Vector2(0.025, 0)
-repeat_size = Vector2(1280, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano0"]
 centered = false
 texture_filter = 1
 texture = ExtResource("art_corazon")
-position = Vector2(0, 0)
-scale = Vector2(0.3827751196172249, 0.3827751196172249)
-modulate = Color(0.80,0.85,0.91,1)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano0"]
-centered = false
-texture_filter = 1
-texture = ExtResource("art_corazon")
-position = Vector2(640, 0)
-scale = Vector2(0.3827751196172249, 0.3827751196172249)
-modulate = Color(0.80,0.85,0.91,1)
-flip_h = true
+position = Vector2(0, -6)
 
 [node name="Plano1" type="Parallax2D" parent="BackgroundArt"]
 z_index = -29
-scroll_scale = Vector2(0.22, 0)
-repeat_size = Vector2(1536, 0)
+scroll_scale = Vector2(0.18, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/Plano1"]
 centered = false
 texture_filter = 1
 texture = ExtResource("art_medio_corazon")
-position = Vector2(0, 245)
-scale = Vector2(0.35359116022099446, 0.35359116022099446)
-modulate = Color(0.60,0.65,0.73,1)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/Plano1"]
-centered = false
-texture_filter = 1
-texture = ExtResource("art_medio_corazon")
-position = Vector2(768, 245)
-scale = Vector2(0.35359116022099446, 0.35359116022099446)
-modulate = Color(0.60,0.65,0.73,1)
-flip_h = true
+position = Vector2(0, 198)
 
 [node name="PrimerPlano" type="Parallax2D" parent="BackgroundArt"]
 z_index = -27
 texture_filter = 1
-scroll_scale = Vector2(0.38, 0)
-repeat_size = Vector2(1536, 0)
+scroll_scale = Vector2(0.34, 0)
+repeat_size = Vector2(768, 0)
 repeat_times = 3
-modulate = Color(0.54, 0.59, 0.68, 1)
 
 [node name="Arte" type="Sprite2D" parent="BackgroundArt/PrimerPlano"]
 texture = ExtResource("techo_corazon")
 centered = false
-scale = Vector2(1, 1)
-position = Vector2(0, -9)
-flip_h = false
-
-[node name="Retorno" type="Sprite2D" parent="BackgroundArt/PrimerPlano"]
-texture = ExtResource("techo_corazon")
-centered = false
-scale = Vector2(1, 1)
-position = Vector2(768, -9)
-flip_h = true
+position = Vector2(0, -10)
 
 [node name="ElSilencio" type="Parallax2D" parent="BackgroundArt"]
 z_index = -28
@@ -212,17 +178,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block1"]
-position = Vector2(185.0, 24.0)
+position = Vector2(170, 24.0)
 shape = SubResource("Shape1")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block1"]
 visible = false
-polygon = PackedVector2Array(0, 0, 370, 0, 370, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 340, 0, 340, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block1"]
 visible = false
-points = PackedVector2Array(0, 0, 370, 0)
+points = PackedVector2Array(0, 0, 340, 0)
 width = 2.0
 default_color = Color(0.7333333333333333, 0.5411764705882353, 0.7725490196078432, 1)
 
@@ -254,17 +220,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(88.5, 24.0)
+position = Vector2(82.5, 24.0)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
 visible = false
-polygon = PackedVector2Array(0, 0, 177, 0, 177, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 165, 0, 165, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block3"]
 visible = false
-points = PackedVector2Array(0, 0, 177, 0)
+points = PackedVector2Array(0, 0, 165, 0)
 width = 2.0
 default_color = Color(0.7333333333333333, 0.5411764705882353, 0.7725490196078432, 1)
 
@@ -275,17 +241,17 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block4"]
-position = Vector2(180.0, 24.0)
+position = Vector2(166, 24.0)
 shape = SubResource("Shape4")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block4"]
 visible = false
-polygon = PackedVector2Array(0, 0, 360, 0, 360, 48, 0, 48)
+polygon = PackedVector2Array(0, 0, 332, 0, 332, 48, 0, 48)
 color = Color(0.13, 0.22, 0.29, 1)
 
 [node name="Surface" type="Line2D" parent="Geometry/Block4"]
 visible = false
-points = PackedVector2Array(0, 0, 360, 0)
+points = PackedVector2Array(0, 0, 332, 0)
 width = 2.0
 default_color = Color(0.7333333333333333, 0.5411764705882353, 0.7725490196078432, 1)
 
@@ -593,7 +559,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(32, 0, 370, 44)
+region_rect = Rect2(32, 0, 340, 44)
 
 [node name="FracturaInferior" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_losa")
@@ -601,7 +567,7 @@ centered = false
 position = Vector2(0, 48)
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(32, 0, 370, 34)
+region_rect = Rect2(32, 0, 340, 34)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_borde_corazon")
@@ -609,7 +575,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 370, 8)
+region_rect = Rect2(0, 0, 340, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_canto_corazon")
@@ -620,7 +586,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block1"]
 texture = ExtResource("art_canto_corazon")
 centered = false
-position = Vector2(364, 0)
+position = Vector2(334, 0)
 flip_h = true
 
 [node name="Detalle1" type="Sprite2D" parent="WorldArt"]
@@ -679,7 +645,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(96, 0, 177, 44)
+region_rect = Rect2(96, 0, 165, 44)
 
 [node name="FracturaInferior" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_losa")
@@ -687,7 +653,7 @@ centered = false
 position = Vector2(0, 48)
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(96, 0, 177, 34)
+region_rect = Rect2(96, 0, 165, 34)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_borde_corazon")
@@ -695,7 +661,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 177, 8)
+region_rect = Rect2(0, 0, 165, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_canto_corazon")
@@ -706,7 +672,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block3"]
 texture = ExtResource("art_canto_corazon")
 centered = false
-position = Vector2(171, 0)
+position = Vector2(159, 0)
 flip_h = true
 
 [node name="Detalle3" type="Sprite2D" parent="WorldArt"]
@@ -722,7 +688,7 @@ centered = false
 position = Vector2(0, 4)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(128, 0, 360, 44)
+region_rect = Rect2(128, 0, 332, 44)
 
 [node name="FracturaInferior" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_losa")
@@ -730,7 +696,7 @@ centered = false
 position = Vector2(0, 48)
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(128, 0, 360, 34)
+region_rect = Rect2(128, 0, 332, 34)
 
 [node name="Superficie" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_borde_corazon")
@@ -738,7 +704,7 @@ centered = false
 position = Vector2(0, 0)
 region_enabled = true
 texture_repeat = 2
-region_rect = Rect2(0, 0, 360, 8)
+region_rect = Rect2(0, 0, 332, 8)
 
 [node name="CantoIzq" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_canto_corazon")
@@ -749,7 +715,7 @@ position = Vector2(0, 0)
 [node name="CantoDer" type="Sprite2D" parent="Geometry/Block4"]
 texture = ExtResource("art_canto_corazon")
 centered = false
-position = Vector2(354, 0)
+position = Vector2(326, 0)
 flip_h = true
 
 [node name="Detalle4" type="Sprite2D" parent="WorldArt"]
