@@ -193,7 +193,11 @@ login.addEventListener('click', () => run(login, async () => {
 }));
 
 enroll.addEventListener('click', () => run(enroll, async () => {
-  const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', issuer: 'KORA' });
+  const { data, error } = await client.auth.mfa.enroll({
+    factorType: 'totp',
+    issuer: 'KORA',
+    friendlyName: `KORA ${crypto.randomUUID()}`,
+  });
   if (error) throw enrollmentError(error);
   factorId = data.id;
   document.querySelector('#qr').src = data.totp.qr_code;
