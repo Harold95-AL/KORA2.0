@@ -5,6 +5,7 @@ const message = document.querySelector('#message');
 const login = document.querySelector('#login');
 const enroll = document.querySelector('#enroll');
 const setup = document.querySelector('#setup');
+const authHelp = document.querySelector('#auth-help');
 const verify = document.querySelector('#verify');
 const code = document.querySelector('#code');
 const cancel = document.querySelector('#cancel');
@@ -122,14 +123,15 @@ async function resume() {
   }
   const { data: factors, error: factorsError } = await client.auth.mfa.listFactors();
   if (factorsError) throw new Error('No se pudo consultar el autenticador. Recarga la página.');
+  authHelp.hidden = false;
   const factor = factors.totp[0];
   if (factor) {
     factorId = factor.id;
-    notice('Introduce el código de seis dígitos de tu app autenticadora.');
+    notice('Introduce el código de seis dígitos de tu autenticador.');
     verify.hidden = false;
     code.focus();
   } else {
-    notice('Vincula una app autenticadora para proteger tu cuenta de KORA.');
+    notice('Vincula un autenticador para proteger tu cuenta de KORA.');
     enroll.hidden = false;
   }
 }
@@ -235,7 +237,7 @@ enroll.addEventListener('click', () => run(enroll, async () => {
   factorId = data.id;
   document.querySelector('#qr').src = data.totp.qr_code;
   document.querySelector('#secret').value = data.totp.secret;
-  notice('Escanea el QR con tu autenticador e introduce el código que aparece en la app.');
+  notice('Escanea el QR con tu autenticador e introduce el código de seis dígitos.');
   enroll.hidden = true;
   setup.hidden = false;
   verify.hidden = false;
@@ -248,7 +250,7 @@ verify.addEventListener('submit', (event) => {
     const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code: code.value });
     if (error) {
       code.select();
-      throw new Error('No se pudo verificar el código. Prueba con el siguiente código de tu app.');
+      throw new Error('No se pudo verificar el código. Prueba con el siguiente código del autenticador.');
     }
     code.value = '';
     document.querySelector('#qr').removeAttribute('src');

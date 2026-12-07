@@ -3,6 +3,12 @@ main > button + button, #cancel { margin-top: .75rem; }
 #setup { margin: 1rem 0; }
 #qr { display: block; margin: 0 auto 1rem; background: white; }
 #cancel, #reload { background: #1c2946; color: #edf8ff; }
+#auth-help { margin-top: .9rem; font-size: .88rem; }
+#auth-help summary { color: #a0efe1; cursor: pointer; }
+#auth-help p { margin: .55rem 0; }
+.guest-access { border-top: 1px solid #304264; margin-top: 1.1rem; padding-top: .7rem; }
+.guest-access a { margin: 0; text-underline-offset: .2em; }
+.guest-access p { margin: .3rem 0 0; color: #b5c0dc; font-size: .85rem; }
 button:disabled { opacity: .65; cursor: wait; }
 .cloud-game { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 #toolbar {
