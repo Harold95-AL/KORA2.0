@@ -5,6 +5,72 @@ main > button + button, #cancel { margin-top: .75rem; }
 #cancel, #reload { background: #1c2946; color: #edf8ff; }
 button:disabled { opacity: .65; cursor: wait; }
 .cloud-game { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-#toolbar { flex-wrap: wrap; }
-#toolbar button { width: auto; }
-#save-status { flex: 1; }
+#toolbar {
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding: .35rem clamp(.65rem, 2vw, 1.25rem);
+  background: #0b1427;
+  border-bottom: 1px solid #304264;
+}
+
+.account-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+#toolbar button { width: auto; background: #1c2946; color: #edf8ff; }
+#toolbar button:hover { border-color: #94efe1; }
+
+.account-summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  max-width: min(100%, 26rem);
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.account-avatar {
+  position: relative;
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #639790;
+  border-radius: 50%;
+  background: #243650;
+  color: #a0efe1;
+  font-weight: 750;
+}
+
+.account-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-details { min-width: 0; line-height: 1.25; }
+#account-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#save-status { margin: .1rem 0 0; font-size: .77rem; color: #c0cee7; overflow-wrap: anywhere; }
+#save-status[data-state="ready"] { color: #94efe1; }
+#save-status[data-state="saving"] { color: #c5b4ff; }
+#save-status[data-state="warning"] { color: #ffda9d; }
+#save-status::before {
+  display: inline-block;
+  width: .35rem;
+  height: .35rem;
+  margin-inline-end: .35rem;
+  background: currentColor;
+  content: "";
+  vertical-align: .12em;
+}
+
+@media (max-width: 480px) {
+  .account-summary { flex: 0 1 auto; max-width: min(100%, 13rem); }
+}
