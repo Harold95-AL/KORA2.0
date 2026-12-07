@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KORA · Acceso a la aventura</title>
   <link rel="stylesheet" href="acceso.css">
-  <link rel="stylesheet" href="cloud.css?v=4">
+  <link rel="stylesheet" href="cloud.css?v=5">
 </head>
 <body class="access">
   <main id="access">
@@ -19,10 +19,19 @@
       <label>Clave manual<input id="secret" readonly></label>
     </div>
     <form id="verify" hidden>
-      <label>Código de la app<input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+      <label>Código de verificación<input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
       <button>Verificar y jugar</button>
     </form>
+    <details id="auth-help" hidden>
+      <summary>¿Puedo usar el autenticador de mi dispositivo?</summary>
+      <p>En iPhone, iPad o Mac, abre <strong>Contraseñas</strong> y añade un código de verificación para KORA. Puedes escanear el QR o introducir la <strong>Clave manual</strong>.</p>
+      <p>Si ya lo vinculaste, busca KORA en Contraseñas y usa el código de seis dígitos.</p>
+    </details>
     <button id="cancel" hidden>Cerrar sesión</button>
+    <div class="guest-access">
+      <a href="https://harold95-al.github.io/KORA2.0/">Jugar como invitado</a>
+      <p>El progreso de invitado dura mientras el juego está abierto.</p>
+    </div>
   </main>
   <header id="toolbar" hidden>
     <div class="account-actions">
@@ -41,6 +50,6 @@
     </div>
   </header>
   <iframe id="game" title="KORA · La memoria de las estrellas" allow="fullscreen; gamepad" hidden></iframe>
-  <script type="module" src="acceso.js?v=4"></script>
+  <script type="module" src="acceso.js?v=5"></script>
 </body>
 </html>
