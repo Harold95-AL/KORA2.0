@@ -40,6 +40,20 @@ function notice(text) {
   message.classList.remove('error');
 }
 
+function enrollmentError(error) {
+  const code = error.code;
+  if (code === 'mfa_totp_enroll_not_enabled' || code === 'mfa_totp_verify_not_enabled') {
+    return new Error('El autenticador está deshabilitado en Supabase. Activa el registro y la verificación de TOTP en Authentication → Multi-Factor.');
+  }
+  if (code === 'session_not_found' || code === 'bad_jwt' || error.status === 401) {
+    return new Error('Tu sesión caducó. Cierra sesión y vuelve a entrar con Google.');
+  }
+  const reference = typeof code === 'string' && /^[a-z0-9_]+$/.test(code)
+    ? code
+    : Number.isInteger(error.status) ? `HTTP ${error.status}` : 'sin conexión';
+  return new Error(`No se pudo vincular el autenticador. Referencia: ${reference}.`);
+}
+
 async function start() {
   if (!supabaseUrl || !publishableKey) {
     notice('El acceso en línea de KORA está pendiente de configuración.');
@@ -180,7 +194,7 @@ login.addEventListener('click', () => run(login, async () => {
 
 enroll.addEventListener('click', () => run(enroll, async () => {
   const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', issuer: 'KORA' });
-  if (error) throw new Error('No se pudo vincular el autenticador. Inténtalo de nuevo.');
+  if (error) throw enrollmentError(error);
   factorId = data.id;
   document.querySelector('#qr').src = data.totp.qr_code;
   document.querySelector('#secret').value = data.totp.secret;
