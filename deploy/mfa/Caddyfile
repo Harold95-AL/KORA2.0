@@ -1,0 +1,5 @@
+{$KORA_DOMAIN} {
+	reverse_proxy kora:8787 {
+		header_up X-Kora-Client-IP {remote_host}
+	}
+}

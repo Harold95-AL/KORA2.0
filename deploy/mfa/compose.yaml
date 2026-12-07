@@ -1,0 +1,25 @@
+services:
+  kora:
+    build:
+      context: ../..
+      dockerfile: deploy/mfa/Dockerfile
+    environment:
+      KORA_AUTH_PUBLIC_URL: https://${KORA_DOMAIN:?Define KORA_DOMAIN con el dominio de KORA}
+      KORA_AUTH_TRUST_PROXY: "1"
+    volumes:
+      - accounts:/var/lib/kora
+    restart: unless-stopped
+  https:
+    image: caddy:2
+    environment:
+      KORA_DOMAIN: ${KORA_DOMAIN:?Define KORA_DOMAIN con el dominio de KORA}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    restart: unless-stopped
+volumes:
+  accounts:
+  certificates:

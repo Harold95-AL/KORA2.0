@@ -1,0 +1,10 @@
+[hidden] { display: none !important; }
+main > button + button, #cancel { margin-top: .75rem; }
+#setup { margin: 1rem 0; }
+#qr { display: block; margin: 0 auto 1rem; background: white; }
+#cancel, #reload { background: #1c2946; color: #edf8ff; }
+button:disabled { opacity: .65; cursor: wait; }
+.cloud-game { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#toolbar { flex-wrap: wrap; }
+#toolbar button { width: auto; }
+#save-status { flex: 1; }

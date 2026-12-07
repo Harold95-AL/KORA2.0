@@ -5,11 +5,13 @@ var elapsed := 0.0
 var selected: Button
 
 func _ready() -> void:
+	GameManager.connect_cloud_progress()
 	GameManager.campaign_active = false
 	GameUI.clear_dialogues()
 	$Continue.disabled = GameManager.section_index < 0
+	$Sections.disabled = GameManager.has_cloud_account()
 	$NewGame.pressed.connect(GameManager.new_game)
-	$Continue.pressed.connect(func(): GameManager.goto_section(GameManager.section_index))
+	$Continue.pressed.connect(GameManager.continue_game)
 	$Sections.pressed.connect(GameUI.show_selector)
 	$Laboratory.pressed.connect(func(): GameManager.change_scene("res://scenes/lab/reference_lab.tscn"))
 	$Options.pressed.connect(GameUI.show_options)

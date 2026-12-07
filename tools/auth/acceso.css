@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #edf8ff;
+  background: #090f20;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.access {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: linear-gradient(100deg, #080e21d9, #10203c8c), url("fondo.png") center / cover fixed;
+}
+
+main {
+  width: min(100%, 30rem);
+  padding: clamp(1.4rem, 6vw, 2.6rem);
+  background: #111930f2;
+  border: 1px solid #77ded3;
+  box-shadow: 6px 6px #292a51, 0 1.5rem 4rem #080d20b3;
+}
+
+.brand {
+  color: #94efe1;
+  font: 800 1.35rem/1 monospace;
+  letter-spacing: .25em;
+  margin: 0 0 1.1rem;
+}
+
+h1 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0 0 1rem; }
+p { color: #cbd5ef; }
+label { display: block; margin-bottom: 1rem; }
+
+input, button {
+  display: block;
+  font: inherit;
+  width: 100%;
+  min-height: 2.65rem;
+  border: 1px solid #607397;
+  padding: .5rem .7rem;
+}
+
+input { margin-top: .3rem; background: #0b1328; color: inherit; }
+input[readonly], input[name="code"] { font-family: monospace; }
+button { background: #a0efe1; color: #102037; font-weight: 750; cursor: pointer; }
+button:hover { background: #bff8ed; }
+:focus-visible { outline: 2px solid #e3bbf7; outline-offset: 3px; }
+a { color: #9beddf; display: inline-block; margin-top: 1rem; }
+.error { color: #ffc3cb; }
+
+.game { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem 1rem;
+  font-size: .9rem;
+}
+header button { min-height: 2rem; padding: .1rem .6rem; }
+iframe { width: 100%; height: 100%; border: 0; }

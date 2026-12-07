@@ -18,6 +18,7 @@ func trigger(id: String) -> void:
 		push_error("Falta diálogo " + id)
 		return
 	flags[id] = true
+	GameManager.save_progress()
 	var entry: Dictionary = content[id]
 	GameUI.dialogue(entry.get("title", id), entry["lines"], entry.get("blocking", false))
 
@@ -25,6 +26,7 @@ func read_record(id: String) -> void:
 	if not content.has(id):
 		return
 	records[id] = true
+	GameManager.save_progress()
 	var entry: Dictionary = content[id]
 	GameUI.dialogue(entry["title"], entry["lines"], true, true)
 

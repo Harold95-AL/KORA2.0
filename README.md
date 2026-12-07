@@ -10,6 +10,15 @@ La campaña ahora tiene dificultad alta por defecto: **37 cruces con dash, 49 en
 
 ## Jugar
 
+La edición Web con cuentas ofrece inicio con Google, autenticador y partidas
+sincronizadas entre dispositivos. Consulta la [configuración para publicarla](docs/ACCESO_NUBE.md).
+
+Para la **demostración universitaria con acceso en dos pasos**, ejecuta
+`JUGAR_CON_MFA.bat` y abre [KORA en local](http://127.0.0.1:8787/).
+El lanzador requiere Node.js 24 o posterior, Godot y sus plantillas de
+exportación Web. Configura la app autenticadora siguiendo la
+[guía de la demostración](docs/ACCESO_MFA.md).
+
 1. Abre **ABRIR_GODOT.bat**, o importa `project.godot` en Godot.
 2. Pulsa **F5** y elige **Comenzar aventura**.
 3. Para probar una zona directamente, usa **Selector de secciones** en el menú o **F1** durante la aventura.
@@ -50,7 +59,7 @@ En el laboratorio: **F1** galería, **F4** ajustes, **B** recolocar saco, **P/Es
 - Los enemigos anuncian embestidas o disparos en amarillo. Los blindados reducen golpes frontales: flanquea o rompe la guardia con I. Los jefes solo reciben daño en verde y encadenan dos ataques en segunda fase.
 - Los impactos normales quitan 2 de los 6 puntos de energía; las embestidas blindadas quitan 3. La protección tras recibir daño dura 0,55 s. El dash permite esquivar, pero no da inmunidad.
 - Morir reinicia enemigos, proyectiles, plataformas y secuencias parciales. Conserva mecanismos resueltos, historia vista y registros. Los jefes derrotados permanecen derrotados.
-- **Continuar sesión** conserva el progreso mientras el juego está abierto. **No hay guardado en disco**. Nueva partida reinicia todo.
+- **Continuar sesión** recupera el último progreso guardado en la edición Web con cuentas. En local, el progreso se conserva mientras el juego está abierto. Nueva partida reinicia todo.
 - El selector de desarrollo reinicia mecanismos y checkpoint de la sección elegida; conserva el archivo narrativo de la sesión. Usa Nueva partida para volver a ver toda la historia.
 
 ## Editar

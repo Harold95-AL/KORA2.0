@@ -1,0 +1,104 @@
+KORA · Auditoría de cierre
+7 de diciembre de 2026 · main e9c722b
+
+ESTADO
+La campaña está conectada y las verificaciones principales pasan. El proyecto
+puede compilarse hoy para Web y Windows. Para declarar lista la versión pública
+faltan una publicación sincronizada, una partida manual completa y decisiones
+de cierre sobre progreso, accesibilidad y arte de los encuentros principales.
+
+EVIDENCIA
+- Godot 4.7.2: campaña, prueba de arranque, combate, sellos y recorrido pasan.
+  Los sellos cubren 49 enemigos en 12 niveles. El recorrido suma 245 verificaciones.
+  Estas pruebas simulan interacciones y separan la navegación de los peligros.
+- Revisión visual: una captura por nivel, menú, selector, diálogos y epílogo.
+  Mosaico local en .local/auditoria-mosaico.png.
+- Exportaciones locales: builds/auditoria/web/index.html y
+  builds/auditoria/windows/KORA.exe. Windows arrancó en modo sin ventana.
+  En Chrome, la Web local abrió el menú, reprodujo el prólogo y entró a 1.1
+  sin errores de consola. Chrome usó renderizado por software.
+- Pantalla: comprobé menú, selector, HUD y diálogo en cinco tamaños de ventana,
+  entre 640 × 360 y 1920 × 1080. La prueba antigua de pantalla registró 28
+  diferencias al esperar otro modo de render, zoom y tipografía. La base
+  actual es un lienzo de 640 × 360 con escalado entero.
+- Pendiente una partida manual completa con teclado y otra pasada dirigida
+  con mando físico. Queda pendiente la prueba en Safari y dispositivos móviles.
+
+ANTES DE PUBLICAR
+
+1. Alinear la demo pública con el código.
+   GitHub Pages respondió HTTP 200. Su PCK coincide con el de gh-pages e474d05.
+   Ese despliegue antecede a los sellos obligatorios, el rediseño de la roca,
+   SIL animado y la decoración final de la sección 3. La build local auditada
+   sí contiene los cambios. Preparar Web y Windows desde el mismo commit,
+   publicar y anotar el identificador de la build en sus enlaces.
+
+2. Corregir entrada y legibilidad antes de la partida de validación.
+   El botón Y tiene dos asignaciones en campaña. GameUI lo usa para interactuar
+   y player.gd sigue leyendo su estado físico para atacar fuerte. Separar las
+   dos acciones o hacer una exclusión contextual y probarla junto a terminales
+   y puertas. En Chrome se reproduce un glifo ausente en la flecha del primer
+   cartel de 1.1. Usar un icono o una fuente con ese glifo. Revisar texto y
+   keycaps en la build exportada usando la resolución mínima.
+
+3. Decidir cómo se conserva y se prueba la aventura.
+   GameManager mantiene sección, balizas y mecanismos en memoria. Cerrar el
+   juego o recargar la pestaña pierde el progreso. El selector usa el mismo
+   estado y reinicia los mecanismos y la baliza del nivel elegido. Para una
+   campaña final, separar la sesión de prueba de la partida y conservar el
+   progreso entre sesiones mediante un guardado con versión. Si el corte es
+   una demo corta, dejar explícito el alcance de «Continuar sesión».
+
+4. Recuperar un verificador reproducible.
+   Paridad HTML e integración del laboratorio detectan dos desfases cada una.
+   La animación actual entra en dash donde el HTML esperaba run. Separar la
+   comprobación de físicas de la expectativa visual y conservar el dash propio.
+   En la integración aparece además un error real de llamada diferida.
+   GameUI::_attach_spark recibe botones que ya se liberaron. Revisar el ciclo
+   de vida del efecto, actualizar las expectativas de pantalla y agregar la
+   prueba de sellos al verificador junto con el nuevo contrato de resolución.
+
+PULIDO CON MAYOR IMPACTO
+- ORÚ en 2.3 y Saren en 4.3 se dibujan como siluetas geométricas. Darles
+  identidad y poses que distingan aviso, ataque y vulnerabilidad. Reutilizar
+  sus hitboxes, tiempos y marcas de peligro.
+- El Tirador tiene reposo provisional solo en la sección 1. El resto de sus
+  apariciones y el Bruto usan dibujo procedural. Integrar primero el Tirador
+  y su pulso, mientras se produce el arte de los jefes. Los 20 Duelistas ya
+  tienen sus animaciones y variantes.
+- El prólogo tiene cuatro ilustraciones. El epílogo tiene páginas y fondo
+  procedural, con créditos que aún dicen «provisionales». Cerrar con una
+  ilustración principal y limpiar los botones de la página final.
+- Hay efectos de sonido del jugador y del menú. El catálogo revisado no
+  contiene pistas musicales ni ambiente por bioma. Priorizar el sonido que
+  comunica peligro, impacto y victoria si sobra tiempo después de los jefes.
+- Si se planea vender o monetizar, revisar primero los sprites del jugador.
+  assets/licenses/Ozzbit-Games-LICENSE.txt limita el uso a proyectos personales
+  no comerciales y exige crédito. La atribución ya aparece en el epílogo.
+- La presentación del README sigue diciendo «boceto», describe una resolución
+  base distinta y omite el sello de patrullas. Actualizar descripción, controles,
+  enlaces y capturas después de congelar la versión.
+
+ORDEN PARA LOS 2 DÍAS Y 20 HORAS
+
+Primer bloque. Cerrar los fallos reproducibles de entrada, texto y verificación.
+Definir si se entrega demo o campaña final. Separar las pruebas del progreso y
+hacer una primera partida real desde Nueva partida, registrando solo bloqueos
+y problemas de legibilidad o de ritmo que afecten el avance.
+
+Segundo bloque. Integrar el Tirador cuando lleguen sus hojas. Dar prioridad a
+ORÚ, Saren y una imagen de cierre. Evitar otro rediseño completo de escenarios.
+Si la partida se presenta como campaña final, comprobar guardar, cerrar,
+reanudar y conservar balizas, registros, mecanismos y derrotas.
+
+Último bloque. Congelar contenido y reservar las últimas 12 horas del plazo
+para validación, corrección de bloqueos y publicación. Completar una partida
+desde la build candidata, probar 1.1, 2.3, 3.3 y 4.3 con entradas reales y
+comprobar el epílogo. Publicar Web y Windows desde el mismo commit, verificar
+la descarga desde una sesión limpia y dejar el README con los enlaces vigentes.
+
+FUENTES DE TRABAJO
+GameManager, GameUI y DisplaySettings en autoload/. Actores y proyectiles en
+scripts/entities/. Entrada del jugador en scripts/player/player.gd. Contenido y
+secciones en data/. Escenas de prólogo y epílogo en levels/. Pruebas en tests/.
+Registros de esta auditoría en .local/auditoria-*.log.

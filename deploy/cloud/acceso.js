@@ -1,0 +1,234 @@
+import { supabaseUrl, publishableKey } from './config.js';
+
+const access = document.querySelector('#access');
+const message = document.querySelector('#message');
+const login = document.querySelector('#login');
+const enroll = document.querySelector('#enroll');
+const setup = document.querySelector('#setup');
+const verify = document.querySelector('#verify');
+const code = document.querySelector('#code');
+const cancel = document.querySelector('#cancel');
+const game = document.querySelector('#game');
+const status = document.querySelector('#save-status');
+const reload = document.querySelector('#reload');
+const logout = document.querySelector('#logout');
+
+let client;
+let userId;
+let factorId;
+let saved = '';
+let revision = 0;
+let pending;
+let saving;
+let retry;
+let conflict = false;
+
+async function run(control, action) {
+  control.disabled = true;
+  try {
+    await action();
+  } catch (error) {
+    message.textContent = error.message || 'No se pudo establecer la conexión. Inténtalo de nuevo.';
+    message.classList.add('error');
+  } finally {
+    control.disabled = false;
+  }
+}
+
+function notice(text) {
+  message.textContent = text;
+  message.classList.remove('error');
+}
+
+async function start() {
+  if (!supabaseUrl || !publishableKey) {
+    notice('El acceso en línea de KORA está pendiente de configuración.');
+    return;
+  }
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
+  client = createClient(supabaseUrl, publishableKey, { auth: { flowType: 'pkce' } });
+  const { data, error } = await client.auth.getSession();
+  if (error) throw new Error('No se pudo iniciar la sesión. Recarga la página e inténtalo de nuevo.');
+  if (!data.session) {
+    notice('Entra con Google para guardar y recuperar tu aventura.');
+    login.hidden = false;
+    return;
+  }
+
+  userId = data.session.user.id;
+  login.hidden = true;
+  cancel.hidden = false;
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || (session && session.user.id !== userId)) {
+      window.removeEventListener('beforeunload', warnUnsaved);
+      window.location.replace(new URL('./', location.href));
+    }
+  });
+  await resume();
+}
+
+async function resume() {
+  const { data: assurance, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (error) throw new Error('No se pudo comprobar el segundo factor. Recarga la página.');
+  if (assurance.currentLevel === 'aal2') {
+    await openGame();
+    return;
+  }
+  const { data: factors, error: factorsError } = await client.auth.mfa.listFactors();
+  if (factorsError) throw new Error('No se pudo consultar el autenticador. Recarga la página.');
+  const factor = factors.totp[0];
+  if (factor) {
+    factorId = factor.id;
+    notice('Introduce el código de seis dígitos de tu app autenticadora.');
+    verify.hidden = false;
+    code.focus();
+  } else {
+    notice('Vincula una app autenticadora para proteger tu cuenta de KORA.');
+    enroll.hidden = false;
+  }
+}
+
+async function openGame() {
+  notice('Cargando tu partida…');
+  const { data, error } = await client.from('kora_partidas')
+    .select('revision,progreso').eq('user_id', userId).maybeSingle();
+  if (error) throw new Error('No se pudo cargar tu partida. Recarga la página para volver a intentarlo.');
+  revision = data?.revision ?? 0;
+  saved = data ? JSON.stringify(data.progreso) : '';
+
+  window.KoraCloud = { loadSave: () => saved, queueSave };
+  access.hidden = true;
+  document.body.className = 'cloud-game';
+  document.querySelector('#toolbar').hidden = false;
+  game.hidden = false;
+  game.src = 'game/index.html';
+  game.addEventListener('load', () => game.focus(), { once: true });
+  window.addEventListener('beforeunload', warnUnsaved);
+}
+
+function warnUnsaved(event) {
+  if (pending || saving) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+}
+
+function queueSave(value) {
+  if (conflict || typeof value !== 'string' || value.length > 65536) return;
+  pending = JSON.parse(value);
+  status.textContent = 'Guardando partida…';
+  if (!retry) void flush();
+}
+
+async function flush() {
+  if (saving) return saving;
+  if (!pending || conflict) return;
+  saving = drainQueue();
+  try {
+    await saving;
+  } finally {
+    saving = undefined;
+  }
+}
+
+async function drainQueue() {
+  while (pending && !conflict) {
+    const progreso = pending;
+    pending = undefined;
+    const next = revision + 1;
+    const table = client.from('kora_partidas');
+    const query = revision === 0
+      ? table.insert({ user_id: userId, revision: next, progreso })
+      : table.update({ revision: next, progreso, updated_at: new Date().toISOString() })
+        .eq('user_id', userId).eq('revision', revision);
+    let result;
+    try {
+      result = await query.select('revision').abortSignal(AbortSignal.timeout(10000)).maybeSingle();
+    } catch {
+      result = { error: true };
+    }
+    if (result.error?.code === '23505' || (!result.error && !result.data)) {
+      conflict = true;
+      pending = undefined;
+      status.textContent = 'Hay una partida más reciente en otra sesión.';
+      reload.hidden = false;
+      return;
+    }
+    if (result.error) {
+      pending ??= progreso;
+      status.textContent = 'Sin sincronizar. Reintentando…';
+      clearTimeout(retry);
+      retry = setTimeout(() => {
+        retry = undefined;
+        void flush();
+      }, 3000);
+      return;
+    }
+    revision = result.data.revision;
+    saved = JSON.stringify(progreso);
+  }
+  status.textContent = 'Partida sincronizada';
+}
+
+login.addEventListener('click', () => run(login, async () => {
+  const { error } = await client.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: new URL('./', location.href).href },
+  });
+  if (error) throw new Error('Google no pudo abrir el inicio de sesión. Inténtalo de nuevo.');
+}));
+
+enroll.addEventListener('click', () => run(enroll, async () => {
+  const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', issuer: 'KORA' });
+  if (error) throw new Error('No se pudo vincular el autenticador. Inténtalo de nuevo.');
+  factorId = data.id;
+  document.querySelector('#qr').src = data.totp.qr_code;
+  document.querySelector('#secret').value = data.totp.secret;
+  notice('Escanea el QR con tu autenticador e introduce el código que aparece en la app.');
+  enroll.hidden = true;
+  setup.hidden = false;
+  verify.hidden = false;
+  code.focus();
+}));
+
+verify.addEventListener('submit', (event) => {
+  event.preventDefault();
+  void run(verify.querySelector('button'), async () => {
+    const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code: code.value });
+    if (error) {
+      code.select();
+      throw new Error('No se pudo verificar el código. Prueba con el siguiente código de tu app.');
+    }
+    code.value = '';
+    document.querySelector('#qr').removeAttribute('src');
+    document.querySelector('#secret').value = '';
+    verify.hidden = true;
+    setup.hidden = true;
+    await openGame();
+  });
+});
+
+async function signOut(control) {
+  control.disabled = true;
+  try {
+    await flush();
+    if (pending) {
+      status.textContent = 'Espera a que se sincronice la partida antes de salir.';
+      return;
+    }
+    const { error } = await client.auth.signOut({ scope: 'local' });
+    if (error) throw error;
+    window.location.replace(new URL('./', location.href));
+  } catch {
+    const label = access.hidden ? status : message;
+    label.textContent = 'No se pudo cerrar sesión. Inténtalo de nuevo.';
+  } finally {
+    control.disabled = false;
+  }
+}
+
+cancel.addEventListener('click', () => signOut(cancel));
+logout.addEventListener('click', () => signOut(logout));
+reload.addEventListener('click', () => location.reload());
+
+void run(login, start);

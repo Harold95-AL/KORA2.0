@@ -36,6 +36,7 @@ func _show() -> void:
 	$Counter.text = "%d / %d" % [index + 1, pages.size()]
 	if epilogue and index >= 3:
 		NarrativeManager.flags["STORY_20"] = true
+		GameManager.save_progress()
 
 func _next() -> void:
 	if index + 1 >= pages.size():

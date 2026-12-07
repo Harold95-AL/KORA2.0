@@ -399,10 +399,13 @@ func show_pause() -> void:
 	_button("Opciones", show_options)
 	_button("Reiniciar desde checkpoint", func() -> void: close_overlay(); GameManager.respawn())
 	_button("Registros encontrados", show_records)
-	_button("Selector de secciones · F1", show_selector)
+	if not GameManager.has_cloud_account():
+		_button("Selector de secciones · F1", show_selector)
 	_button("Menú principal", func() -> void: close_overlay(); GameManager.menu())
 
 func show_selector() -> void:
+	if GameManager.has_cloud_account():
+		return
 	_begin_overlay("SECCIONES / PRUEBAS")
 	var hint := Label.new()
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
