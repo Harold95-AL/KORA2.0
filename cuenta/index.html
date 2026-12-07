@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KORA · Acceso a la aventura</title>
+  <link rel="stylesheet" href="acceso.css">
+  <link rel="stylesheet" href="cloud.css">
+</head>
+<body class="access">
+  <main id="access">
+    <p class="brand">KORA</p>
+    <h1>La memoria de las estrellas</h1>
+    <p id="message" role="status">Conectando con el servicio de cuentas…</p>
+    <button id="login" hidden>Entrar con Google</button>
+    <button id="enroll" hidden>Vincular autenticador</button>
+    <div id="setup" hidden>
+      <img id="qr" width="152" height="152" alt="Código QR para la app autenticadora">
+      <label>Clave manual<input id="secret" readonly></label>
+    </div>
+    <form id="verify" hidden>
+      <label>Código de la app<input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+      <button>Verificar y jugar</button>
+    </form>
+    <button id="cancel" hidden>Cerrar sesión</button>
+  </main>
+  <header id="toolbar" hidden>
+    <span id="save-status" role="status">Partida sincronizada</span>
+    <button id="reload" hidden>Cargar partida más reciente</button>
+    <button id="logout">Cerrar sesión</button>
+  </header>
+  <iframe id="game" title="KORA · La memoria de las estrellas" allow="fullscreen; gamepad" hidden></iframe>
+  <script type="module" src="acceso.js"></script>
+</body>
+</html>
