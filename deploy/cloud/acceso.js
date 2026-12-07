@@ -10,6 +10,9 @@ const code = document.querySelector('#code');
 const cancel = document.querySelector('#cancel');
 const game = document.querySelector('#game');
 const status = document.querySelector('#save-status');
+const accountName = document.querySelector('#account-name');
+const accountInitials = document.querySelector('#account-initials');
+const accountPhoto = document.querySelector('#account-photo');
 const reload = document.querySelector('#reload');
 const logout = document.querySelector('#logout');
 
@@ -38,6 +41,34 @@ async function run(control, action) {
 function notice(text) {
   message.textContent = text;
   message.classList.remove('error');
+}
+
+function setSaveStatus(state, text) {
+  status.dataset.state = state;
+  status.textContent = text;
+}
+
+function setAccountProfile(metadata) {
+  const name = [metadata?.full_name, metadata?.name, metadata?.preferred_username]
+    .find(value => typeof value === 'string' && value.trim())?.trim() || 'Cuenta de Google';
+  accountName.textContent = name;
+  accountName.title = name;
+  accountInitials.textContent = name.split(/\s+/u).slice(0, 2)
+    .map(word => word.match(/[\p{L}\p{N}]/u)?.[0] || '').join('').toLocaleUpperCase('es') || 'K';
+
+  for (const picture of [metadata?.picture, metadata?.avatar_url]) {
+    if (typeof picture !== 'string') continue;
+    try {
+      const url = new URL(picture);
+      if (url.protocol === 'https:' && url.hostname.endsWith('.googleusercontent.com') && !url.username && !url.password) {
+        accountPhoto.addEventListener('load', () => { accountPhoto.hidden = false; }, { once: true });
+        accountPhoto.src = url.href;
+        break;
+      }
+    } catch {
+      // Use the initials when Google supplies no usable profile photo.
+    }
+  }
 }
 
 function enrollmentError(error) {
@@ -70,6 +101,7 @@ async function start() {
   }
 
   userId = data.session.user.id;
+  setAccountProfile(data.session.user.user_metadata);
   login.hidden = true;
   cancel.hidden = false;
   client.auth.onAuthStateChange((event, session) => {
@@ -109,6 +141,7 @@ async function openGame() {
   if (error) throw new Error('No se pudo cargar tu partida. Recarga la página para volver a intentarlo.');
   revision = data?.revision ?? 0;
   saved = data ? JSON.stringify(data.progreso) : '';
+  setSaveStatus(data ? 'ready' : 'idle', data ? 'Partida sincronizada' : 'Conectado · Sin partida guardada');
 
   window.KoraCloud = { loadSave: () => saved, queueSave };
   access.hidden = true;
@@ -130,7 +163,7 @@ function warnUnsaved(event) {
 function queueSave(value) {
   if (conflict || typeof value !== 'string' || value.length > 65536) return;
   pending = JSON.parse(value);
-  status.textContent = 'Guardando partida…';
+  setSaveStatus('saving', 'Guardando partida…');
   if (!retry) void flush();
 }
 
@@ -164,13 +197,13 @@ async function drainQueue() {
     if (result.error?.code === '23505' || (!result.error && !result.data)) {
       conflict = true;
       pending = undefined;
-      status.textContent = 'Hay una partida más reciente en otra sesión.';
+      setSaveStatus('warning', 'Hay una partida más reciente en otra sesión.');
       reload.hidden = false;
       return;
     }
     if (result.error) {
       pending ??= progreso;
-      status.textContent = 'Sin sincronizar. Reintentando…';
+      setSaveStatus('warning', 'Sin sincronizar. Reintentando…');
       clearTimeout(retry);
       retry = setTimeout(() => {
         retry = undefined;
@@ -181,7 +214,7 @@ async function drainQueue() {
     revision = result.data.revision;
     saved = JSON.stringify(progreso);
   }
-  status.textContent = 'Partida sincronizada';
+  setSaveStatus('ready', 'Partida sincronizada');
 }
 
 login.addEventListener('click', () => run(login, async () => {
@@ -231,15 +264,16 @@ async function signOut(control) {
   try {
     await flush();
     if (pending) {
-      status.textContent = 'Espera a que se sincronice la partida antes de salir.';
+      setSaveStatus('warning', 'Espera a que se sincronice la partida antes de salir.');
       return;
     }
     const { error } = await client.auth.signOut({ scope: 'local' });
     if (error) throw error;
     window.location.replace(new URL('./', location.href));
   } catch {
-    const label = access.hidden ? status : message;
-    label.textContent = 'No se pudo cerrar sesión. Inténtalo de nuevo.';
+    const errorMessage = 'No se pudo cerrar sesión. Inténtalo de nuevo.';
+    if (access.hidden) setSaveStatus('warning', errorMessage);
+    else message.textContent = errorMessage;
   } finally {
     control.disabled = false;
   }
