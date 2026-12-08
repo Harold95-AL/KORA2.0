@@ -1,15 +1,30 @@
 extends Node2D
+
+const SHOOTER_FRAMES = preload("res://assets/sprites/enemies/projectiles/ranged/frames.tres")
+const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
+
 var velocity := Vector2.ZERO
 var age: float = 0.0
 var ground_wave := false
 var damage := 2
+var use_shooter_art := false
+
+func _ready() -> void:
+	if use_shooter_art:
+		var flight := _make_effect("Flight")
+		# La hoja mira a la izquierda. El núcleo queda sobre el punto de colisión.
+		flight.offset = Vector2(3, 0)
+		flight.rotation = velocity.angle() + PI
+		add_child(flight)
+		flight.play("flight")
 
 func _physics_process(delta: float) -> void:
 	var previous := global_position
 	var next := previous + velocity * delta
 	var wall_query := PhysicsRayQueryParameters2D.create(previous,next,1)
-	if not get_world_2d().direct_space_state.intersect_ray(wall_query).is_empty():
-		queue_free()
+	var wall := get_world_2d().direct_space_state.intersect_ray(wall_query)
+	if not wall.is_empty():
+		_finish_hit(wall["position"])
 		return
 	global_position = next
 	age += delta
@@ -19,16 +34,33 @@ func _physics_process(delta: float) -> void:
 		var closest := Geometry2D.get_closest_point_to_segment(center,previous,next)
 		if center.distance_to(closest) < 22.0:
 			player.take_damage(damage, global_position)
-			queue_free()
+			_finish_hit(closest)
+			return
 	if age > 4.5:
 		queue_free()
-	queue_redraw()
+
+func _finish_hit(contact: Vector2) -> void:
+	if use_shooter_art:
+		# El destello sobrevive al proyectil y carece de colisión.
+		var impact := _make_effect("Impact")
+		impact.z_index = 1
+		get_parent().add_child(impact, true)
+		impact.global_position = contact
+		impact.global_rotation = velocity.angle() + PI
+		impact.animation_finished.connect(impact.queue_free, CONNECT_ONE_SHOT)
+		impact.play("impact")
+	queue_free()
+
+func _make_effect(node_name: String) -> AnimatedSprite2D:
+	var effect := AnimatedSprite2D.new()
+	effect.name = node_name
+	effect.sprite_frames = SHOOTER_FRAMES
+	effect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return effect
 
 func _draw() -> void:
-	var color := Color("ff8b97")
-	if ground_wave:
-		draw_colored_polygon(PackedVector2Array([Vector2(-10, 10), Vector2(0, -12), Vector2(10, 10)]), color)
-	else:
-		draw_circle(Vector2.ZERO, 7, color)
-		draw_circle(Vector2.ZERO, 3, Color.WHITE)
+	if use_shooter_art:
+		return
+	var forward := velocity.normalized() if not velocity.is_zero_approx() else Vector2.RIGHT
+	CrystalCues.boss_pulse(self, ground_wave, forward)
 

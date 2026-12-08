@@ -1,5 +1,10 @@
 extends Node2D
 const PULSE = preload("res://scripts/entities/projectile.gd")
+const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
+const ATTACK_DURATION := 0.42
+const RING_EXTENT := Vector2(150, 70)
+const TARGET_EXTENT := Vector2(112, 90)
+const FAN_ANGLES := [-0.22, 0.0, 0.22]
 @export var display_name := "ORÚ"
 @export var max_health: int = 300
 @export var arena_left: float = 3000.0
@@ -13,6 +18,7 @@ var phase: int = 1
 var active := false
 var mode := "waiting"
 var timer: float = 0.0
+var warning_duration := 0.65
 var move_index: int = 0
 var target := Vector2.ZERO
 var flash: float = 0.0
@@ -56,7 +62,7 @@ func _physics_process(delta: float) -> void:
 			"warning":
 				_fire()
 				mode = "attack"
-				timer = 0.42
+				timer = ATTACK_DURATION
 				echo_fired = false
 			"attack":
 				move_index = (move_index + 1) % (4 if saren else 3)
@@ -75,23 +81,24 @@ func _warn() -> void:
 	mode = "warning"
 	timer = 0.65 if phase == 1 else 0.50
 	if move_index == 2: timer = 0.50
+	warning_duration = timer
 	target = player.global_position
 
 func _fire() -> void:
 	match move_index:
 		0:
-			if absf(player.global_position.x - global_position.x) < 150.0 and absf(player.global_position.y - global_position.y) < 70.0:
+			if _inside_strike(player.global_position - global_position, RING_EXTENT):
 				player.take_damage(2, global_position)
 		1:
 			for direction in [-1, 1]:
 				_spawn(Vector2(direction * (265.0 if phase == 1 else 320.0), 0), Vector2(0, -12), true)
 		2:
 			# Marca fijada al comenzar el aviso: correr desde el centro no basta.
-			if absf(player.global_position.x-target.x)<112.0 and absf(player.global_position.y-target.y)<90.0:
+			if _inside_strike(player.global_position - target, TARGET_EXTENT):
 				player.take_damage(2,target)
 		3:
-			var direction := (target+Vector2(0,-22)-global_position-Vector2(0,-50)).normalized()
-			for angle in [-0.22,0.0,0.22]:
+			var direction := _fan_direction()
+			for angle in FAN_ANGLES:
 				_spawn(direction.rotated(angle)*(280.0 if phase==1 else 340.0),Vector2(0,-50),false)
 
 func _spawn(velocity: Vector2, offset: Vector2, ground: bool) -> void:
@@ -132,29 +139,51 @@ func hurt_rect() -> Rect2:
 	var height := 90.0 if saren else 68.0
 	return Rect2(global_position + Vector2(-38,-height),Vector2(76,height))
 
+func _inside_strike(relative: Vector2, extent: Vector2) -> bool:
+	return absf(relative.x) < extent.x and absf(relative.y) < extent.y
+
+func _fan_direction() -> Vector2:
+	return (target - global_position + Vector2(0, 28)).normalized()
+
+func _draw_attack_cue() -> void:
+	var charging := mode == "warning"
+	var charge := clampf(1.0 - timer / warning_duration, 0.0, 1.0)
+	var progress := clampf(1.0 - timer / ATTACK_DURATION, 0.0, 1.0)
+	if move_index in [0, 2]:
+		var center := Vector2.ZERO if move_index == 0 else target - global_position
+		var extent := RING_EXTENT if move_index == 0 else TARGET_EXTENT
+		var bounds := Rect2(center - extent, extent * 2.0)
+		if charging:
+			CrystalCues.area_warning(self, bounds, charge)
+		else:
+			CrystalCues.area_strike(self, bounds, progress)
+	elif move_index == 1:
+		var wave_origin := Vector2(0, -12)
+		for direction in [Vector2.LEFT, Vector2.RIGHT]:
+			if charging:
+				CrystalCues.lane(self, wave_origin, wave_origin + direction * 102, charge, false)
+			else:
+				var elapsed := (0.20 if echo_fired else ATTACK_DURATION) - timer
+				CrystalCues.burst(self, wave_origin, direction, clampf(elapsed / 0.15, 0.0, 1.0))
+	else:
+		var origin := Vector2(0, -50)
+		var direction := _fan_direction()
+		if charging:
+			for angle in FAN_ANGLES:
+				CrystalCues.aim(self, origin, origin + direction.rotated(angle) * 220, charge, false)
+		else:
+			CrystalCues.burst(self, origin, direction, minf(1.0, progress * 2.6))
+
 func _draw() -> void:
 	var color := Color("79d9d3") if mode == "rest" else Color("998ce3")
 	if mode == "defeated":
 		color = Color("556b87")
-	if mode == "warning":
-		color = Color("ffc76a")
 	if flash > 0.0:
 		color = Color.WHITE
 	var height := 90.0 if saren else 68.0
 	draw_colored_polygon(PackedVector2Array([Vector2(-30, 0), Vector2(-38, -height * 0.6), Vector2(0, -height), Vector2(38, -height * 0.6), Vector2(30, 0)]), color)
 	draw_circle(Vector2(0, -height * 0.55), 12, Color("1d2e45"))
-	draw_circle(Vector2(0, -height * 0.55), 5, Color("e7f7ff"))
+	draw_circle(Vector2(0, -height * 0.55), 5, CrystalCues.GOLD if mode == "warning" else Color("e7f7ff"))
 	if mode == "warning" or mode == "attack":
-		if move_index == 0:
-			draw_arc(Vector2(0, -15), 150, PI, TAU, 32, Color("ffc76a"), 3)
-		elif move_index == 1:
-			draw_line(Vector2(-95, -6), Vector2(95, -6), Color("ff8792"), 4)
-		elif move_index == 2:
-			var mark_color := Color(1,0.75,0.25,0.24) if mode=="warning" else Color(1,0.25,0.35,0.65)
-			draw_rect(Rect2(target-global_position+Vector2(-112,-90),Vector2(224,100)),mark_color)
-			draw_line(target-global_position+Vector2(-112,0),target-global_position+Vector2(112,0),Color("ffc76a"),3)
-		else:
-			var direction := (target-global_position+Vector2(0,28)).normalized()
-			for angle in [-0.22,0.0,0.22]:
-				draw_line(Vector2(0,-50),Vector2(0,-50)+direction.rotated(angle)*220,Color("ffc76a"),1.5)
+		_draw_attack_cue()
 

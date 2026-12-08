@@ -1,4 +1,5 @@
 extends AnimatableBody2D
+const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
 @export var travel := Vector2(144, 0)
 @export var duration: float = 4.0
 @export var unstable := false
@@ -51,5 +52,5 @@ func _draw() -> void:
 		for x in range(8, int(width) - 4, 16):
 			draw_line(Vector2(x, 4), Vector2(x + 6, 8), Color("233447"), 2)
 	if collapse_timer >= 0.0 and collapse_timer < collapse_delay:
-		draw_rect(Rect2(0,-3,width * (1.0-collapse_timer/collapse_delay),2),Color("ff646e"))
+		CrystalCues.unstable_surface(self, width, collapse_timer / collapse_delay)
 

@@ -1,0 +1,102 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/projectiles/ranged/flight.png" id="flight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/projectiles/ranged/impact.png" id="impact"]
+
+[sub_resource type="AtlasTexture" id="flight_0"]
+atlas = ExtResource("flight")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_1"]
+atlas = ExtResource("flight")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_2"]
+atlas = ExtResource("flight")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_3"]
+atlas = ExtResource("flight")
+region = Rect2(0, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_4"]
+atlas = ExtResource("flight")
+region = Rect2(32, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_5"]
+atlas = ExtResource("flight")
+region = Rect2(64, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_6"]
+atlas = ExtResource("flight")
+region = Rect2(0, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_7"]
+atlas = ExtResource("flight")
+region = Rect2(32, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="flight_8"]
+atlas = ExtResource("flight")
+region = Rect2(64, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="impact_3"]
+atlas = ExtResource("impact")
+region = Rect2(0, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="impact_4"]
+atlas = ExtResource("impact")
+region = Rect2(32, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="impact_5"]
+atlas = ExtResource("impact")
+region = Rect2(64, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="impact_6"]
+atlas = ExtResource("impact")
+region = Rect2(0, 64, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="impact_7"]
+atlas = ExtResource("impact")
+region = Rect2(32, 64, 32, 32)
+filter_clip = true
+
+[resource]
+animations = [
+{
+"frames": [{"duration": 1.0, "texture": SubResource("flight_0")},
+{"duration": 1.0, "texture": SubResource("flight_1")},
+{"duration": 1.0, "texture": SubResource("flight_2")},
+{"duration": 1.0, "texture": SubResource("flight_3")},
+{"duration": 1.0, "texture": SubResource("flight_4")},
+{"duration": 1.0, "texture": SubResource("flight_5")},
+{"duration": 1.0, "texture": SubResource("flight_6")},
+{"duration": 1.0, "texture": SubResource("flight_7")},
+{"duration": 1.0, "texture": SubResource("flight_8")}],
+"loop": 1,
+"name": &"flight",
+"speed": 16.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("impact_3")},
+{"duration": 1.0, "texture": SubResource("impact_4")},
+{"duration": 1.0, "texture": SubResource("impact_5")},
+{"duration": 1.0, "texture": SubResource("impact_6")},
+{"duration": 1.0, "texture": SubResource("impact_7")}],
+"loop": 0,
+"name": &"impact",
+"speed": 24.0
+}
+]
