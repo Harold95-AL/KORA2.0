@@ -6,10 +6,21 @@ const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
 var velocity := Vector2.ZERO
 var age: float = 0.0
 var ground_wave := false
+var wave_frames: SpriteFrames
 var damage := 2
 var use_shooter_art := false
 
 func _ready() -> void:
+	if wave_frames:
+		var wave := AnimatedSprite2D.new()
+		wave.sprite_frames = wave_frames
+		wave.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		wave.scale = Vector2(0.625, 0.625)
+		wave.position.y = 4.0
+		wave.flip_h = velocity.x < 0.0
+		add_child(wave)
+		wave.play(&"ground_wave")
+		return
 	if use_shooter_art:
 		var flight := _make_effect("Flight")
 		# La hoja mira a la izquierda. El núcleo queda sobre el punto de colisión.
@@ -59,7 +70,7 @@ func _make_effect(node_name: String) -> AnimatedSprite2D:
 	return effect
 
 func _draw() -> void:
-	if use_shooter_art:
+	if use_shooter_art or wave_frames:
 		return
 	var forward := velocity.normalized() if not velocity.is_zero_approx() else Vector2.RIGHT
 	CrystalCues.boss_pulse(self, ground_wave, forward)

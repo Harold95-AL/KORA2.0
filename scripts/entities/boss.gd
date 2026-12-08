@@ -1,5 +1,7 @@
 extends Node2D
 const PULSE = preload("res://scripts/entities/projectile.gd")
+const ORU_FRAMES := preload("res://assets/sprites/enemies/oru/frames.tres")
+const ORU_MOVES := ["arc", "wave", "mark"]
 const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
 const ATTACK_DURATION := 0.42
 const RING_EXTENT := Vector2(150, 70)
@@ -25,6 +27,7 @@ var flash: float = 0.0
 var chained_attacks := 0
 var echo_fired := false
 var player: KoraPlayer
+var _oru_sprite: AnimatedSprite2D
 
 func _ready() -> void:
 	health = max_health
@@ -33,6 +36,19 @@ func _ready() -> void:
 		health = 0
 	else:
 		add_to_group("enemies")
+	if not saren:
+		_oru_sprite = AnimatedSprite2D.new()
+		_oru_sprite.name = "OruSprite"
+		_oru_sprite.sprite_frames = ORU_FRAMES
+		_oru_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_oru_sprite.scale = Vector2(0.625, 0.625)
+		_oru_sprite.position.y = -33.0
+		add_child(_oru_sprite)
+		_play_oru(&"idle")
+		if mode == "defeated":
+			_oru_sprite.animation = &"defeat"
+			_oru_sprite.frame = ORU_FRAMES.get_frame_count(&"defeat") - 1
+			_oru_sprite.pause()
 
 func _physics_process(delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player") as KoraPlayer
@@ -48,6 +64,7 @@ func _physics_process(delta: float) -> void:
 			NarrativeManager.trigger(intro_story)
 			mode = "rest"
 			timer = 1.0
+			_play_oru(&"vulnerable", 0.56)
 		return
 	phase = 2 if health <= max_health / 2 else 1
 	if phase == 2 and saren:
@@ -64,6 +81,8 @@ func _physics_process(delta: float) -> void:
 				mode = "attack"
 				timer = ATTACK_DURATION
 				echo_fired = false
+				if _oru_sprite:
+					_play_oru(StringName("attack_" + ORU_MOVES[move_index]), timer)
 			"attack":
 				move_index = (move_index + 1) % (4 if saren else 3)
 				if phase == 2 and chained_attacks == 0:
@@ -72,6 +91,7 @@ func _physics_process(delta: float) -> void:
 				else:
 					mode = "rest"
 					timer = 0.95 if phase == 1 else 0.70
+					_play_oru(&"vulnerable", 0.48)
 	if mode == "attack" and move_index == 1 and phase == 2 and timer < 0.20 and not echo_fired:
 		echo_fired = true
 		_fire()
@@ -83,6 +103,8 @@ func _warn() -> void:
 	if move_index == 2: timer = 0.50
 	warning_duration = timer
 	target = player.global_position
+	if _oru_sprite:
+		_play_oru(StringName("charge_" + ORU_MOVES[move_index]), timer)
 
 func _fire() -> void:
 	match move_index:
@@ -106,6 +128,8 @@ func _spawn(velocity: Vector2, offset: Vector2, ground: bool) -> void:
 	projectile.set_script(PULSE)
 	projectile.velocity = velocity
 	projectile.ground_wave = ground
+	if ground and _oru_sprite:
+		projectile.wave_frames = ORU_FRAMES
 	projectile.position = global_position + offset
 	get_tree().current_scene.add_child(projectile)
 
@@ -117,6 +141,9 @@ func take_hit(amount: int) -> void:
 	if health == 0:
 		mode = "defeated"
 		active = false
+		if _oru_sprite:
+			_oru_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+			_play_oru(&"defeat")
 		GameManager.set_key(state_key)
 		remove_from_group("active_boss")
 		remove_from_group("enemies")
@@ -126,7 +153,18 @@ func take_hit(amount: int) -> void:
 			if child.get_script() == PULSE:
 				child.queue_free()
 		NarrativeManager.trigger(victory_story)
+	elif _oru_sprite:
+		_oru_sprite.stop()
+		_play_oru(&"hurt", 0.20)
 	queue_redraw()
+
+func _play_oru(clip: StringName, duration := 0.0) -> void:
+	if not _oru_sprite:
+		return
+	var speed := 1.0
+	if duration > 0.0:
+		speed = ORU_FRAMES.get_frame_count(clip) / (ORU_FRAMES.get_animation_speed(clip) * duration)
+	_oru_sprite.play(clip, speed)
 
 func state_label() -> String:
 	if mode == "rest":
@@ -175,6 +213,10 @@ func _draw_attack_cue() -> void:
 			CrystalCues.burst(self, origin, direction, minf(1.0, progress * 2.6))
 
 func _draw() -> void:
+	if _oru_sprite:
+		if mode == "warning" or mode == "attack":
+			_draw_attack_cue()
+		return
 	var color := Color("79d9d3") if mode == "rest" else Color("998ce3")
 	if mode == "defeated":
 		color = Color("556b87")
