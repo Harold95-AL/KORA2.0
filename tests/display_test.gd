@@ -1,5 +1,6 @@
 extends SceneTree
 ## Ejecutar con renderizado para comprobar la ventana real y tomar capturas.
+const BASE := Vector2i(640, 360)
 var failures := 0
 var gm: Node
 var ui: Node
@@ -20,20 +21,22 @@ func capture(label: String) -> void:
 	await frames()
 	await RenderingServer.frame_post_draw
 	var screenshot := root.get_texture().get_image()
-	var ratio := minf(root.size.x/1920.0,root.size.y/1080.0)
-	var content_size := Vector2i(Vector2(1920,1080)*ratio)
-	check(screenshot.get_size()==content_size,"Render nativo del área 16:9 " + str(root.size))
-	screenshot.save_png("res://.local/1080-"+label+".png")
+	check(screenshot.get_size() == BASE, "Viewport de píxel entero " + str(root.size))
+	screenshot.save_png("res://.local/pantalla-" + label + ".png")
 
 func contained(control: Control) -> bool:
-	return Rect2(Vector2.ZERO,Vector2(1920,1080)).encloses(control.get_global_rect())
+	return Rect2(Vector2.ZERO, Vector2(BASE)).encloses(control.get_global_rect())
 
 func run() -> void:
 	gm = root.get_node("GameManager")
 	ui = root.get_node("GameUI")
+	if DisplayServer.get_name() == "headless":
+		push_error("La prueba de pantalla requiere el renderizador")
+		quit(1)
+		return
 	gm.instant_transitions = true
-	check(root.content_scale_size==Vector2i(1920,1080),"Base 1920 × 1080")
-	check(root.content_scale_mode==Window.CONTENT_SCALE_MODE_CANVAS_ITEMS,"Render del canvas a resolución de ventana")
+	check(root.content_scale_size == BASE, "Base 640 × 360")
+	check(root.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT, "Escalado del viewport")
 	for resolution in [Vector2i(1920,1080),Vector2i(1280,720),Vector2i(960,540),Vector2i(800,600),Vector2i(640,360)]:
 		root.size = resolution
 		await frames()
@@ -41,7 +44,7 @@ func run() -> void:
 		await frames()
 		var tag := "%dx%d" % [resolution.x,resolution.y]
 		check(contained(current_scene.get_node("NewGame")) and contained(current_scene.get_node("Footer")),"Menú contenido " + tag)
-		check(current_scene.get_node("Title").get_theme_font_size("font_size")==120,"Fuente nativa del título")
+		check(current_scene.get_node("Title").get_theme_font_size("font_size") % 8 == 0, "Título alineado al tamaño nativo de la fuente")
 		await capture("menu-"+tag)
 		ui.show_selector()
 		await frames()
@@ -55,14 +58,15 @@ func run() -> void:
 		player.position = Vector2(182,320)
 		player.velocity = Vector2.ZERO
 		player._update_camera()
-		check(player.get_node("Camera2D").zoom==Vector2(4.5,4.5),"Encuadre estable " + tag)
-		check(contained(ui.controls) and contained(ui.dash_status),"HUD contenido " + tag)
+		check(player.get_node("Camera2D").zoom == Vector2.ONE * player.visual_scale * 0.5, "Encuadre estable " + tag)
+		check(contained(ui.energy_status) and contained(ui.dash_status), "HUD contenido " + tag)
 		await capture("juego-"+tag)
 		var dialogue: Dictionary = root.get_node("NarrativeManager").content["STORY_15"]
 		ui.dialogue(dialogue.title,dialogue.lines,true)
 		await frames()
 		check(ui.dialogue_panel.visible and contained(ui.dialogue_panel),"Diálogo visible y contenido " + tag)
-		check(ui.dialogue_text.get_line_count()<=ui.dialogue_text.get_visible_line_count(),"Texto del diálogo completo " + tag)
+		var body: Label = ui.dialogue_panel.body
+		check(body.get_line_count() <= body.get_visible_line_count(), "Texto del diálogo completo " + tag)
 		await capture("dialogo-"+tag)
 		ui.clear_dialogues()
 	gm.campaign_active = false

@@ -12,11 +12,13 @@ var patrol_total := 0
 var patrol_remaining: Dictionary[Node2D, Vector2] = {}
 var entry_position := Vector2.ZERO
 const PUZZLE_ORDER: Array[int] = [1, 3, 2]
+var _objective_entities: Dictionary[String, Node2D] = {}
+var _resonators: Dictionary[int, Node2D] = {}
 
 func _ready() -> void:
 	entry_position = player.global_position
 	player.global_position = GameManager.enter_section(section_index, entry_position)
-	_register_patrols()
+	_register_entities()
 	player.spawn_position = player.global_position
 	player.respawn_y = bounds.end.y + 100.0
 	var camera: Camera2D = $Player/Camera2D
@@ -31,8 +33,12 @@ func _ready() -> void:
 	if not entry_hint.is_empty():
 		GameUI.toast(entry_hint, 7.0)
 
-func _register_patrols() -> void:
+func _register_entities() -> void:
 	for entity in $Entities.get_children():
+		if "state_key" in entity and not entity.state_key.is_empty():
+			_objective_entities[entity.state_key] = entity
+		if "order" in entity and entity.order > 0:
+			_resonators[entity.order] = entity
 		if not entity.has_signal("defeated") or not entity.is_in_group("enemies"):
 			continue
 		var enemy := entity as Node2D
@@ -56,10 +62,24 @@ func _patrol_defeated(enemy: Node2D, key: String) -> void:
 func remaining_patrols() -> int:
 	return patrol_remaining.size()
 
-func last_patrol() -> Node2D:
-	if patrol_remaining.size() != 1:
-		return null
-	return patrol_remaining.keys().front()
+func nearest_patrol(origin: Vector2) -> Node2D:
+	var closest: Node2D
+	var distance := INF
+	for enemy in patrol_remaining:
+		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion():
+			continue
+		var candidate := origin.distance_squared_to(enemy.global_position)
+		if candidate < distance:
+			distance = candidate
+			closest = enemy
+	return closest
+
+func objective_target(key: String) -> Node2D:
+	if key == "sequence" and puzzle_progress < PUZZLE_ORDER.size():
+		return _resonators.get(PUZZLE_ORDER[puzzle_progress])
+	if key == "exit":
+		return get_node_or_null("Entities/Exit")
+	return _objective_entities.get(key)
 
 func combat_return_position() -> Vector2:
 	# El descenso 3.3 avanza en vertical; los demás recorridos avanzan hacia la derecha.
@@ -80,7 +100,6 @@ func resonate(order: int) -> void:
 		return
 	if order == PUZZLE_ORDER[puzzle_progress]:
 		puzzle_progress += 1
-		GameUI.toast("Resonancia %d/3 · I → III → II" % puzzle_progress)
 		if puzzle_progress == 3:
 			GameManager.set_key("sequence")
 			NarrativeManager.trigger("PUZZLE_DONE")

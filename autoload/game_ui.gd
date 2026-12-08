@@ -2,42 +2,38 @@ extends CanvasLayer
 ## Interfaz compartida. Funciona durante pausa, transición y diálogos manuales.
 var prompt_pad := false
 var return_focus: Control
-var prompt_card: Panel
+var prompt_row: HBoxContainer
+var prompt_key: Label
 var prompt_target: Node2D
 var prompt_tween: Tween
 var hud: Control
-const TransmissionPanel = preload("res://scripts/ui/transmission_panel.gd")
-var mission := TransmissionPanel.new()
-var heading: Label
+const TextStyle := preload("res://scripts/ui/gameplay_text.gd")
+const EchoDialogue := preload("res://scripts/ui/echo_dialogue.gd")
+var objectives := preload("res://scripts/ui/objective_tracker.gd").new()
 var energy_status: Label
-var objective: Label
-var tasks: Label
-var combat_status: Label
-var patrol_marker := preload("res://scripts/ui/patrol_marker.gd").new()
 var prompt: Label
-var controls: Label
 var notice: Label
-var boss_bar: ProgressBar
-var boss_title: Label
+var checkpoint_label: Label
+var checkpoint_anchor: Node2D
+var checkpoint_time := 0.0
+const CHECKPOINT_DURATION := 1.9
+var boss_bar := preload("res://scripts/ui/boss_health.gd").new()
 var overlay: Control
 var overlay_list: VBoxContainer
-var dialogue_panel: Panel
-var dialogue_title: Label
-var dialogue_text: Label
-var dialogue_hint: Label
+var dialogue_panel: EchoDialogue
+var dialogue_tween: Tween
 var veil: ColorRect
 var pending: Array[Dictionary] = []
 var current: Dictionary = {}
 var line_index := 0
 var line_time: float = 0.0
 var notice_time: float = 0.0
+var notices: Array[Dictionary] = []
 var nearest: Node2D
 var dash_status: Label
 var suit := preload("res://scripts/ui/suit_meter.gd").new()
-var banner: Panel
 var notice_duration := 0.0
 var result_open := false
-var last_zone := -1
 
 func _ready() -> void:
 	get_tree().node_added.connect(_decorate_button)
@@ -46,65 +42,40 @@ func _ready() -> void:
 	hud = Control.new()
 	add_child(hud)
 	var top := _panel(hud, Rect2(6, 6, 108, 34), Color("0c1525"))
-	mission.kind = TransmissionPanel.Kind.MISSION
-	hud.add_child(mission)
-	mission.position = Vector2(120, 6)
-	mission.size = Vector2(286, 39)
+	top.add_theme_stylebox_override("panel", preload("res://resources/ui/astral_thin_frame.tres"))
+	objectives.name = "Objetivos"
+	hud.add_child(objectives)
 	top.add_child(suit)
 	suit.position = Vector2(7,3)
-	heading = _label(mission, Rect2(20, 2, 225, 11), 9, Color("8ce5dc"))
 	energy_status = _label(top, Rect2(4, 21, 48, 11), 9, Color("8ce5dc"))
 	energy_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dash_status = _label(top,Rect2(48,21,54,11),8,Color("8ce5dc"))
 	dash_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	objective = _label(mission, Rect2(6, 14, 274, 11), 9)
-	tasks = _label(mission, Rect2(6, 26, 274, 11), 7, Color("b1bed3"))
-	var combat_panel := TransmissionPanel.new()
-	hud.add_child(combat_panel)
-	combat_panel.position = Vector2(414, 6)
-	combat_panel.size = Vector2(132, 18)
-	combat_status = _label(combat_panel, Rect2(7, 3, 118, 12), 8, Color("ffcf95"))
-	patrol_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	patrol_marker.hide()
-	hud.add_child(patrol_marker)
-	var bottom := _panel(hud, Rect2(0, 342, 640, 18), Color("0c1525"))
-	controls = _label(bottom, Rect2(10, 1, 625, 16), 8)
-	bottom.hide()
-	controls.text = "A/D mover · Espacio salto · J ataque · I fuerte · K dash · L bloqueo · F usar · Tab archivo · Esc pausa · F1 secciones"
-	prompt_card = TransmissionPanel.new()
-	hud.add_child(prompt_card)
-	prompt_card.size = Vector2(140,18)
-	prompt_card.modulate.a = 0
-	prompt = _label(prompt_card, Rect2(4, 2, 132, 15), 8, Color("fff0bb"))
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	banner = TransmissionPanel.new()
-	hud.add_child(banner)
-	banner.position = Vector2(170,48)
-	banner.size = Vector2(300,18)
-	notice = _label(banner, Rect2(4, 3, 292, 14), 10, Color("aee9ff"))
-	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	boss_bar = ProgressBar.new()
-	boss_bar.position = Vector2(220, 76)
-	boss_bar.size = Vector2(200, 8)
-	boss_bar.show_percentage = false
-	var bar_background := StyleBoxFlat.new()
-	bar_background.bg_color = Color("29374e")
-	var bar_fill := StyleBoxFlat.new()
-	bar_fill.bg_color = Color("ec929c")
-	boss_bar.add_theme_stylebox_override("background", bar_background)
-	boss_bar.add_theme_stylebox_override("fill", bar_fill)
+	prompt_row = HBoxContainer.new()
+	prompt_row.name = "InteracciónCercana"
+	prompt_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prompt_row.add_theme_constant_override("separation", 5)
+	prompt_row.modulate.a = 0
+	prompt_row.hide()
+	hud.add_child(prompt_row)
+	var keycap := TextStyle.keycap("F")
+	prompt_key = keycap.get_child(0) as Label
+	prompt_row.add_child(keycap)
+	prompt = TextStyle.label("")
+	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	prompt_row.add_child(prompt)
+	notice = TextStyle.label("", 8, Color("b4e8e2"))
+	notice.name = "AvisoBreve"
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice.hide()
+	hud.add_child(notice)
+	checkpoint_label = TextStyle.label("ENERGÍA RESTAURADA", 8, Color("baffea"))
+	checkpoint_label.name = "PulsoDeBaliza"
+	checkpoint_label.hide()
+	hud.add_child(checkpoint_label)
 	hud.add_child(boss_bar)
-	boss_title = _label(hud, Rect2(140, 58, 360, 16), 10, Color("ffbbbf"))
-	boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	dialogue_panel = TransmissionPanel.new()
-	dialogue_panel.set("kind", TransmissionPanel.Kind.RADIO)
+	dialogue_panel = EchoDialogue.new()
 	add_child(dialogue_panel)
-	dialogue_panel.position = Vector2(117,260)
-	dialogue_panel.size = Vector2(406,77)
-	dialogue_title = _label(dialogue_panel, Rect2(21, 3, 368, 12), 11, Color("83e3d7"))
-	dialogue_text = _label(dialogue_panel, Rect2(8, 17, 390, 44), 16)
-	dialogue_hint = _label(dialogue_panel, Rect2(8, 62, 390, 12), 8, Color("acb9d0"))
-	dialogue_panel.hide()
 	overlay = Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -178,47 +149,20 @@ func _process(delta: float) -> void:
 		if is_instance_valid(explorer):
 			dash_status.text = "ATERRIZA" if explorer.air_dash_spent else ("%.1f s" % maxf(0,explorer.motion.dash_cooldown) if explorer.motion.dash_cooldown>0 else "LISTO")
 			suit.update_meter(0.0 if get_tree().paused else delta, 1.0-explorer.motion.dash_cooldown/0.4, explorer.air_dash_spent)
-	if notice_time > 0.0 and not get_tree().paused:
-		notice_time -= delta
-	notice.visible = notice_time > 0.0 and current.is_empty()
-	banner.visible = notice.visible
-	var opacity := clampf(minf(notice_duration-notice_time, notice_time)/0.16, 0, 1)
-	banner.modulate.a = opacity
-	banner.position.y = roundf(48 - 5*(1-opacity))
-	dialogue_panel.visible = not current.is_empty() and not overlay.visible
 	if not current.is_empty() and not bool(current["blocking"]) and not overlay.visible:
 		line_time -= delta
 		if line_time <= 0.0:
-			advance_dialogue()
+			_advance_reading()
+	dialogue_panel.visible = not current.is_empty() and not overlay.visible and not GameManager.transitioning
+	_update_checkpoint_feedback(delta)
+	var boss := get_tree().get_first_node_in_group("active_boss") if hud.visible and not GameManager.transitioning and not overlay.visible else null
+	boss_bar.update_boss(boss, delta)
+	objectives.suspend_announcement(boss_bar.visible or dialogue_panel.visible or overlay.visible or GameManager.transitioning)
 	if not GameManager.campaign_active or GameManager.section_index < 0:
-		patrol_marker.hide()
+		objectives.reset()
+		_update_notices(false, delta)
 		return
-	var section: Dictionary = GameManager.sections[GameManager.section_index]
-	if last_zone != GameManager.section_index:
-		last_zone = GameManager.section_index
-		toast(section["id"] + "  /  " + section["title"], 2.5)
-	heading.text = "%s  ·  %s" % [section["id"], section["title"]]
 	energy_status.text = "PV %d/%d" % [GameManager.health, GameManager.MAX_HEALTH]
-	objective.text = section["objective"]
-	var remaining: Array[String] = []
-	for task in section["tasks"]:
-		if not GameManager.has_key(task["key"]):
-			remaining.append(task["label"])
-	var count: int = section["tasks"].size()
-	if mission.total != count or mission.completed != count - remaining.size():
-		mission.total = count
-		mission.completed = count - remaining.size()
-		mission.queue_redraw()
-	tasks.text = "› " + remaining[0] if not remaining.is_empty() else "Objetivo cumplido · Busca la salida →"
-	var level := get_tree().current_scene
-	combat_status.get_parent().visible = is_instance_valid(level) and level.has_method("remaining_patrols")
-	patrol_marker.show_target(level.last_patrol() if combat_status.get_parent().visible and current.is_empty() and not overlay.visible else null)
-	if combat_status.get_parent().visible:
-		var patrols: int = level.remaining_patrols()
-		combat_status.text = "SELLO · %d/%d" % [level.patrol_total - patrols, level.patrol_total] if patrols > 0 else "SELLO LIBERADO"
-		combat_status.modulate = Color.WHITE if patrols > 0 else Color("8ce5dc")
-		if remaining.is_empty() and patrols > 0:
-			tasks.text = "› Derrota a los enemigos para abrir la salida"
 	nearest = null
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	var distance := INF
@@ -229,62 +173,112 @@ func _process(delta: float) -> void:
 				if value < distance:
 					distance = value
 					nearest = candidate
-	var target := nearest if current.is_empty() and not overlay.visible else null
-	if target != prompt_target or (not is_instance_valid(target) and prompt_card.modulate.a > 0 and not (prompt_tween and prompt_tween.is_running())):
+	_update_prompt()
+	var level := get_tree().current_scene
+	if boss_bar.visible or get_tree().paused or GameManager.transitioning or not is_instance_valid(level) or not level.has_method("objective_target"):
+		objectives.hide()
+	else:
+		var safe_bottom := dialogue_panel.position.y - 12.0 if dialogue_panel.visible else get_viewport().get_visible_rect().size.y - 16.0
+		objectives.update_objective(level, player, 49.0, safe_bottom, delta)
+	_update_notices(not boss_bar.visible and not dialogue_panel.visible and not objectives.is_announcing() and not overlay.visible and not GameManager.transitioning, delta)
+
+func _update_prompt() -> void:
+	var target := nearest if current.is_empty() and not overlay.visible and not GameManager.transitioning else null
+	if target != prompt_target or (not is_instance_valid(target) and prompt_row.visible and not (prompt_tween and prompt_tween.is_running())):
 		prompt_target = target
-		if prompt_tween: prompt_tween.kill()
+		if prompt_tween:
+			prompt_tween.kill()
+		prompt_row.show()
 		prompt_tween = create_tween()
-		prompt_tween.tween_property(prompt_card,"modulate:a",1.0 if is_instance_valid(target) else 0.0,0.15)
-	if is_instance_valid(target):
-		prompt.text = ("[Y]  " if prompt_pad else "[F]  ") + target.title
-		prompt_card.size.y = maxf(18,prompt.get_minimum_size().y+5)
-		prompt_card.position = (target.get_global_transform_with_canvas().origin - Vector2(70,48+roundf(sin(Time.get_ticks_msec()*0.004)))).clamp(Vector2(3,52),get_viewport().get_visible_rect().size-prompt_card.size-Vector2(3,3)).round()
-	var boss := get_tree().get_first_node_in_group("active_boss")
-	boss_bar.visible = is_instance_valid(boss)
-	boss_title.visible = is_instance_valid(boss)
-	if is_instance_valid(boss):
-		boss_bar.max_value = boss.max_health
-		boss_bar.value = boss.health
-		boss_title.text = "%s · FASE %d · %s" % [boss.display_name, boss.phase, boss.state_label()]
+		prompt_tween.tween_property(prompt_row, "modulate:a", 1.0 if is_instance_valid(target) else 0.0, 0.16)
+		if not is_instance_valid(target):
+			prompt_tween.tween_callback(prompt_row.hide)
+	if not is_instance_valid(target):
+		return
+	var key := "Y" if prompt_pad else "F"
+	if prompt.text != target.title or prompt_key.text != key:
+		prompt.text = target.title
+		prompt_key.text = key
+		prompt_row.reset_size()
+	var lift: float = target.interaction_prompt_height() if target.has_method("interaction_prompt_height") else 51.0
+	var point := target.get_global_transform_with_canvas() * Vector2(0, -lift)
+	var view := get_viewport().get_visible_rect().size
+	var offset := Vector2(prompt_row.size.x * 0.5, prompt_row.size.y + 3.0 * prompt_row.modulate.a)
+	prompt_row.position = (point - offset).clamp(Vector2(6, 62), view - prompt_row.size - Vector2(6, 12)).round()
+
+func world_hints_allowed() -> bool:
+	return hud.visible and current.is_empty() and not overlay.visible and not GameManager.transitioning and not prompt_row.visible
+
+func checkpoint_feedback(anchor: Node2D) -> void:
+	checkpoint_anchor = anchor
+	checkpoint_time = CHECKPOINT_DURATION
+
+func _update_checkpoint_feedback(delta: float) -> void:
+	checkpoint_label.hide()
+	if not is_instance_valid(checkpoint_anchor) or checkpoint_time <= 0.0 or GameManager.transitioning or overlay.visible:
+		return
+	if not get_tree().paused:
+		checkpoint_time = maxf(0.0, checkpoint_time - delta)
+	var progress := 1.0 - checkpoint_time / CHECKPOINT_DURATION
+	var point := checkpoint_anchor.get_global_transform_with_canvas() * Vector2(0, -73 - 7.0 * progress)
+	var viewport := get_viewport().get_visible_rect().size
+	checkpoint_label.position = (point - Vector2(checkpoint_label.size.x * 0.5, 8)).round()
+	checkpoint_label.modulate.a = minf(smoothstep(0.0, 0.1, progress), 1.0 - smoothstep(0.62, 1.0, progress))
+	checkpoint_label.visible = current.is_empty() and Rect2(Vector2(16, 52), viewport - Vector2(32, 72)).has_point(point)
+
+func _update_notices(allowed: bool, delta: float) -> void:
+	notice.hide()
+	if not allowed or get_tree().paused:
+		return
+	if notice_time <= 0.0:
+		if notices.is_empty():
+			return
+		var next: Dictionary = notices.pop_front()
+		notice.text = next.text
+		notice_duration = next.duration
+		notice_time = notice_duration
+	var width := get_viewport().get_visible_rect().size.x
+	notice.position = Vector2(maxf(120.0, width - 297.0), 38.0)
+	notice.size = Vector2(width - notice.position.x - 12.0, 0.0)
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	notice_time = maxf(0.0, notice_time - delta)
+	notice.modulate.a = clampf(minf(notice_duration - notice_time, notice_time) / 0.16, 0.0, 1.0)
+	notice.show()
 
 func toast(text: String, seconds: float = 3.5) -> void:
-	notice.text = text
-	notice_time = seconds
-	notice_duration = seconds
+	if (notice_time > 0.0 and notice.text == text) or notices.any(func(entry: Dictionary): return entry.text == text):
+		return
+	notices.append({"text": text, "duration": seconds})
 
 func interact_nearest() -> void:
-	if is_instance_valid(nearest) and not overlay.visible and (current.is_empty() or not bool(current["blocking"])) and not GameManager.transitioning:
+	if is_instance_valid(nearest) and nearest.can_interact() and not overlay.visible and current.is_empty() and not GameManager.transitioning:
 		nearest.interact()
 
 func dialogue(title: String, lines: Array, blocking: bool, reading_record := false) -> void:
-	var pages: Array[String] = []
-	var font := dialogue_text.get_theme_font("font")
-	for paragraph in lines:
-		var rows: Array[String] = []
-		var row := ""
-		for word in str(paragraph).split(" ", false):
-			var candidate := word if row.is_empty() else row + " " + word
-			if font.get_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 386 and not row.is_empty():
-				rows.append(row)
-				row = word
-				if rows.size() == 2:
-					pages.append("\n".join(rows))
-					rows.clear()
-			else:
-				row = candidate
-		rows.append(row)
-		pages.append("\n".join(rows))
+	var pages := dialogue_panel.paginate(lines)
+	if pages.is_empty():
+		return
 	var dialogue_entry := {"title": title, "lines": pages, "blocking": blocking}
+	var interrupt := blocking and not current.is_empty() and not bool(current["blocking"])
+	if interrupt:
+		current["lines"] = current["lines"].slice(line_index)
+		pending.push_front(current)
 	if reading_record:
 		pending.push_front(dialogue_entry)
+	elif blocking:
+		var position_in_queue := 0
+		while position_in_queue < pending.size() and bool(pending[position_in_queue]["blocking"]):
+			position_in_queue += 1
+		pending.insert(position_in_queue, dialogue_entry)
 	else:
 		pending.append(dialogue_entry)
-	if current.is_empty() or (reading_record and not bool(current["blocking"])):
+	if current.is_empty() or interrupt:
 		_next_dialogue()
 
 func _next_dialogue() -> void:
 	if pending.is_empty():
 		current = {}
+		dialogue_panel.hide()
 		_sync_pause()
 		return
 	current = pending.pop_front()
@@ -293,13 +287,19 @@ func _next_dialogue() -> void:
 	_sync_pause()
 
 func _show_line() -> void:
+	if dialogue_tween:
+		dialogue_tween.kill()
 	dialogue_panel.modulate.a = 0
-	create_tween().tween_property(dialogue_panel,"modulate:a",1.0,0.15)
-	dialogue_title.text = current["title"]
-	dialogue_text.text = current["lines"][line_index]
-	var action := "cerrar" if line_index + 1 == current["lines"].size() else "siguiente"
-	dialogue_hint.text = "F / Enter / Y: %s · Esc / B: cerrar   %d/%d" % [action, line_index + 1, current["lines"].size()] if current["blocking"] else "LUMA · transmisión en movimiento"
-	line_time = maxf(4.5, float(dialogue_text.text.length()) * 0.045)
+	dialogue_tween = create_tween()
+	dialogue_tween.tween_property(dialogue_panel, "modulate:a", 1.0, 0.14)
+	dialogue_panel.visible = not overlay.visible and not GameManager.transitioning
+	line_time = dialogue_panel.set_page(current["title"], current["lines"][line_index], line_index, current["lines"].size(), current["blocking"])
+
+func _advance_reading() -> void:
+	if dialogue_panel.scroll_or_advance():
+		advance_dialogue()
+	else:
+		line_time = 4.5
 
 func advance_dialogue() -> void:
 	if current.is_empty():
@@ -313,8 +313,13 @@ func advance_dialogue() -> void:
 
 func clear_dialogues() -> void:
 	pending.clear()
+	notices.clear()
 	current = {}
 	notice_time = 0.0
+	checkpoint_anchor = null
+	checkpoint_time = 0.0
+	dialogue_panel.hide()
+	notice.hide()
 	_sync_pause()
 
 func _sync_pause() -> void:
@@ -363,7 +368,7 @@ func show_options() -> void:
 	_begin_overlay("OPCIONES")
 	var guide := Label.new()
 	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guide.text = "A/D  Mover     Espacio  Saltar     K  Dash    L  Bloquear\nJ  Ataque     I  Fuerte     F  Usar     Tab  Archivo"
+	guide.text = "A/D  Mover     Espacio  Saltar     K  Dash    L  Bloquear\nJ  Ataque     I  Fuerte     F  Usar     Tab  Archivo     M  Objetivo"
 	guide.text += "\nMando: cruceta para navegar · A aceptar · B volver · Y usar"
 	overlay_list.add_child(guide)
 	var volume := roundi(db_to_linear(AudioServer.get_bus_volume_db(0))*10)
@@ -448,8 +453,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton:
 		prompt_pad = true
 		if event.pressed and event.button_index == JOY_BUTTON_Y and not overlay.visible and not GameManager.transitioning:
-			if not current.is_empty() and bool(current["blocking"]):
-				advance_dialogue()
+			if not current.is_empty():
+				_advance_reading()
 				get_viewport().set_input_as_handled()
 			elif hud.visible and is_instance_valid(nearest):
 				interact_nearest()
@@ -460,9 +465,14 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if GameManager.transitioning or result_open:
 		return
+	if GameManager.campaign_active and not get_tree().paused and event is InputEventKey:
+		if event.physical_keycode == KEY_M and event.pressed and not event.echo:
+			objectives.remind()
+			get_viewport().set_input_as_handled()
+			return
 	if not current.is_empty() and not overlay.visible:
 		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
-			advance_dialogue()
+			_advance_reading()
 			get_viewport().set_input_as_handled()
 		elif (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_START and event.pressed)):
 			current = {}

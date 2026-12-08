@@ -20,7 +20,8 @@ func _ready() -> void:
 func connect_cloud_progress() -> void:
 	if _cloud != null or not OS.has_feature("web"):
 		return
-	_cloud = JavaScriptBridge.get_interface("KoraCloud")
+	var browser := JavaScriptBridge.get_interface("window")
+	_cloud = browser.KoraCloud
 	if _cloud == null:
 		return
 	var snapshot := str(_cloud.loadSave())
@@ -136,7 +137,6 @@ func checkpoint(position: Vector2) -> void:
 	checkpoints[str(section_index)] = position
 	save_progress()
 	health = MAX_HEALTH
-	GameUI.toast("CHECKPOINT · Energía restaurada", 2.5)
 
 func damage(amount: int) -> void:
 	if transitioning or not campaign_active:

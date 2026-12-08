@@ -61,24 +61,15 @@ func toggle_fullscreen() -> void:
 		get_viewport().set_input_as_handled()
 
 func _process(_delta: float) -> void:
-	var candidates: Array = []
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if not is_instance_valid(player):
-		return
-	var feet := player.get_global_transform_with_canvas().origin
+	var player := get_tree().get_first_node_in_group("player") as KoraPlayer
+	var allow_hints := is_instance_valid(player) and GameUI.world_hints_allowed()
+	var closest: Control
+	var best := INF
+	if allow_hints:
+		for plate in plates.get_children():
+			var distance: float = plate.score(player)
+			if distance < best:
+				best = distance
+				closest = plate
 	for plate in plates.get_children():
-		if plate.visible:
-			candidates.append(plate)
-	candidates.sort_custom(func(a, b):
-		return a.position.distance_squared_to(feet) < b.position.distance_squared_to(feet))
-	var occupied: Array[Rect2] = []
-	for plate in candidates:
-		var area: Rect2 = plate.get_global_rect().grow(2)
-		var blocked := false
-		for other in occupied:
-			if area.intersects(other):
-				blocked = true
-				break
-		plate.modulate.a = 0.0 if blocked else 1.0
-		if not blocked:
-			occupied.append(area)
+		plate.present(closest == plate, GameUI.prompt_pad)

@@ -6,6 +6,7 @@ const PULSE = preload("res://scripts/entities/projectile.gd")
 const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
 const DUELIST_FRAMES = preload("res://assets/sprites/enemies/section_1/duelist/frames.tres")
 const RANGED_FRAMES = preload("res://assets/sprites/enemies/section_1/ranged/frames.tres")
+const BRUTE_FRAMES = preload("res://assets/sprites/enemies/brute/frames.tres")
 const ATTACK_DURATION := 0.22
 static var sprite_variants: Dictionary[String, SpriteFrames] = {}
 @export var max_health := 110
@@ -33,20 +34,23 @@ func _ready() -> void:
 	add_to_group("enemies")
 	health = max_health
 	origin_x = position.x
+	if attack_style == "brute":
+		_setup_sprite(BRUTE_FRAMES)
+		return
 	var ancestor := get_parent()
 	while ancestor:
 		var level_name := ancestor.scene_file_path.get_file()
 		if level_name.begins_with("Level_"):
-			_setup_sprite(level_name.get_slice("_", 1).to_int())
+			var section := level_name.get_slice("_", 1).to_int()
+			if section >= 1 and section <= 4 and attack_style in ["duelist", "ranged"]:
+				_setup_sprite(_sprite_frames_for(section, attack_style))
 			return
 		ancestor = ancestor.get_parent()
 
-func _setup_sprite(section: int) -> void:
-	if section < 1 or section > 4 or attack_style not in ["duelist", "ranged"]:
-		return
+func _setup_sprite(frames: SpriteFrames) -> void:
 	combat_sprite = AnimatedSprite2D.new()
 	combat_sprite.name = "CombatSprite"
-	combat_sprite.sprite_frames = _sprite_frames_for(section, attack_style)
+	combat_sprite.sprite_frames = frames
 	combat_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	combat_sprite.position.y = -23
 	if attack_style == "ranged":
@@ -232,6 +236,15 @@ func _draw() -> void:
 		draw_circle(Vector2(8*direction,-23),3,Color("182438"))
 	else:
 		combat_sprite.modulate = Color(1.35, 1.35, 1.35) if flash > 0 and mode in ["warning", "attack"] else Color.WHITE
-	if attack_style=="brute" and mode!="rest": draw_line(Vector2(direction*21,-32),Vector2(direction*21,-3),Color("e1eafa"),4)
-	draw_line(Vector2(-18,-43),Vector2(-18+36.0*health/max_health,-43),Color("f4c2a3"),3)
+	var bar_y := -50.0 if attack_style == "brute" else -43.0
+	if attack_style == "brute":
+		var center := Vector2(direction * 24, bar_y)
+		var guard_color := Color("7bedbd") if mode == "rest" else Color("c4e7fa")
+		var diamond := PackedVector2Array([center + Vector2(-3, 0), center + Vector2(0, -3),
+			center + Vector2(3, 0), center + Vector2(0, 3), center + Vector2(-3, 0)])
+		draw_polyline(diamond, Color("182438"), 3)
+		draw_polyline(diamond, guard_color, 1)
+		if mode != "rest":
+			draw_rect(Rect2(center - Vector2.ONE, Vector2(2, 2)), guard_color)
+	draw_line(Vector2(-18, bar_y), Vector2(-18 + 36.0 * health / max_health, bar_y), Color("f4c2a3"), 3)
 	_draw_attack_cue()

@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/entities/Hazard.tscn" id="Hazard"]
 [ext_resource type="PackedScene" path="res://scenes/entities/InteractiveTerminal.tscn" id="InteractiveTerminal"]
 [ext_resource type="PackedScene" path="res://scenes/entities/LevelExit.tscn" id="LevelExit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/salida_bloqueada.png" id="exit_locked"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/salida_abierta.png" id="exit_open"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/kora/seccion_4/camara.png" id="art_camara"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/memoria.png" id="art_memoria"]
@@ -21,7 +23,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/regulador.png" id="art_regulador"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/testigo.png" id="art_testigo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/pinchos_eshar.png" id="art_pinchos"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_4/portal.png" id="art_portal"]
 
 
 [ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/kora/seccion_4/medio_camara.png" id="art_medio_camara"]
@@ -617,7 +618,8 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = ExtResource("WorldPlate")
 
 [node name="Exit" parent="Entities" instance=ExtResource("LevelExit")]
-arch_texture = ExtResource("art_portal")
+locked_texture = ExtResource("exit_locked")
+open_texture = ExtResource("exit_open")
 position = Vector2(4860, 320)
 required_keys = PackedStringArray("ayen_last", "console", "phase")
 

@@ -17,7 +17,10 @@ func _ready() -> void:
 	$Label.text = title
 
 func can_interact() -> bool:
-	return is_instance_valid(player) and player.global_position.distance_to(global_position) < 58.0
+	if not is_instance_valid(player):
+		return false
+	var distance := player.global_position - global_position
+	return absf(distance.x) <= 78.0 and distance.y >= -112.0 and distance.y <= 40.0
 
 func interact() -> void:
 	if not GameManager.requirements_met(required_keys):
@@ -55,7 +58,4 @@ func _draw() -> void:
 		draw_texture(crystal_jewel, Vector2(-crystal_jewel.get_width() * 0.5, -art.get_height() - crystal_jewel.get_height()), color)
 	else:
 		draw_texture(preload("res://assets/sprites/tecnologia/terminal.png"), Vector2(-13,-27))
-	if can_interact():
-		draw_rect(Rect2(-1,-58,2,6), color.lightened(0.4))
-		draw_rect(Rect2(-3,-56,6,2), color.lightened(0.4))
 

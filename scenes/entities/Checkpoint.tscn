@@ -1,5 +1,4 @@
-[gd_scene load_steps=32 format=3]
-[ext_resource type="StyleBox" path="res://resources/ui/world_text_plate.tres" id="WorldPlate"]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/entities/checkpoint.gd" id="1"]
 
@@ -127,13 +126,3 @@ centered = false
 position = Vector2(-32, -64)
 sprite_frames = SubResource("frames")
 animation = &"reposo"
-
-[node name="Label" type="Label" parent="."]
-offset_left = -100.0
-offset_top = -83.0
-offset_right = 100.0
-offset_bottom = -57.0
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = ExtResource("WorldPlate")
-text = "CHECKPOINT"

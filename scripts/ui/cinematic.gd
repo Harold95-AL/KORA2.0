@@ -32,7 +32,11 @@ func _show() -> void:
 	create_tween().tween_property($Text,"modulate:a",1.0,0.16)
 	$Heading.text = pages[index]["title"]
 	$Text.text = pages[index]["text"]
-	$Next.text = "Volver al menú" if epilogue and index == pages.size() - 1 else "Continuar · F / Enter"
+	var credits := epilogue and index == pages.size() - 1
+	$Next.text = "Volver al menú" if credits else "Continuar · F / Enter"
+	$Skip.visible = not credits
+	if credits:
+		$Next.grab_focus()
 	$Counter.text = "%d / %d" % [index + 1, pages.size()]
 	if epilogue and index >= 3:
 		NarrativeManager.flags["STORY_20"] = true

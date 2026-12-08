@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://cqnwvwfprr0td" path="res://assets/sprites/tilesets/zona_1/pinchos.png" id="Pinchos"]
 [ext_resource type="Script" uid="uid://8mkqx3yhv60s" path="res://scripts/world/tiled_platform_visual.gd" id="PlatformVisual"]
 [ext_resource type="PackedScene" uid="uid://pawl4dgsefs3" path="res://scenes/player/player.tscn" id="Player"]
-[ext_resource type="Texture2D" uid="uid://c1oaaamc5h3rc" path="res://assets/sprites/tilesets/zona_1/portal.png" id="Portal"]
 [ext_resource type="StyleBox" path="res://resources/ui/world_text_plate.tres" id="WorldPlate"]
 
 [sub_resource type="RectangleShape2D" id="Shape0"]
@@ -728,11 +727,6 @@ active_time = 1.6
 
 [node name="Exit" parent="Entities" unique_id=1369319443 instance=ExtResource("LevelExit")]
 position = Vector2(4660, 320)
-
-[node name="AnilloCristalino" type="Sprite2D" parent="Entities/Exit" unique_id=2081368823]
-texture_filter = 1
-position = Vector2(0, -21)
-texture = ExtResource("Portal")
 
 [node name="Labels" type="Node2D" parent="." unique_id=552143228]
 

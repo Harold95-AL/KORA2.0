@@ -1,7 +1,8 @@
 extends Node2D
 const PULSE = preload("res://scripts/entities/projectile.gd")
 const ORU_FRAMES := preload("res://assets/sprites/enemies/oru/frames.tres")
-const ORU_MOVES := ["arc", "wave", "mark"]
+const SAREN_FRAMES := preload("res://assets/sprites/enemies/saren/frames.tres")
+const MOVES := ["arc", "wave", "mark", "fan"]
 const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
 const ATTACK_DURATION := 0.42
 const RING_EXTENT := Vector2(150, 70)
@@ -27,7 +28,7 @@ var flash: float = 0.0
 var chained_attacks := 0
 var echo_fired := false
 var player: KoraPlayer
-var _oru_sprite: AnimatedSprite2D
+var _boss_sprite: AnimatedSprite2D
 
 func _ready() -> void:
 	health = max_health
@@ -36,19 +37,18 @@ func _ready() -> void:
 		health = 0
 	else:
 		add_to_group("enemies")
-	if not saren:
-		_oru_sprite = AnimatedSprite2D.new()
-		_oru_sprite.name = "OruSprite"
-		_oru_sprite.sprite_frames = ORU_FRAMES
-		_oru_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_oru_sprite.scale = Vector2(0.625, 0.625)
-		_oru_sprite.position.y = -33.0
-		add_child(_oru_sprite)
-		_play_oru(&"idle")
-		if mode == "defeated":
-			_oru_sprite.animation = &"defeat"
-			_oru_sprite.frame = ORU_FRAMES.get_frame_count(&"defeat") - 1
-			_oru_sprite.pause()
+	_boss_sprite = AnimatedSprite2D.new()
+	_boss_sprite.name = "SarenSprite" if saren else "OruSprite"
+	_boss_sprite.sprite_frames = SAREN_FRAMES if saren else ORU_FRAMES
+	_boss_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_boss_sprite.scale = Vector2(0.52, 0.52) if saren else Vector2(0.75, 0.75)
+	_boss_sprite.position.y = -46.0 if saren else -39.0
+	add_child(_boss_sprite)
+	_play_clip(&"idle")
+	if mode == "defeated":
+		_boss_sprite.animation = &"defeat"
+		_boss_sprite.frame = _boss_sprite.sprite_frames.get_frame_count(&"defeat") - 1
+		_boss_sprite.pause()
 
 func _physics_process(delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player") as KoraPlayer
@@ -64,10 +64,13 @@ func _physics_process(delta: float) -> void:
 			NarrativeManager.trigger(intro_story)
 			mode = "rest"
 			timer = 1.0
-			_play_oru(&"vulnerable", 0.56)
+			_play_clip(&"vulnerable", 0.56)
 		return
+	var previous_phase := phase
 	phase = 2 if health <= max_health / 2 else 1
 	if phase == 2 and saren:
+		if previous_phase == 1:
+			_play_clip(&"phase_2", maxf(0.04, minf(timer, 0.58)))
 		for platform in get_tree().get_nodes_in_group("arena_platforms"):
 			platform.unstable = true
 	timer -= delta
@@ -81,8 +84,8 @@ func _physics_process(delta: float) -> void:
 				mode = "attack"
 				timer = ATTACK_DURATION
 				echo_fired = false
-				if _oru_sprite:
-					_play_oru(StringName("attack_" + ORU_MOVES[move_index]), timer)
+				if _boss_sprite:
+					_play_clip(StringName("attack_" + MOVES[move_index]), timer)
 			"attack":
 				move_index = (move_index + 1) % (4 if saren else 3)
 				if phase == 2 and chained_attacks == 0:
@@ -91,7 +94,7 @@ func _physics_process(delta: float) -> void:
 				else:
 					mode = "rest"
 					timer = 0.95 if phase == 1 else 0.70
-					_play_oru(&"vulnerable", 0.48)
+					_play_clip(&"vulnerable", 0.48)
 	if mode == "attack" and move_index == 1 and phase == 2 and timer < 0.20 and not echo_fired:
 		echo_fired = true
 		_fire()
@@ -103,8 +106,8 @@ func _warn() -> void:
 	if move_index == 2: timer = 0.50
 	warning_duration = timer
 	target = player.global_position
-	if _oru_sprite:
-		_play_oru(StringName("charge_" + ORU_MOVES[move_index]), timer)
+	if _boss_sprite:
+		_play_clip(StringName("charge_" + MOVES[move_index]), timer)
 
 func _fire() -> void:
 	match move_index:
@@ -128,8 +131,10 @@ func _spawn(velocity: Vector2, offset: Vector2, ground: bool) -> void:
 	projectile.set_script(PULSE)
 	projectile.velocity = velocity
 	projectile.ground_wave = ground
-	if ground and _oru_sprite:
-		projectile.wave_frames = ORU_FRAMES
+	if ground:
+		projectile.wave_frames = _boss_sprite.sprite_frames
+	elif saren:
+		projectile.shard_frames = SAREN_FRAMES
 	projectile.position = global_position + offset
 	get_tree().current_scene.add_child(projectile)
 
@@ -141,9 +146,9 @@ func take_hit(amount: int) -> void:
 	if health == 0:
 		mode = "defeated"
 		active = false
-		if _oru_sprite:
-			_oru_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
-			_play_oru(&"defeat")
+		if _boss_sprite:
+			_boss_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+			_play_clip(&"defeat")
 		GameManager.set_key(state_key)
 		remove_from_group("active_boss")
 		remove_from_group("enemies")
@@ -153,18 +158,20 @@ func take_hit(amount: int) -> void:
 			if child.get_script() == PULSE:
 				child.queue_free()
 		NarrativeManager.trigger(victory_story)
-	elif _oru_sprite:
-		_oru_sprite.stop()
-		_play_oru(&"hurt", 0.20)
+	elif _boss_sprite and _boss_sprite.animation != &"phase_2":
+		_boss_sprite.stop()
+		_play_clip(&"hurt", 0.20)
 	queue_redraw()
 
-func _play_oru(clip: StringName, duration := 0.0) -> void:
-	if not _oru_sprite:
+func _play_clip(clip: StringName, duration := 0.0) -> void:
+	if not _boss_sprite:
 		return
+	var frames := _boss_sprite.sprite_frames
+	_boss_sprite.self_modulate = Color("edb9ff") if saren and phase == 2 and clip not in [&"phase_2", &"defeat"] else Color.WHITE
 	var speed := 1.0
 	if duration > 0.0:
-		speed = ORU_FRAMES.get_frame_count(clip) / (ORU_FRAMES.get_animation_speed(clip) * duration)
-	_oru_sprite.play(clip, speed)
+		speed = frames.get_frame_count(clip) / (frames.get_animation_speed(clip) * duration)
+	_boss_sprite.play(clip, speed)
 
 func state_label() -> String:
 	if mode == "rest":
@@ -213,19 +220,5 @@ func _draw_attack_cue() -> void:
 			CrystalCues.burst(self, origin, direction, minf(1.0, progress * 2.6))
 
 func _draw() -> void:
-	if _oru_sprite:
-		if mode == "warning" or mode == "attack":
-			_draw_attack_cue()
-		return
-	var color := Color("79d9d3") if mode == "rest" else Color("998ce3")
-	if mode == "defeated":
-		color = Color("556b87")
-	if flash > 0.0:
-		color = Color.WHITE
-	var height := 90.0 if saren else 68.0
-	draw_colored_polygon(PackedVector2Array([Vector2(-30, 0), Vector2(-38, -height * 0.6), Vector2(0, -height), Vector2(38, -height * 0.6), Vector2(30, 0)]), color)
-	draw_circle(Vector2(0, -height * 0.55), 12, Color("1d2e45"))
-	draw_circle(Vector2(0, -height * 0.55), 5, CrystalCues.GOLD if mode == "warning" else Color("e7f7ff"))
 	if mode == "warning" or mode == "attack":
 		_draw_attack_cue()
-

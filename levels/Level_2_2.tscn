@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/entities/EnergyDoor.tscn" id="EnergyDoor"]
 [ext_resource type="PackedScene" path="res://scenes/entities/InteractiveTerminal.tscn" id="InteractiveTerminal"]
 [ext_resource type="PackedScene" path="res://scenes/entities/LevelExit.tscn" id="LevelExit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_2/salida_bloqueada.png" id="exit_locked"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_2/salida_abierta.png" id="exit_open"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/kora/seccion_2/claustro.png" id="valle"]
 [ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/kora/seccion_2/arco-parallax.png" id="medio_santuario"]
@@ -587,7 +589,8 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = ExtResource("WorldPlate")
 
 [node name="Exit" parent="Entities" instance=ExtResource("LevelExit")]
-arch_texture = ExtResource("umbral")
+locked_texture = ExtResource("exit_locked")
+open_texture = ExtResource("exit_open")
 position = Vector2(4860, 320)
 required_keys = PackedStringArray("clue", "sequence", "ayen")
 
