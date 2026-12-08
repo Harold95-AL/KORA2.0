@@ -36,8 +36,7 @@ func save_progress() -> void:
 	if _cloud == null:
 		return
 	var snapshot := _encode_progress()
-	if snapshot != _cloud_snapshot:
-		_cloud.queueSave(snapshot)
+	if snapshot != _cloud_snapshot and bool(_cloud.queueSave(snapshot)):
 		_cloud_snapshot = snapshot
 
 func _encode_progress() -> String:
@@ -65,6 +64,10 @@ func _restore_progress(snapshot: String) -> void:
 	if saved_section < -1 or saved_section >= sections.size() or saved_section != floorf(saved_section):
 		return
 	section_index = int(saved_section)
+	checkpoints.clear()
+	mechanisms.clear()
+	completed.clear()
+	NarrativeManager.reset()
 	for index in range(sections.size()):
 		var key := str(index)
 		var positions: Variant = data.get("checkpoints")
@@ -76,18 +79,25 @@ func _restore_progress(snapshot: String) -> void:
 					checkpoints[key] = checkpoint_position
 		var saved_mechanisms: Variant = data.get("mechanisms")
 		if saved_mechanisms is Dictionary and saved_mechanisms.get(key) is Dictionary:
-			mechanisms[key] = saved_mechanisms[key]
+			mechanisms[key] = _saved_booleans(saved_mechanisms[key])
 		var saved_completed: Variant = data.get("completed")
 		if saved_completed is Array and float(index) in saved_completed:
 			completed.append(index)
 	var flags: Variant = data.get("flags")
 	if flags is Dictionary:
-		NarrativeManager.flags = flags
+		NarrativeManager.flags = _saved_booleans(flags)
 	var records: Variant = data.get("records")
 	if records is Dictionary:
 		for id in records:
-			if NarrativeManager.content.has(id):
+			if NarrativeManager.content.has(id) and records[id] == true:
 				NarrativeManager.records[id] = true
+
+func _saved_booleans(values: Dictionary) -> Dictionary:
+	var result := {}
+	for key in values:
+		if values[key] is bool:
+			result[key] = values[key]
+	return result
 
 func new_game() -> void:
 	checkpoints.clear()

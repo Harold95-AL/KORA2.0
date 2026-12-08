@@ -1,6 +1,8 @@
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+const deriveKey = promisify(scrypt);
 
 export function enrollmentSecret() {
   const bytes = randomBytes(20);
@@ -35,5 +37,5 @@ export function acceptedStep(key, code, previousStep, now = Date.now()) {
 }
 
 export function passwordHash(password, salt) {
-  return scryptSync(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
+  return deriveKey(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
 }

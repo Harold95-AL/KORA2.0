@@ -364,6 +364,18 @@ func focus_first() -> void:
 	if overlay.visible and not first.is_empty():
 		first[0].grab_focus()
 
+func confirm_new_game() -> void:
+	if GameManager.section_index < 0:
+		GameManager.new_game()
+		return
+	_begin_overlay("¿REINICIAR AVENTURA?")
+	var description := Label.new()
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	description.text = "Si comienzas de nuevo, perderás el progreso de esta partida."
+	overlay_list.add_child(description)
+	_button("Conservar partida", close_overlay)
+	_button("Reiniciar aventura", GameManager.new_game)
+
 func show_options() -> void:
 	_begin_overlay("OPCIONES")
 	var guide := Label.new()

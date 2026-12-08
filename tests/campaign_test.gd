@@ -39,6 +39,20 @@ func run() -> void:
 	await settle()
 	check(narrative.flags.has("STORY_01"), "Omitir prólogo conserva STORY_01")
 	check(gm.sections.size() == 12, "Catálogo de 12 secciones")
+	gm.checkpoints["0"] = Vector2(-9000, -9000)
+	gm.goto_section(0)
+	await settle()
+	check(current_scene.get_node("Player").spawn_position.distance_to(current_scene.entry_position) < 1.0,
+		"Un punto de guardado fuera del nivel recupera la entrada")
+	gm.menu()
+	await settle()
+	current_scene.get_node("NewGame").pressed.emit()
+	await process_frame
+	var keep_progress := root.gui_get_focus_owner() as Button
+	check(keep_progress != null and keep_progress.text == "Conservar partida", "Reiniciar enfoca la opción que conserva el progreso")
+	if keep_progress != null and keep_progress.text == "Conservar partida":
+		keep_progress.pressed.emit()
+	check(gm.section_index == 0, "Cancelar reinicio conserva la sección de la campaña")
 	for index in range(12):
 		gm.goto_section(index, true)
 		await settle()
@@ -65,7 +79,8 @@ func run() -> void:
 				entity.interact()
 				check(not gm.has_key(entity.state_key), "Dependencia bloquea uso anticipado: " + entity.state_key)
 		# Recuperar un checkpoint recarga combate pero conserva un mecanismo y la historia.
-		var saved_pos: Vector2 = player.global_position
+		var saved_pos: Vector2 = level.get_node("Entities").get_children().filter(
+			func(entity: Node) -> bool: return entity.is_in_group("checkpoints"))[0].global_position
 		gm.checkpoint(saved_pos)
 		gm.set_key("test_persistence")
 		narrative.flags["TEST_SEEN"] = true

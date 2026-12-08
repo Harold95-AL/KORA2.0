@@ -1,5 +1,5 @@
 try {
-  if (window.parent !== window && window.parent.KoraCloud) {
+  if (window.parent !== window && window.parent.document.getElementById('game')?.contentWindow === window) {
     window.KoraCloud = window.parent.KoraCloud;
   }
 } catch {

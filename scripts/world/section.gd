@@ -17,7 +17,7 @@ var _resonators: Dictionary[int, Node2D] = {}
 
 func _ready() -> void:
 	entry_position = player.global_position
-	player.global_position = GameManager.enter_section(section_index, entry_position)
+	player.global_position = _validated_spawn(GameManager.enter_section(section_index, entry_position))
 	_register_entities()
 	player.spawn_position = player.global_position
 	player.respawn_y = bounds.end.y + 100.0
@@ -32,6 +32,16 @@ func _ready() -> void:
 		NarrativeManager.call_deferred("trigger", entry_story)
 	if not entry_hint.is_empty():
 		GameUI.toast(entry_hint, 7.0)
+
+func _validated_spawn(saved: Vector2) -> Vector2:
+	if saved.is_equal_approx(entry_position):
+		return entry_position
+	for entity in $Entities.get_children():
+		if entity.is_in_group("checkpoints") and saved.distance_to(entity.global_position) < 1.0:
+			return entity.global_position
+	GameManager.checkpoints.erase(str(section_index))
+	GameManager.save_progress()
+	return entry_position
 
 func _register_entities() -> void:
 	for entity in $Entities.get_children():

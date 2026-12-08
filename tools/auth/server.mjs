@@ -157,8 +157,13 @@ function streamFile(res, file, type) {
   try { size = statSync(file).size; }
   catch { return respond(res, 404, "Archivo no disponible", "text/plain; charset=utf-8"); }
   res.writeHead(200, { "Content-Type": type, "Content-Length": size });
-  createReadStream(file).pipe(res);
+  const stream = createReadStream(file);
+  stream.on("error", () => res.destroy());
+  res.once("close", () => stream.destroy());
+  stream.pipe(res);
 }
+
+let activePasswordChecks = 0;
 
 const gameFiles = new Map([
   ["index.html", "text/html; charset=utf-8"],
@@ -175,6 +180,7 @@ async function handle(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "same-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   const route = new URL(req.url, origin).pathname;
   if (req.method === "GET" && route === "/salud") return respond(res, 200, "OK", "text/plain; charset=utf-8");
@@ -223,6 +229,7 @@ async function handle(req, res) {
     return redirect(res, "/");
   }
   if (session) return redirect(res, "/jugar");
+  if (!["/acceso", "/registro", "/verificar"].includes(route)) return respond(res, 404, "Página no encontrada");
   for (const [address, window] of submissions) {
     if (window.expires <= now) submissions.delete(address);
   }
@@ -240,18 +247,27 @@ async function handle(req, res) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || password.length > 128 || password.length < (enroll ? 12 : 1)) {
       return respond(res, 400, accessPage(enroll, "Revisa el correo y la contraseña.", email.slice(0, 254)));
     }
-    const account = findAccount.get(email);
-    if (enroll) {
-      if (account) return respond(res, 409, accessPage(false, "Ya existe una cuenta para ese correo.", email));
-      const salt = randomBytes(16);
-      const { bytes, secret } = enrollmentSecret();
-      return startChallenge(req, res, { email, salt, passwordHash: passwordHash(password, salt), bytes, secret });
+    if (activePasswordChecks >= 4) {
+      res.setHeader("Retry-After", "2");
+      return respond(res, 503, accessPage(enroll, "El acceso está ocupado. Inténtalo de nuevo en unos segundos.", email));
     }
-    const hash = passwordHash(password, account?.salt || dummySalt);
-    if (!account || !timingSafeEqual(hash, account.password_hash)) return respond(res, 401, accessPage(false, "Correo o contraseña incorrectos.", email));
-    return startChallenge(req, res, { email });
+    activePasswordChecks += 1;
+    try {
+      const account = findAccount.get(email);
+      if (enroll) {
+        if (account) return respond(res, 409, accessPage(false, "Ya existe una cuenta para ese correo.", email));
+        const salt = randomBytes(16);
+        const { bytes, secret } = enrollmentSecret();
+        const hash = await passwordHash(password, salt);
+        return startChallenge(req, res, { email, salt, passwordHash: hash, bytes, secret });
+      }
+      const hash = await passwordHash(password, account?.salt || dummySalt);
+      if (!account || !timingSafeEqual(hash, account.password_hash)) return respond(res, 401, accessPage(false, "Correo o contraseña incorrectos.", email));
+      return startChallenge(req, res, { email });
+    } finally {
+      activePasswordChecks -= 1;
+    }
   }
-  if (route !== "/verificar") return respond(res, 404, "Página no encontrada");
   if (!challenge || challenges.get(flow) !== challenge || challenge.expires <= Date.now()) {
     return respond(res, 401, accessPage(false, "La verificación venció. Vuelve a iniciar sesión."));
   }

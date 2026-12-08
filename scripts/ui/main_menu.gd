@@ -10,7 +10,7 @@ func _ready() -> void:
 	GameUI.clear_dialogues()
 	$Continue.disabled = GameManager.section_index < 0
 	$Sections.disabled = GameManager.has_cloud_account()
-	$NewGame.pressed.connect(GameManager.new_game)
+	$NewGame.pressed.connect(GameUI.confirm_new_game)
 	$Continue.pressed.connect(GameManager.continue_game)
 	$Sections.pressed.connect(GameUI.show_selector)
 	$Laboratory.pressed.connect(func(): GameManager.change_scene("res://scenes/lab/reference_lab.tscn"))
