@@ -150,7 +150,7 @@ async function openGame() {
   document.body.className = 'cloud-game';
   document.querySelector('#toolbar').hidden = false;
   game.hidden = false;
-  game.src = 'game/index.html';
+  game.src = 'game/index.html?release=43d6c26';
   game.addEventListener('load', () => game.focus(), { once: true });
   window.addEventListener('beforeunload', warnUnsaved);
 }
