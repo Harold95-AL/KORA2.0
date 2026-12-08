@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: https://*.googleusercontent.com; frame-src 'self'; connect-src 'self' __KORA_SUPABASE_ORIGIN__; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; frame-src 'self'; connect-src 'self' __KORA_SUPABASE_ORIGIN__; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KORA · Acceso a la aventura</title>
   <link rel="stylesheet" href="acceso.css">
   <link rel="stylesheet" href="cloud.css?v=5">
+  <link rel="stylesheet" href="portada.css?v=1">
 </head>
 <body class="access">
+  <div class="firmamento" aria-hidden="true"><i></i><i></i></div>
   <main id="access">
+    <div class="orbita" aria-hidden="true"><i></i></div>
     <p class="brand">KORA</p>
     <h1>La memoria de las estrellas</h1>
     <p id="message" role="status">Conectando con el servicio de cuentas…</p>
-    <button id="login" hidden>Entrar con Google</button>
+    <button id="login" hidden><span class="google-mark" aria-hidden="true">G</span>Entrar con Google</button>
     <button id="enroll" hidden>Vincular autenticador</button>
     <div id="setup" hidden>
       <img id="qr" width="152" height="152" alt="Código QR para la app autenticadora">

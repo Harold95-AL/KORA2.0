@@ -41,11 +41,12 @@ $shell = Get-Content -LiteralPath $gameIndex -Raw
 if (-not $shell.Contains('</head>')) { throw 'La plantilla Web no contiene el cierre de head.' }
 $shell.Replace('</head>', '<script src="bridge.js"></script></head>') |
     Set-Content -LiteralPath $gameIndex -Encoding UTF8
-foreach ($file in @('index.html', 'acceso.js', 'cloud.css', 'progress.js')) {
+foreach ($file in @('index.html', 'acceso.js', 'cloud.css', 'progress.js', 'portada.css', 'amanecer.jpg')) {
     Copy-Item -LiteralPath (Join-Path $cloud $file) -Destination $package
 }
 Copy-Item -LiteralPath (Join-Path $project 'tools/auth/acceso.css') -Destination $package
 $portal = Join-Path $package 'index.html'
+Copy-Item -LiteralPath (Join-Path $project 'assets/fonts/silkscreen/Silkscreen-Regular.ttf') -Destination $package
 $allowedOrigin = if ($SupabaseUrl) { $SupabaseUrl.TrimEnd('/') } else { '' }
 (Get-Content -LiteralPath $portal -Raw).Replace('__KORA_SUPABASE_ORIGIN__', $allowedOrigin) |
     Set-Content -LiteralPath $portal -Encoding UTF8
