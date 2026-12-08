@@ -1,0 +1,88 @@
+@font-face {
+  font-family: Silkscreen;
+  src: url("Silkscreen-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+body.access {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  place-items: center end;
+  padding: clamp(20px, 5vh, 64px) clamp(24px, 6vw, 128px);
+  background: #0f1334;
+}
+.firmamento { display: none; }
+.access .firmamento {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 35%, #10102959 72%, #090f28b8),
+    url("amanecer.jpg") 42% center / cover;
+}
+.firmamento i {
+  position: absolute;
+  inset: -24px;
+  background-image: radial-gradient(circle at 15% 22%, #cbfaff 1px, transparent 2px),
+    radial-gradient(circle at 67% 71%, #e5c9ff 1px, transparent 2px),
+    radial-gradient(circle at 38% 56%, #bdfbfa 1px, transparent 1.6px);
+  background-size: 307px 229px, 409px 277px, 253px 351px;
+  animation: polvo 12s ease-in-out infinite alternate;
+}
+.firmamento i + i { inset: 12% -16px 0; animation-delay: -8s; background-size: 499px 367px; }
+@keyframes polvo {
+  from { opacity: .18; transform: translateY(8px); }
+  to { opacity: .82; transform: translate(7px, -12px); }
+}
+
+#access {
+  position: relative;
+  width: min(100%, 25rem);
+  padding: clamp(24px, 3vw, 46px);
+  background: linear-gradient(145deg, #1b2348f5, #10162ef0 53%, #1b1935f7);
+  border: 1px solid #99bdd680;
+  border-radius: 2px 26px 2px 26px;
+  box-shadow: inset 0 1px #d1efff33, 0 24px 60px #05091c77;
+  animation: aparecer .55s ease-out both;
+}
+#access::before, #access::after {
+  content: ""; position: absolute; width: 36px; height: 9px; pointer-events: none;
+}
+#access::before { inset: -1px auto auto -1px; border-top: 2px solid #91efef; border-left: 2px solid #91efef; }
+#access::after { inset: auto -1px -1px auto; border-bottom: 2px solid #c0a6f5; border-right: 2px solid #c0a6f5; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+.orbita { position: relative; width: 48px; height: 40px; display: grid; place-items: center; margin-bottom: 13px; }
+.orbita::before, .orbita::after {
+  content: ""; position: absolute; inset: 11px 1px; border: 1px solid #b9a7e8; border-radius: 50%; transform: rotate(-30deg);
+}
+.orbita::after { inset: 4px 12px; transform: rotate(26deg); border-color: #6dacc0; }
+.orbita i { width: 14px; height: 22px; background: linear-gradient(100deg,#91fff4 49%,#649cd0 50%); clip-path: polygon(50% 0,100% 53%,50% 100%,0 53%); }
+#access .brand { margin: 0; color: #eff9ff; font: 400 clamp(46px,4.5vw,68px)/1 Silkscreen,monospace; letter-spacing: -.065em; }
+#access h1 { margin: .45rem 0 1.5rem; color: #bdcdea; font: 500 1.04rem/1.4 system-ui,sans-serif; letter-spacing: .04em; }
+#message { margin: 0 0 1.1rem; font-size: .92rem; }
+#access button, #access .guest-access a {
+  display: flex; justify-content: center; gap: .65rem; align-items: center;
+  min-height: 46px; width: 100%; border-radius: 4px 12px 4px 12px;
+  text-decoration: none; transition: transform .16s, background-color .16s, box-shadow .16s;
+}
+#access button:not(#cancel):not(#retry-access) { border-color: #b1fbef; background: linear-gradient(110deg,#b1fae7,#7dd5e4); color: #10263c; }
+.google-mark { font: 800 1.15rem/1 system-ui,sans-serif; }
+#access .guest-access { margin-top: 1rem; padding-top: 1rem; border-color: #8096b640; }
+#access .guest-access a { border: 1px solid #849bb477; font-weight: 650; color: #deecfa; background: #29345088; }
+#access .guest-access p { margin: .7rem 0 0; font-size: .8rem; line-height: 1.45; color: #bcc9df; }
+#access :is(button:not(:disabled), .guest-access a):hover { transform: translateY(-1px); box-shadow: 0 0 16px #89dfea30; }
+#access :is(button,.guest-access a):active { transform: translateY(1px); }
+#access button:disabled { cursor: progress; }
+@media (max-width: 620px) {
+  body.access { padding: max(23vh, 80px) 16px 20px; align-items: end; }
+  .access .firmamento { background-position: 30% center; }
+  #access { width: min(100%, 22rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .firmamento i, #access { animation: none; }
+  .firmamento i { opacity: .35; }
+  #access :is(button,.guest-access a) { transition: none; }
+}
