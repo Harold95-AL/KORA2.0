@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: https://*.googleusercontent.com; frame-src 'self'; connect-src 'self' https://jgrrjhrlerxxxftfacst.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KORA · Acceso a la aventura</title>
   <link rel="stylesheet" href="acceso.css">
@@ -28,6 +30,7 @@
       <p>Si ya lo vinculaste, busca KORA en Contraseñas y usa el código de seis dígitos.</p>
     </details>
     <button id="cancel" hidden>Cerrar sesión</button>
+    <button id="retry-access" type="button" hidden>Reintentar conexión</button>
     <div class="guest-access">
       <a href="https://harold95-al.github.io/KORA2.0/">Jugar como invitado</a>
       <p>El progreso de invitado dura mientras el juego está abierto.</p>
@@ -50,6 +53,6 @@
     </div>
   </header>
   <iframe id="game" title="KORA · La memoria de las estrellas" allow="fullscreen; gamepad" hidden></iframe>
-  <script type="module" src="acceso.js?v=43d6c26"></script>
+  <script type="module" src="acceso.js?v=927a58d"></script>
 </body>
 </html>

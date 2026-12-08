@@ -1,4 +1,5 @@
 import { supabaseUrl, publishableKey } from './config.js';
+import { parseProgress, sameProgress } from './progress.js?v=927a58d';
 
 const access = document.querySelector('#access');
 const message = document.querySelector('#message');
@@ -16,6 +17,7 @@ const accountInitials = document.querySelector('#account-initials');
 const accountPhoto = document.querySelector('#account-photo');
 const reload = document.querySelector('#reload');
 const logout = document.querySelector('#logout');
+const retryAccess = document.querySelector('#retry-access');
 
 let client;
 let userId;
@@ -26,16 +28,22 @@ let pending;
 let saving;
 let retry;
 let conflict = false;
+let closing = false;
+let accessBusy = false;
+let retryDelay = 2000;
 
 async function run(control, action) {
+  if (accessBusy) return;
+  accessBusy = true;
   control.disabled = true;
   try {
     await action();
   } catch (error) {
-    message.textContent = error.message || 'No se pudo establecer la conexión. Inténtalo de nuevo.';
+    message.textContent = error instanceof Error ? error.message : 'No se pudo establecer la conexión. Inténtalo de nuevo.';
     message.classList.add('error');
   } finally {
     control.disabled = false;
+    accessBusy = false;
   }
 }
 
@@ -101,12 +109,20 @@ async function start() {
     return;
   }
 
-  userId = data.session.user.id;
-  setAccountProfile(data.session.user.user_metadata);
+  const { data: verified, error: userError } = await client.auth.getUser();
+  if (userError || !verified.user) {
+    cancel.hidden = false;
+    throw new Error('No se pudo verificar la sesión. Reintenta la conexión o vuelve a entrar con Google.');
+  }
+  userId = verified.user.id;
+  setAccountProfile(verified.user.user_metadata);
   login.hidden = true;
   cancel.hidden = false;
   client.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_OUT' || (session && session.user.id !== userId)) {
+      closing = true;
+      clearTimeout(retry);
+      delete window.KoraCloud;
       window.removeEventListener('beforeunload', warnUnsaved);
       window.location.replace(new URL('./', location.href));
     }
@@ -139,19 +155,27 @@ async function resume() {
 async function openGame() {
   notice('Cargando tu partida…');
   const { data, error } = await client.from('kora_partidas')
-    .select('revision,progreso').eq('user_id', userId).maybeSingle();
-  if (error) throw new Error('No se pudo cargar tu partida. Recarga la página para volver a intentarlo.');
+    .select('revision,progreso').eq('user_id', userId).abortSignal(AbortSignal.timeout(10000)).maybeSingle();
+  if (error) {
+    retryAccess.hidden = false;
+    throw new Error('No se pudo cargar tu partida. Reintenta la conexión.');
+  }
   revision = data?.revision ?? 0;
-  saved = data ? JSON.stringify(data.progreso) : '';
-  setSaveStatus(data ? 'ready' : 'idle', data ? 'Partida sincronizada' : 'Conectado · Sin partida guardada');
+  const candidate = data ? JSON.stringify(data.progreso) : '';
+  saved = parseProgress(candidate) ? candidate : '';
+  if (data && !saved) {
+    setSaveStatus('warning', 'La partida anterior tiene un formato incompatible. Puedes comenzar una aventura nueva.');
+  } else {
+    setSaveStatus(saved ? 'ready' : 'idle', saved ? 'Partida sincronizada' : 'Conectado · Sin partida guardada');
+  }
 
   window.KoraCloud = { loadSave: () => saved, queueSave };
   access.hidden = true;
   document.body.className = 'cloud-game';
   document.querySelector('#toolbar').hidden = false;
   game.hidden = false;
-  game.src = 'game/index.html?release=43d6c26';
   game.addEventListener('load', () => game.focus(), { once: true });
+  game.src = 'game/index.html?release=927a58d';
   window.addEventListener('beforeunload', warnUnsaved);
 }
 
@@ -163,15 +187,21 @@ function warnUnsaved(event) {
 }
 
 function queueSave(value) {
-  if (conflict || typeof value !== 'string' || value.length > 65536) return;
-  pending = JSON.parse(value);
+  if (closing || conflict) return false;
+  const progress = parseProgress(value);
+  if (!progress) {
+    setSaveStatus('warning', 'Esta partida no pudo validarse. El último guardado sigue disponible.');
+    return false;
+  }
+  pending = progress;
   setSaveStatus('saving', 'Guardando partida…');
   if (!retry) void flush();
+  return true;
 }
 
 async function flush() {
   if (saving) return saving;
-  if (!pending || conflict) return;
+  if (!pending || conflict || closing) return;
   saving = drainQueue();
   try {
     await saving;
@@ -181,14 +211,14 @@ async function flush() {
 }
 
 async function drainQueue() {
-  while (pending && !conflict) {
+  while (pending && !conflict && !closing) {
     const progreso = pending;
     pending = undefined;
     const next = revision + 1;
     const table = client.from('kora_partidas');
     const query = revision === 0
       ? table.insert({ user_id: userId, revision: next, progreso })
-      : table.update({ revision: next, progreso, updated_at: new Date().toISOString() })
+      : table.update({ revision: next, progreso })
         .eq('user_id', userId).eq('revision', revision);
     let result;
     try {
@@ -197,26 +227,58 @@ async function drainQueue() {
       result = { error: true };
     }
     if (result.error?.code === '23505' || (!result.error && !result.data)) {
+      // Una escritura puede completarse aunque la respuesta se pierda.
+      let current;
+      try {
+        current = await client.from('kora_partidas').select('revision,progreso').eq('user_id', userId)
+          .abortSignal(AbortSignal.timeout(10000)).maybeSingle();
+      } catch {
+        current = { error: true };
+      }
+      if (current.error) {
+        retrySave(progreso);
+        return;
+      }
+      if (current.data?.revision === next && sameProgress(current.data.progreso, progreso)) {
+        revision = next;
+        saved = JSON.stringify(progreso);
+        retryDelay = 2000;
+        continue;
+      }
       conflict = true;
-      pending = undefined;
+      pending ??= progreso;
       setSaveStatus('warning', 'Hay una partida más reciente en otra sesión.');
       reload.hidden = false;
       return;
     }
     if (result.error) {
-      pending ??= progreso;
-      setSaveStatus('warning', 'Sin sincronizar. Reintentando…');
-      clearTimeout(retry);
-      retry = setTimeout(() => {
-        retry = undefined;
-        void flush();
-      }, 3000);
+      if ([400, 401, 403, 422].includes(result.status) || result.error.code === '42501') {
+        pending ??= progreso;
+        conflict = true;
+        reload.hidden = false;
+        setSaveStatus('warning', 'La sesión o el guardado necesitan revisión. Tu última partida guardada sigue disponible.');
+        return;
+      }
+      retrySave(progreso);
       return;
     }
     revision = result.data.revision;
     saved = JSON.stringify(progreso);
+    retryDelay = 2000;
   }
   setSaveStatus('ready', 'Partida sincronizada');
+}
+
+function retrySave(progress) {
+  if (closing) return;
+  pending ??= progress;
+  setSaveStatus('warning', 'Sin sincronizar. Reintentando…');
+  clearTimeout(retry);
+  retry = setTimeout(() => {
+    retry = undefined;
+    void flush();
+  }, retryDelay);
+  retryDelay = Math.min(retryDelay * 2, 30000);
 }
 
 login.addEventListener('click', () => run(login, async () => {
@@ -247,7 +309,9 @@ enroll.addEventListener('click', () => run(enroll, async () => {
 verify.addEventListener('submit', (event) => {
   event.preventDefault();
   void run(verify.querySelector('button'), async () => {
-    const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code: code.value });
+    const digits = code.value.trim();
+    if (!factorId || !/^[0-9]{6}$/.test(digits)) throw new Error('Introduce los seis dígitos de tu autenticador.');
+    const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code: digits });
     if (error) {
       code.select();
       throw new Error('No se pudo verificar el código. Prueba con el siguiente código del autenticador.');
@@ -262,27 +326,45 @@ verify.addEventListener('submit', (event) => {
 });
 
 async function signOut(control) {
+  if (accessBusy || closing) return;
+  accessBusy = true;
   control.disabled = true;
   try {
     await flush();
-    if (pending) {
-      setSaveStatus('warning', 'Espera a que se sincronice la partida antes de salir.');
-      return;
-    }
+    if (pending && !window.confirm('Hay cambios sin sincronizar. ¿Cerrar sesión y conservar solo la última partida guardada?')) return;
+    closing = true;
+    clearTimeout(retry);
+    retry = undefined;
     const { error } = await client.auth.signOut({ scope: 'local' });
     if (error) throw error;
+    window.removeEventListener('beforeunload', warnUnsaved);
     window.location.replace(new URL('./', location.href));
   } catch {
+    closing = false;
+    if (pending && !conflict) retrySave(pending);
     const errorMessage = 'No se pudo cerrar sesión. Inténtalo de nuevo.';
     if (access.hidden) setSaveStatus('warning', errorMessage);
     else message.textContent = errorMessage;
   } finally {
+    accessBusy = false;
     control.disabled = false;
   }
 }
 
 cancel.addEventListener('click', () => signOut(cancel));
 logout.addEventListener('click', () => signOut(logout));
-reload.addEventListener('click', () => location.reload());
+reload.addEventListener('click', () => {
+  if (pending && !window.confirm('¿Cargar la partida guardada y descartar los cambios que siguen pendientes?')) return;
+  window.removeEventListener('beforeunload', warnUnsaved);
+  location.reload();
+});
+retryAccess.addEventListener('click', () => location.reload());
 
-void run(login, start);
+void run(login, async () => {
+  try {
+    await start();
+  } catch (error) {
+    retryAccess.hidden = false;
+    throw error;
+  }
+});
