@@ -1,5 +1,7 @@
 # KORA · Guía rápida para entrar y jugar
 
+[Descargar el manual de usuario en Word](entrega_universitaria/01_DOCUMENTO/KORA_Manual_de_usuario.docx).
+
 ## Primera vez
 
 1. Abre la versión Web con cuenta desde tu navegador. [Jugar KORA](https://harold95-al.github.io/KORA2.0/cuenta/)
