@@ -20,8 +20,17 @@ body.access {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 35%, #10102959 72%, #090f28b8),
-    url("amanecer.jpg") 42% center / cover;
+  background: #0b1027;
+}
+.access .firmamento::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #070c2070 0%, transparent 34%, #12132d33 58%, #0b1027 100%),
+    url("explorador-planeta.png") 44% center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 47%, #000c 59%, #0000 82%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 47%, #000c 59%, #0000 82%);
 }
 .firmamento i {
   position: absolute;
@@ -78,7 +87,7 @@ body.access {
 #access button:disabled { cursor: progress; }
 @media (max-width: 620px) {
   body.access { padding: max(23vh, 80px) 16px 20px; align-items: end; }
-  .access .firmamento { background-position: 30% center; }
+  .access .firmamento::before { background-position: center, 30% center; }
   #access { width: min(100%, 22rem); }
 }
 @media (prefers-reduced-motion: reduce) {
