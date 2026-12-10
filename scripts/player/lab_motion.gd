@@ -30,6 +30,8 @@ var dash_cooldown := 0.0
 var force_state := "none"
 var events: Array[Dictionary] = []
 var attacking_this_step := false
+var responsive_mobility := false
+var guard_requires_release := false
 var fps_overrides := {"idle": 8.0, "walk": 10.0, "run": 14.0}
 
 func emit(kind: String, values: Dictionary = {}) -> void:
@@ -86,9 +88,14 @@ func hurt(knockback_dir: int = 0) -> void:
 		vy = -85.0
 		grounded = false
 
-func dash() -> void:
-	if state in ["hurt", "death"] or dash_cooldown > 0.0 or is_dashing:
-		return
+func dash() -> bool:
+	if state == "death" or (state == "hurt" and not responsive_mobility) or dash_cooldown > 0.0 or is_dashing:
+		return false
+	if responsive_mobility:
+		# Conserva el coyote al iniciar un dash en el borde de una plataforma.
+		var coyote := coyote_timer
+		_cancel_actions()
+		coyote_timer = coyote
 	is_dashing = true
 	dash_timer = 0.22
 	dash_cooldown = 0.4
@@ -99,6 +106,7 @@ func dash() -> void:
 	emit("dust")
 	emit("ghost")
 	rumble(0.06, 0.4, 0.8)
+	return true
 
 func attack() -> void:
 	if state in ["hurt", "death"] or is_dashing: return
@@ -132,11 +140,19 @@ func force_combo(next: String) -> void:
 
 func before_move(dt: float, input: Dictionary) -> void:
 	if dash_cooldown > 0.0: dash_cooldown -= dt
+	var started_on_ground := grounded
+	var block_held: bool = input.get("block_held", false)
+	if not block_held:
+		guard_requires_release = false
+	var mobility_started := responsive_mobility and _try_mobility_cancel(dt, input)
+	var jumped := mobility_started and not is_dashing
+	if mobility_started and block_held:
+		guard_requires_release = true
 	if state in ["hurt", "death"]:
 		vx = move_toward(vx, 0.0, 640.0 * dt)
 		if not grounded: vy += gravity * dt
 		return
-	if input.get("block_held", false) and not is_attacking() and not is_dashing:
+	if block_held and not guard_requires_release and not is_attacking() and not is_dashing:
 		set_state("block")
 		vx = move_toward(vx, 0.0, 1200.0 * dt)
 		if not grounded: vy += gravity * dt
@@ -144,15 +160,16 @@ func before_move(dt: float, input: Dictionary) -> void:
 		return
 	if state == "block":
 		set_state("idle" if grounded else "fall")
-	if input.get("dash_pressed", false): dash()
+	if not responsive_mobility and input.get("dash_pressed", false): dash()
 	if is_dashing:
 		dash_timer -= dt
 		vx = facing * 520.0
 		vy = 0.0
 		emit("dash_tick")
 		if dash_timer <= 0.0: is_dashing = false
-	if input.get("attack_pressed", false): attack()
-	if input.get("heavy_pressed", false): heavy_attack()
+	if not mobility_started:
+		if input.get("attack_pressed", false): attack()
+		if input.get("heavy_pressed", false): heavy_attack()
 	attacking_this_step = is_attacking()
 	if not attacking_this_step and not is_dashing:
 		var target_vx := 0.0
@@ -161,30 +178,53 @@ func before_move(dt: float, input: Dictionary) -> void:
 			facing = 1 if axis > 0.0 else -1
 			var running: bool = input.get("is_running", false) or absf(axis) >= 0.75
 			target_vx = axis * (run_speed if running else walk_speed)
-		var acceleration := 22.0 if grounded else 12.0
+		var acceleration := 22.0 if started_on_ground else 12.0
 		vx += (target_vx - vx) * minf(1.0, acceleration * dt)
 	elif not is_dashing:
 		vx += (0.0 - vx) * 6.0 * dt
-	if not grounded and not is_dashing:
+	if not grounded and not is_dashing and not jumped:
 		vy += gravity * (0.45 if attacking_this_step else 1.0) * dt
 		coyote_timer -= dt
 	elif grounded:
 		coyote_timer = coyote_max
-	if input.get("jump_pressed", false) and not attacking_this_step:
-		jump_buffer = buffer_max
-	elif jump_buffer > 0.0:
-		jump_buffer -= dt
-	if jump_buffer > 0.0 and (grounded or coyote_timer > 0.0) and not attacking_this_step:
-		vy = -jump_force
-		grounded = false
-		coyote_timer = 0.0
-		jump_buffer = 0.0
-		set_state("jump")
-		emit("dust")
-		emit("jump")
-		rumble(0.05, 0.2, 0.4)
+	elif is_dashing and responsive_mobility:
+		coyote_timer -= dt
+	if not responsive_mobility:
+		if input.get("jump_pressed", false) and not attacking_this_step:
+			jump_buffer = buffer_max
+		elif jump_buffer > 0.0:
+			jump_buffer -= dt
+		if jump_buffer > 0.0 and (grounded or coyote_timer > 0.0) and not attacking_this_step:
+			_jump()
 	if not input.get("jump_held", false) and vy < -120.0:
 		vy += 650.0 * dt
+
+func _try_mobility_cancel(dt: float, input: Dictionary) -> bool:
+	if state == "death":
+		return false
+	var axis: float = input.get("move_x", 0.0)
+	if input.get("dash_pressed", false) and dash_cooldown <= 0.0 and not is_dashing:
+		if absf(axis) > 0.05:
+			facing = 1 if axis > 0.0 else -1
+		return dash()
+	jump_buffer = buffer_max if input.get("jump_pressed", false) else maxf(0.0, jump_buffer - dt)
+	if jump_buffer <= 0.0 or (not grounded and coyote_timer <= 0.0):
+		return false
+	if is_dashing:
+		vx = clampf(vx, -run_speed, run_speed)
+	_cancel_actions()
+	_jump()
+	return true
+
+func _jump() -> void:
+	vy = -jump_force
+	grounded = false
+	coyote_timer = 0.0
+	jump_buffer = 0.0
+	set_state("jump")
+	emit("dust")
+	emit("jump")
+	rumble(0.05, 0.2, 0.4)
 
 func integrate_reference(dt: float, platforms: Array) -> void:
 	x += vx * dt

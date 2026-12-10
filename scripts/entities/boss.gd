@@ -3,11 +3,14 @@ const PULSE = preload("res://scripts/entities/projectile.gd")
 const ORU_FRAMES := preload("res://assets/sprites/enemies/oru/frames.tres")
 const SAREN_FRAMES := preload("res://assets/sprites/enemies/saren/frames.tres")
 const MOVES := ["arc", "wave", "mark", "fan"]
-const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
+const BossCues := preload("res://scripts/entities/boss_cues.gd")
 const ATTACK_DURATION := 0.42
 const RING_EXTENT := Vector2(150, 70)
 const TARGET_EXTENT := Vector2(112, 90)
 const FAN_ANGLES := [-0.22, 0.0, 0.22]
+const FAN_CUE_LENGTH := 218.0
+const WAVE_ORIGIN := Vector2(0, -12)
+const FAN_ORIGIN := Vector2(0, -50)
 @export var display_name := "ORÚ"
 @export var max_health: int = 300
 @export var arena_left: float = 3000.0
@@ -29,6 +32,8 @@ var chained_attacks := 0
 var echo_fired := false
 var player: KoraPlayer
 var _boss_sprite: AnimatedSprite2D
+var _cues: Node2D
+var fan_cue_lengths: Array[float] = []
 
 func _ready() -> void:
 	health = max_health
@@ -44,6 +49,10 @@ func _ready() -> void:
 	_boss_sprite.scale = Vector2(0.52, 0.52) if saren else Vector2(0.75, 0.75)
 	_boss_sprite.position.y = -46.0 if saren else -39.0
 	add_child(_boss_sprite)
+	_cues = BossCues.new()
+	_cues.boss = self
+	_cues.z_index = 1
+	add_child(_cues)
 	_play_clip(&"idle")
 	if mode == "defeated":
 		_boss_sprite.animation = &"defeat"
@@ -53,7 +62,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player") as KoraPlayer
 	if not is_instance_valid(player) or mode == "defeated":
-		queue_redraw()
+		_cues.queue_redraw()
 		return
 	flash = maxf(0.0, flash - delta)
 	if not active:
@@ -98,33 +107,33 @@ func _physics_process(delta: float) -> void:
 	if mode == "attack" and move_index == 1 and phase == 2 and timer < 0.20 and not echo_fired:
 		echo_fired = true
 		_fire()
-	queue_redraw()
+	_cues.queue_redraw()
 
 func _warn() -> void:
 	mode = "warning"
 	timer = 0.65 if phase == 1 else 0.50
-	if move_index == 2: timer = 0.50
+	if move_index == 2:
+		timer = 0.50
 	warning_duration = timer
 	target = player.global_position
+	if move_index == 3:
+		_cache_fan_cue_lengths()
 	if _boss_sprite:
 		_play_clip(StringName("charge_" + MOVES[move_index]), timer)
 
 func _fire() -> void:
 	match move_index:
-		0:
-			if _inside_strike(player.global_position - global_position, RING_EXTENT):
-				player.take_damage(2, global_position)
+		0, 2:
+			var bounds := strike_bounds()
+			if bounds.has_point(player.global_position - global_position):
+				player.take_damage(2, global_position + bounds.get_center(), not is_unblockable())
 		1:
 			for direction in [-1, 1]:
-				_spawn(Vector2(direction * (265.0 if phase == 1 else 320.0), 0), Vector2(0, -12), true)
-		2:
-			# Marca fijada al comenzar el aviso: correr desde el centro no basta.
-			if _inside_strike(player.global_position - target, TARGET_EXTENT):
-				player.take_damage(2,target)
+				_spawn(Vector2(direction * (265.0 if phase == 1 else 320.0), 0), WAVE_ORIGIN, true)
 		3:
 			var direction := _fan_direction()
 			for angle in FAN_ANGLES:
-				_spawn(direction.rotated(angle)*(280.0 if phase==1 else 340.0),Vector2(0,-50),false)
+				_spawn(direction.rotated(angle) * (280.0 if phase == 1 else 340.0), FAN_ORIGIN, false)
 
 func _spawn(velocity: Vector2, offset: Vector2, ground: bool) -> void:
 	var projectile := Node2D.new()
@@ -161,7 +170,7 @@ func take_hit(amount: int) -> void:
 	elif _boss_sprite and _boss_sprite.animation != &"phase_2":
 		_boss_sprite.stop()
 		_play_clip(&"hurt", 0.20)
-	queue_redraw()
+	_cues.queue_redraw()
 
 func _play_clip(clip: StringName, duration := 0.0) -> void:
 	if not _boss_sprite:
@@ -177,48 +186,35 @@ func state_label() -> String:
 	if mode == "rest":
 		return "VULNERABLE · %.1f s" % maxf(timer,0.0)
 	if mode == "warning":
-		return ["DASH FUERA DEL ARCO", "SALTA · ONDAS", "DASH FUERA DE LA MARCA", "SALTO + DASH · ABANICO"][move_index]
+		if is_unblockable():
+			return "IMBLOQUEABLE · SAL CON DASH"
+		if move_index == 1 and phase == 2:
+			return "DOBLE ONDA · SALTA"
+		return ["ARCO · RETROCEDE", "ONDA · SALTA", "MARCA · SAL CON DASH", "ABANICO · SALTO + DASH"][move_index]
 	return "ESCUDO"
+
+func is_unblockable() -> bool:
+	return not saren and move_index == 2
+
+func strike_bounds() -> Rect2:
+	var center := Vector2.ZERO if move_index == 0 else target - global_position
+	var extent := RING_EXTENT if move_index == 0 else TARGET_EXTENT
+	return Rect2(center - extent, extent * 2.0)
 
 func hurt_rect() -> Rect2:
 	var height := 90.0 if saren else 68.0
 	return Rect2(global_position + Vector2(-38,-height),Vector2(76,height))
 
-func _inside_strike(relative: Vector2, extent: Vector2) -> bool:
-	return absf(relative.x) < extent.x and absf(relative.y) < extent.y
-
 func _fan_direction() -> Vector2:
-	return (target - global_position + Vector2(0, 28)).normalized()
+	var direction := (target - global_position + Vector2(0, 28)).normalized()
+	return Vector2.RIGHT if direction.is_zero_approx() else direction
 
-func _draw_attack_cue() -> void:
-	var charging := mode == "warning"
-	var charge := clampf(1.0 - timer / warning_duration, 0.0, 1.0)
-	var progress := clampf(1.0 - timer / ATTACK_DURATION, 0.0, 1.0)
-	if move_index in [0, 2]:
-		var center := Vector2.ZERO if move_index == 0 else target - global_position
-		var extent := RING_EXTENT if move_index == 0 else TARGET_EXTENT
-		var bounds := Rect2(center - extent, extent * 2.0)
-		if charging:
-			CrystalCues.area_warning(self, bounds, charge)
-		else:
-			CrystalCues.area_strike(self, bounds, progress)
-	elif move_index == 1:
-		var wave_origin := Vector2(0, -12)
-		for direction in [Vector2.LEFT, Vector2.RIGHT]:
-			if charging:
-				CrystalCues.lane(self, wave_origin, wave_origin + direction * 102, charge, false)
-			else:
-				var elapsed := (0.20 if echo_fired else ATTACK_DURATION) - timer
-				CrystalCues.burst(self, wave_origin, direction, clampf(elapsed / 0.15, 0.0, 1.0))
-	else:
-		var origin := Vector2(0, -50)
-		var direction := _fan_direction()
-		if charging:
-			for angle in FAN_ANGLES:
-				CrystalCues.aim(self, origin, origin + direction.rotated(angle) * 220, charge, false)
-		else:
-			CrystalCues.burst(self, origin, direction, minf(1.0, progress * 2.6))
-
-func _draw() -> void:
-	if mode == "warning" or mode == "attack":
-		_draw_attack_cue()
+func _cache_fan_cue_lengths() -> void:
+	fan_cue_lengths.clear()
+	var origin := global_position + FAN_ORIGIN
+	var direction := _fan_direction()
+	for angle in FAN_ANGLES:
+		var end := origin + direction.rotated(angle) * FAN_CUE_LENGTH
+		var query := PhysicsRayQueryParameters2D.create(origin, end, 1)
+		var collision := get_world_2d().direct_space_state.intersect_ray(query)
+		fan_cue_lengths.append(FAN_CUE_LENGTH if collision.is_empty() else origin.distance_to(collision.position))

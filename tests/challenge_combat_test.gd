@@ -38,7 +38,39 @@ func enemy(style: String) -> Node2D:
 	arena.add_child(actor)
 	return actor
 
+func check_mobility_cancels() -> void:
+	for attack in ["combo_1", "combo_2", "combo_3", "combo_1_end"]:
+		for action in ["jump", "dash"]:
+			var motion = load("res://scripts/player/lab_motion.gd").new()
+			motion.responsive_mobility = true
+			motion.grounded = true
+			motion.force_combo(attack)
+			motion.combo2_buffered = true
+			motion.combo3_buffered = true
+			motion.before_move(1.0 / 60.0, {action + "_pressed": true, "attack_pressed": true, "jump_held": true})
+			check(motion.state == action and not motion.active_hit() and not motion.combo2_buffered and not motion.combo3_buffered,
+				"%s interrumpe %s y limpia el combo" % [action, attack])
+	var motion = load("res://scripts/player/lab_motion.gd").new()
+	motion.responsive_mobility = true
+	motion.grounded = true
+	motion.before_move(1.0 / 60.0, {"block_held": true})
+	motion.before_move(1.0 / 60.0, {"block_held": true, "dash_pressed": true, "move_x": -1.0})
+	check(motion.state == "dash" and motion.vx < 0.0, "El dash interrumpe la guardia y sigue la dirección pulsada")
+	motion.before_move(1.0 / 60.0, {"block_held": true, "jump_pressed": true, "jump_held": true})
+	check(motion.state == "jump" and not motion.is_dashing and motion.vy < 0.0, "El salto desde el suelo interrumpe un dash")
+	motion.before_move(1.0 / 60.0, {"block_held": true, "jump_pressed": true, "jump_held": true})
+	check(motion.state == "jump" and motion.vy > -motion.jump_force, "Mantener guardia no corta el salto ni permite un segundo salto")
+	motion.hurt()
+	motion.dash_cooldown = 0.0
+	motion.before_move(1.0 / 60.0, {"dash_pressed": true})
+	check(motion.state == "dash", "El dash disponible interrumpe la reacción al daño")
+	motion.die()
+	motion.dash_cooldown = 0.0
+	motion.before_move(1.0 / 60.0, {"dash_pressed": true, "jump_pressed": true})
+	check(motion.state == "death", "Las acciones no interrumpen la derrota")
+
 func run() -> void:
+	check_mobility_cancels()
 	gm = root.get_node("GameManager")
 	gm.campaign_active = true
 	gm.section_index = 0
@@ -145,6 +177,23 @@ func run() -> void:
 	check(boss.phase==2 and boss.chained_attacks==1 and boss.mode!="rest","La segunda fase encadena ataques antes de abrirse")
 	await frames(60)
 	check(boss.mode=="rest" and boss.timer<=0.70,"Recuperación de segunda fase de hasta 0,70 s")
+	boss.set_physics_process(false)
+	await reset_player()
+	player.motion.set_state("block")
+	player.motion.facing = 1
+	boss.target = player.position + Vector2(20, 0)
+	boss.move_index = 2
+	boss.mode = "warning"
+	check(boss.is_unblockable() and boss.state_label().begins_with("IMBLOQUEABLE"), "La marca de Orú anuncia que rompe la guardia")
+	boss._fire()
+	check(gm.health == 4, "La marca de Orú atraviesa la guardia frontal")
+	await reset_player()
+	player.motion.set_state("block")
+	player.motion.facing = 1
+	boss.saren = true
+	boss.target = player.position + Vector2(20, 0)
+	boss._fire()
+	check(gm.health == 6, "La marca de Saren conserva el bloqueo frontal")
 	boss.free()
 	# Las ondas del jefe son hijas de la arena y pueden sobrevivir al jefe.
 	var projectile_script := load("res://scripts/entities/projectile.gd")

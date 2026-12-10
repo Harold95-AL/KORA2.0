@@ -217,7 +217,8 @@
     "title": "ORÚ / Protocolo de acceso",
     "lines": [
       "ORÚ: Entidad no reconocida. Registro encontrado. Registro aún no generado.",
-      "LUMA: El escudo se apaga después de cada ataque. Retrocede ante el arco amarillo y salta las ondas."
+      "LUMA: Retrocede ante el arco dorado y salta las ondas. Si aparece una marca rosa, sal con un dash: atraviesa tu guardia.",
+      "LUMA: El escudo de Orú cae al terminar el ataque. Aprovecha esa apertura."
     ],
     "blocking": true
   },

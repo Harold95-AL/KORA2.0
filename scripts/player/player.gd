@@ -131,6 +131,7 @@ func step_motion(delta: float, input: Dictionary) -> void:
 	motion.gravity = gravity
 	motion.coyote_max = coyote_time
 	motion.buffer_max = jump_buffer_time
+	motion.responsive_mobility = not reference_collisions
 	# El HTML usa doubles: no realimentar el redondeo float32 de Vector2.
 	# Sí admitir teletransportes y cambios de velocidad externos.
 	if not reference_collisions or global_position != Vector2(motion.x, motion.y):

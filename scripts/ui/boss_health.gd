@@ -10,6 +10,7 @@ const ORU := Color("73ddcb")
 const SAREN := Color("b28bff")
 const FRACTURE := Color("fa86ca")
 const DAMAGE := Color("ffd895")
+const CUES := preload("res://scripts/entities/boss_cues.gd")
 
 var _boss: Node
 var _title: Label
@@ -18,6 +19,10 @@ var _health := 0.0
 var _trail := 0.0
 var _hold := 0.0
 var _accent := ORU
+var _warning := false
+var _unblockable := false
+var _charge := 0.0
+var _cue_tint := Color.WHITE
 
 func _ready() -> void:
 	name = "VidaDelJefe"
@@ -63,8 +68,16 @@ func update_boss(boss: Node, delta: float) -> void:
 	if _hold == 0.0:
 		_trail = maxf(_health, move_toward(_trail, _health, delta * 0.75))
 	_accent = (FRACTURE if boss.phase == 2 else SAREN) if boss.saren else ORU
-	_status.text = "FASE %d · %s" % [boss.phase, boss.state_label()]
-	_status.add_theme_color_override("font_color", _accent.lightened(0.45))
+	_warning = boss.mode == "warning"
+	_unblockable = _warning and boss.is_unblockable()
+	if _warning:
+		_charge = 1.0 - clampf(boss.timer / boss.warning_duration, 0.0, 1.0)
+		_cue_tint = CUES.BREAK if _unblockable else [CUES.AMBER, CUES.WAVE, CUES.VIOLET, CUES.VIOLET][boss.move_index]
+		_status.text = boss.state_label()
+		_status.add_theme_color_override("font_color", _cue_tint.lightened(0.26))
+	else:
+		_status.text = "FASE %d · %s" % [boss.phase, boss.state_label()]
+		_status.add_theme_color_override("font_color", _accent.lightened(0.45))
 	queue_redraw()
 
 func _draw() -> void:
@@ -76,6 +89,26 @@ func _draw() -> void:
 	var midpoint := TRACK.x + FILL.size.x * 0.5
 	draw_rect(Rect2(midpoint, 23, 1, 2), Color(_accent, 0.8))
 	draw_rect(Rect2(midpoint, 31, 1, 2), Color(_accent, 0.8))
+	if _warning:
+		_draw_warning()
+
+func _draw_warning() -> void:
+	var left := 25.0 if _unblockable else 37.0
+	var right := size.x - left
+	var rim := _cue_tint.lerp(CUES.CORE, smoothstep(0.55, 1.0, _charge) * 0.64)
+	var panel := PackedVector2Array([Vector2(left, 36), Vector2(right, 36), Vector2(right + 5, 42),
+		Vector2(right, 51), Vector2(left, 51), Vector2(left - 5, 42), Vector2(left, 36)])
+	draw_colored_polygon(panel.slice(0, 6), Color("171125f5"))
+	draw_polyline(panel, Color(rim, 0.84), 1.0)
+	var width := (right - left - 6.0) / 12.0
+	for index in range(12):
+		var fill := clampf(_charge * 12.0 - index, 0.0, 1.0)
+		draw_rect(Rect2(roundf(left + 3 + width * index), 48, floorf(width) - 1, 2), Color(rim, 0.20 + fill * 0.80))
+	if _unblockable:
+		for x in [left + 3.0, right - 3.0]:
+			draw_polyline(PackedVector2Array([Vector2(x - 3, 39), Vector2(x - 2, 43), Vector2(x, 45),
+				Vector2(x + 2, 43), Vector2(x + 3, 39)]), CUES.CORE, 1.0)
+			draw_line(Vector2(x + 2, 38), Vector2(x - 2, 45), rim, 1.0)
 
 func _draw_fill(fraction: float, tint: Color) -> void:
 	var width := roundf(FILL.size.x * fraction)
