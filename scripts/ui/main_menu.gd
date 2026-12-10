@@ -15,7 +15,7 @@ func _ready() -> void:
 	$Sections.pressed.connect(GameUI.show_selector)
 	$Laboratory.pressed.connect(func(): GameManager.change_scene("res://scenes/lab/reference_lab.tscn"))
 	$Options.pressed.connect(GameUI.show_options)
-	$Exit.pressed.connect(func(): get_tree().quit())
+	$Exit.pressed.connect(_exit_game)
 	preload("res://scripts/ui/display_layout.gd").apply(self)
 	for node in get_children():
 		if node is Button:
@@ -24,6 +24,15 @@ func _ready() -> void:
 	$NewGame.grab_focus()
 	modulate.a = 0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.32)
+
+func _exit_game() -> void:
+	if OS.has_feature("web"):
+		# Los navegadores solo permiten cerrar pestañas que abrió un script.
+		# Inténtalo y deja una indicación clara si el navegador lo bloquea.
+		JavaScriptBridge.eval("window.close();")
+		GameUI.show_web_exit_notice()
+	else:
+		get_tree().quit()
 
 func _hover(button: Button) -> void:
 	if not button.disabled and not GameUI.overlay.visible:

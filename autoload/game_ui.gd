@@ -410,6 +410,16 @@ func show_result(won: bool) -> void:
 		_button("Reintentar desde la baliza", func(): close_overlay(); GameManager.respawn())
 	_button("Volver al menú", func(): close_overlay(); GameManager.menu())
 
+func show_web_exit_notice() -> void:
+	_begin_overlay("PARA SALIR, CIERRA ESTA PESTAÑA")
+	var explanation := Label.new()
+	explanation.text = "El navegador no puede cerrar una pestaña que abriste manualmente. Cierra esta pestaña o ventana para salir de KORA."
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	explanation.add_theme_font_size_override("font_size", 10)
+	overlay_list.add_child(explanation)
+	preload("res://scripts/ui/display_layout.gd").apply(explanation)
+	_button("Volver al juego", close_overlay)
+
 func show_pause() -> void:
 	_begin_overlay("KORA  /  PAUSA")
 	_button("Continuar", close_overlay)
