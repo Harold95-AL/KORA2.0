@@ -6,6 +6,7 @@ const PLATFORM_TEXTURE: Texture2D = preload("res://assets/sprites/tilesets/zona_
 const SUBSOIL: Texture2D = preload("res://assets/sprites/tilesets/zona_1/subsuelo.png")
 const LEFT_CORNER: Texture2D = preload("res://assets/sprites/tilesets/zona_1/piso_cristalino_esquina_izquierda.png")
 const RIGHT_CORNER: Texture2D = preload("res://assets/sprites/tilesets/zona_1/piso_cristalino_esquina_derecha.png")
+const CLIFF_BOTTOM := 1024.0
 
 @onready var blockout: Polygon2D = $Blockout
 
@@ -28,7 +29,7 @@ func _draw() -> void:
 		return
 	# Los extremos usan sus propios PNG con transparencia y un bisel diagonal.
 	# La superficie del medio repite el PNG base a tamaño nativo, sin estirarlo.
-	var cliff := Rect2(bounds.position + Vector2(0, 4), Vector2(bounds.size.x, 1024 - position.y - 4))
+	var cliff := Rect2(bounds.position + Vector2(0, 4), Vector2(bounds.size.x, CLIFF_BOTTOM - position.y - 4))
 	if bounds.size.y >= 48:
 		draw_texture_rect(SUBSOIL, cliff, true)
 	draw_texture_rect(LEFT_CORNER, Rect2(bounds.position, Vector2(16.0, bounds.size.y)), false)

@@ -28,34 +28,34 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tilesets/zona_1/repisa_inestable.png" id="repisa_inestable"]
 
 [sub_resource type="RectangleShape2D" id="Shape0"]
-size = Vector2(200, 48)
+size = Vector2(200, 704)
 
 [sub_resource type="RectangleShape2D" id="Shape1"]
-size = Vector2(344, 48)
+size = Vector2(344, 704)
 
 [sub_resource type="RectangleShape2D" id="Shape2"]
-size = Vector2(580, 48)
+size = Vector2(580, 664)
 
 [sub_resource type="RectangleShape2D" id="Shape3"]
-size = Vector2(600, 48)
+size = Vector2(600, 624)
 
 [sub_resource type="RectangleShape2D" id="Shape4"]
-size = Vector2(292, 48)
+size = Vector2(292, 584)
 
 [sub_resource type="RectangleShape2D" id="Shape5"]
-size = Vector2(120, 48)
+size = Vector2(120, 544)
 
 [sub_resource type="RectangleShape2D" id="Shape6"]
-size = Vector2(308, 48)
+size = Vector2(308, 544)
 
 [sub_resource type="RectangleShape2D" id="Shape7"]
-size = Vector2(436, 48)
+size = Vector2(436, 504)
 
 [sub_resource type="RectangleShape2D" id="Shape8"]
-size = Vector2(120, 48)
+size = Vector2(120, 464)
 
 [sub_resource type="RectangleShape2D" id="Shape9"]
-size = Vector2(548, 48)
+size = Vector2(548, 464)
 
 [sub_resource type="RectangleShape2D" id="Shape10"]
 size = Vector2(24, 1020)
@@ -109,7 +109,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block0"]
-position = Vector2(100.0, 24.0)
+position = Vector2(100, 352)
 shape = SubResource("Shape0")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block0"]
@@ -131,7 +131,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block1"]
-position = Vector2(172, 24.0)
+position = Vector2(172, 352)
 shape = SubResource("Shape1")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block1"]
@@ -153,7 +153,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block2"]
-position = Vector2(290.0, 24.0)
+position = Vector2(290, 332)
 shape = SubResource("Shape2")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block2"]
@@ -175,7 +175,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block3"]
-position = Vector2(300.0, 24.0)
+position = Vector2(300, 312)
 shape = SubResource("Shape3")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block3"]
@@ -197,7 +197,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block4"]
-position = Vector2(146.0, 24.0)
+position = Vector2(146, 292)
 shape = SubResource("Shape4")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block4"]
@@ -219,7 +219,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block5"]
-position = Vector2(60.0, 24.0)
+position = Vector2(60, 272)
 shape = SubResource("Shape5")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block5"]
@@ -241,7 +241,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block6"]
-position = Vector2(154.0, 24.0)
+position = Vector2(154, 272)
 shape = SubResource("Shape6")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block6"]
@@ -263,7 +263,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block7"]
-position = Vector2(218, 24.0)
+position = Vector2(218, 252)
 shape = SubResource("Shape7")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block7"]
@@ -285,7 +285,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block8"]
-position = Vector2(60.0, 24.0)
+position = Vector2(60, 232)
 shape = SubResource("Shape8")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block8"]
@@ -307,7 +307,7 @@ collision_mask = 2
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block9"]
-position = Vector2(274.0, 24.0)
+position = Vector2(274, 232)
 shape = SubResource("Shape9")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block9"]

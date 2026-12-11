@@ -24,6 +24,8 @@ if ($Check) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & $enginePath --headless --path $projectRoot --fixed-fps 60 --script res://tests/traversal_test.gd
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $enginePath --headless --path $projectRoot --fixed-fps 60 --script res://tests/platform_collision_test.gd
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & $enginePath --headless --path $projectRoot --script res://tests/lab_parity_test.gd
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & $enginePath --headless --path $projectRoot --script res://tests/lab_integration_test.gd

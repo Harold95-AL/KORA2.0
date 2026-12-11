@@ -1,5 +1,6 @@
 extends AnimatableBody2D
 const CrystalCues = preload("res://scripts/entities/crystal_cues.gd")
+const PLATFORM_DEPTH := 12.0
 @export var travel := Vector2(144, 0)
 @export var duration: float = 4.0
 @export var unstable := false
@@ -16,9 +17,9 @@ var collapse_timer: float = -1.0
 func _ready() -> void:
 	origin = position
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(width, 12)
+	shape.size = Vector2(width, PLATFORM_DEPTH)
 	$CollisionShape2D.shape = shape
-	$CollisionShape2D.position = Vector2(width * 0.5, 6)
+	$CollisionShape2D.position = shape.size * 0.5
 	queue_redraw()
 
 func _physics_process(delta: float) -> void:
@@ -32,8 +33,9 @@ func _physics_process(delta: float) -> void:
 			collapse_timer = 0.0
 	if collapse_timer >= 0.0:
 		collapse_timer += delta
-		$CollisionShape2D.set_deferred("disabled", collapse_timer > collapse_delay and collapse_timer < return_delay)
-		visible = collapse_timer < collapse_delay or collapse_timer >= return_delay
+		var collapsed := collapse_timer >= collapse_delay and collapse_timer < return_delay
+		$CollisionShape2D.set_deferred("disabled", collapsed)
+		visible = not collapsed
 		if collapse_timer >= return_delay:
 			collapse_timer = -1.0
 	queue_redraw()
@@ -46,9 +48,9 @@ func _draw() -> void:
 		var art := fractured_texture if unstable and fractured_texture else surface_texture
 		if collapse_timer >= 0.0 and collapsing_texture:
 			art = collapsing_texture
-		draw_texture_rect(art, Rect2(0, 0, width, 12), false)
+		draw_texture_rect(art, Rect2(0, 0, width, PLATFORM_DEPTH), false)
 	else:
-		draw_rect(Rect2(0, 0, width, 12), color)
+		draw_rect(Rect2(0, 0, width, PLATFORM_DEPTH), color)
 		for x in range(8, int(width) - 4, 16):
 			draw_line(Vector2(x, 4), Vector2(x + 6, 8), Color("233447"), 2)
 	if collapse_timer >= 0.0 and collapse_timer < collapse_delay:

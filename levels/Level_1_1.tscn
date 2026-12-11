@@ -390,7 +390,7 @@ script = ExtResource("PlatformVisual")
 metadata/route_surface = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Block4" unique_id=2142766760]
-position = Vector2(332, 355)
+position = Vector2(330, 352)
 shape = SubResource("Shape4")
 
 [node name="Blockout" type="Polygon2D" parent="Geometry/Block4" unique_id=1670844480]

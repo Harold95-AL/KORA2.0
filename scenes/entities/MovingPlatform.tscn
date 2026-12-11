@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/entities/moving_platform.gd" id="1"]
 
 [sub_resource type="RectangleShape2D" id="Shape"]
-size = Vector2(34, 32)
+size = Vector2(96, 12)
 
 [node name="MovingPlatform" type="AnimatableBody2D"]
 script = ExtResource("1")
@@ -11,4 +11,5 @@ collision_layer = 1
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(48, 6)
 shape = SubResource("Shape")
