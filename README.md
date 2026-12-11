@@ -4,11 +4,15 @@
 
 **Godot 4.7.2 · GDScript · Plataformas y combate · 1920 × 1080**
 
-Boceto jugable completo: menú → prólogo → 12 secciones → epílogo → menú. Escenarios geométricos, narrativa editable y sprites del explorador conservados para usar esta base como lienzo de producción.
+Campaña completa de plataformas y combate en pixel art, desde el prólogo hasta el epílogo. Incluye 12 niveles y dos jefes.
 
 La campaña ahora tiene dificultad alta por defecto: **37 cruces con dash, 49 enemigos, 40 peligros y dos jefes con ataques encadenados**. Consulta [RETO_EXIGENTE.md](docs/RETO_EXIGENTE.md) para parámetros y criterios de prueba.
 
 ## Jugar
+
+- [Jugar en el navegador](https://harold95-al.github.io/KORA2.0/cuenta/). Puedes entrar con una cuenta o jugar como invitado.
+- [Descargar KORA para Windows](https://github.com/Harold95-AL/KORA2.0/releases/latest/download/KORA_Universidad_Windows.zip). Extrae el ZIP y abre `KORA.exe`. Funciona sin instalar Godot.
+- [Descargar el paquete Web](https://github.com/Harold95-AL/KORA2.0/releases/latest/download/KORA_Universidad_Web.zip). Sirve los archivos desde un servidor HTTP para jugar como invitado.
 
 La edición Web con cuentas ofrece inicio con Google, autenticador y partidas
 sincronizadas entre dispositivos. Consulta la [configuración para publicarla](docs/ACCESO_NUBE.md).
@@ -49,7 +53,7 @@ Resolución base **1920 × 1080**, con renderizado nativo e interfaz adaptable h
 
 En el laboratorio: **F1** galería, **F4** ajustes, **B** recolocar saco, **P/Esc** pausa y **Tab** menú. Mando: stick/cruceta para mover, A salto, X combo, Y fuerte, B/RB/RT dash, LB modificador de carrera. El stick permite caminar; Shift/LB reproduce el modificador del HTML. Con teclado ya corres sin mantener Shift.
 
-## Reglas del boceto
+## Reglas de la campaña
 
 - Los mecanismos turquesa requieren **F**; **E** queda reservado al dash del HTML. El HUD muestra el siguiente objetivo; la salida se activa al completar los objetivos principales.
 - Los cristales violetas son registros opcionales. Ninguno bloquea el avance.
@@ -57,6 +61,7 @@ En el laboratorio: **F1** galería, **F4** ajustes, **B** recolocar saco, **P/Es
 - Los peligros cíclicos pasan por reposo, aviso amarillo y descarga roja. Los fragmentos rojos fijos dañan al tocarlos.
 - Las plataformas azules son más estrechas y rápidas. Las violetas ceden entre 0,245 y 0,32 s y reaparecen a los 2,4 s desde la activación.
 - Los enemigos anuncian embestidas o disparos en amarillo. Los blindados reducen golpes frontales: flanquea o rompe la guardia con I. Los jefes solo reciben daño en verde y encadenan dos ataques en segunda fase.
+- La marca rosa de Orú atraviesa la guardia. Usa dash para salir del área. El dash y el salto disponibles pueden cancelar tus golpes.
 - Los impactos normales quitan 2 de los 6 puntos de energía; las embestidas blindadas quitan 3. La protección tras recibir daño dura 0,55 s. El dash permite esquivar, pero no da inmunidad.
 - Morir reinicia enemigos, proyectiles, plataformas y secuencias parciales. Conserva mecanismos resueltos, historia vista y registros. Los jefes derrotados permanecen derrotados.
 - **Continuar sesión** recupera el último progreso guardado en la edición Web con cuentas. En local, el progreso se conserva mientras el juego está abierto. Nueva partida reinicia todo.
@@ -80,14 +85,15 @@ Consulta [el mapa completo y la guía de producción](docs/BOCETO_JUGABLE.md), [
 
 ## Verificar
 
-Ejecuta **VERIFICAR_PROYECTO.bat**. Importa los recursos y ejecuta seis comprobaciones:
+Ejecuta **VERIFICAR_PROYECTO.bat** para importar los recursos y ejecutar las pruebas:
 
 1. `tests/smoke_test.gd`: 84 fotogramas actuales, carrera, dash, salto, combos y galería.
 2. `tests/campaign_test.gd`: 12 secciones, dependencias, checkpoints, puzle, daño a jefes, fases, puertas persistentes, 20 eventos principales y regreso del epílogo al menú.
-3. `tests/traversal_test.gd`: 175 comprobaciones con física real; incluye los 37 cruces con dash, sus intentos sin dash, descenso, embarque y desembarque.
-4. `tests/lab_parity_test.gd`: 8 escenarios / 960 fotogramas de movimiento comparados con el HTML. El combate actual usa hojas de nueve celdas y ya no se compara con los ataques antiguos.
-5. `tests/lab_integration_test.gd`: las ocho trazas mediante el jugador real y la secuencia de impactos 25/45/60 del combo actual.
-6. `tests/challenge_combat_test.gd`: aviso antes del daño, esquivas, guardia, fuerte, tirador, cadenas de jefe, carga aérea y colapso de plataformas.
+3. `tests/traversal_test.gd`: 245 comprobaciones con física real, incluidos los cruces con dash, el descenso y las plataformas móviles.
+4. `tests/platform_collision_test.gd`: revisa la base y los costados de 204 cuerpos físicos de la campaña.
+5. `tests/lab_parity_test.gd`: compara ocho escenarios de movimiento con el HTML de referencia. Las trazas de dash esperan la animación antigua de carrera.
+6. `tests/lab_integration_test.gd`: las ocho trazas mediante el jugador real y la secuencia de impactos 25/45/60 del combo actual.
+7. `tests/challenge_combat_test.gd`: comprueba avisos, guardia, cancelaciones, ataques de jefe, carga aérea y colapso de plataformas.
 
 Las pruebas de recorrido desactivan las amenazas para aislar los saltos. Las de campaña invocan interacciones y simulan condiciones de combate; no sustituyen una partida humana completa para ajustar dificultad y ritmo. Las capturas de las 12 secciones se revisan con `tests/capture_campaign.gd`, ejecutado con renderizado.
 

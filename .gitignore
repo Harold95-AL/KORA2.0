@@ -1,5 +1,8 @@
 # Caché e importaciones regeneradas por Godot.
 .godot/
+# Metadatos de Godot para imágenes que se usan fuera del juego.
+/docs/**/*.import
+/deploy/cloud/*.import
 # Configuración local del editor y exportaciones.
 .local/
 builds/
